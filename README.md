@@ -53,3 +53,7 @@
 ## English Summary
 
 Little History Explorers is a bilingual interactive history learning web app for K1–P3 learners with special educational needs (SEN): 19 historical figures plus 5 Hong Kong local-history topics, leveled stories with tap-to-read, Cantonese/Mandarin speech, a reading ruler and calm corner, zero-frustration gamification, parent/teacher tools, and optional AI analysis. Progress stays on the visitor's device, there are no ads, and any AI key is user-supplied and stored only on-device, with an anonymized-summary preview before anything is sent. The single-file build works offline; first load via GitHub Pages needs a network connection. The English interface is currently a partial translation.
+
+## 授權
+
+MIT License 開源，冇廣告版、免費、任何人都可以用。見 [LICENSE](LICENSE)。
