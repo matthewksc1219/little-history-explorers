@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="歷史探索家">
-<meta name="description" content="小小歷史探索家 Little History Explorers — K1–P3 SEN 雙語歷史互動樂園：19 位歷史人物＋5 個香港本地主題、粵語／普通話朗讀、雙模式、成人區本機分析。資料只存裝置，永不賣廣告。">
+<meta name="description" content="小小歷史探索家 Little History Explorers — K1–P3 SEN 雙語歷史互動樂園：27 位歷史人物＋9 個香港本地主題、粵語／普通話朗讀、雙模式、成人區本機分析。資料只存裝置，永不賣廣告。">
 <meta name="theme-color" content="#C2436F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFF3D6'/%3E%3Ctext x='50' y='58' font-size='52' text-anchor='middle'%3E%F0%9F%A6%89%3C/text%3E%3Cpath d='M12 82 H88' stroke='%231F6FA8' stroke-width='5' stroke-linecap='round'/%3E%3Ctext x='24' y='88' font-size='17' text-anchor='middle'%3E%E2%AD%90%3C/text%3E%3Ctext x='50' y='88' font-size='17' text-anchor='middle'%3E%E2%AD%90%3C/text%3E%3Ctext x='76' y='88' font-size='17' text-anchor='middle'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
 <title>小小歷史探索家 Little History Explorers｜K1–P3 SEN 雙語互動樂園</title>
@@ -708,7 +708,7 @@ body.mode-general #parentBtn,body.mode-general #libraryAdvanced{display:none!imp
 
     </div>
     <details class="p5-fold" id="libraryAdvanced">
-    <summary>🔍 進階入口：搜尋／篩選全部 24 個單元（成人或想自己揀先展開）</summary>
+    <summary>🔍 進階入口：搜尋／篩選全部 36 個單元（成人或想自己揀先展開）</summary>
     <div id="libraryWrap">
     <div class="filters" id="catFilters"></div>
     <div class="filters">
@@ -822,15 +822,16 @@ body.mode-general #parentBtn,body.mode-general #libraryAdvanced{display:none!imp
 
 <script>
 "use strict";
-/* ================= 資料：19 位歷史人物 ================= */
+/* ================= 資料：27 位歷史人物＋9 個香港主題（共 36 單元） ================= */
 var CATS=[
  {id:"all",label:"🌈 全部"},
- {id:"ancient1",label:"🏺 春秋至漢代"},
+ {id:"ancient1",label:"🏺 春秋至三國"},
  {id:"ancient2",label:"🏮 南北朝至明代"},
  {id:"modern",label:"🚂 近代中國"},
  {id:"hk",label:"🇭🇰 香港歷任特首"},
  {id:"leader",label:"🏛️ 精選總書記人物"},
- {id:"hkLocal",label:"🇭🇰 香港本地歷史"}
+ {id:"hkLocal",label:"🇭🇰 香港本地歷史"},
+ {id:"world",label:"🌍 世界偉人"}
 ];
 var FIGURES=[
 {id:"kongzi",name:"孔子",cat:"ancient1",era:"春秋時期",years:"前 551 – 前 479 年",sort:-551,icon:"🧑‍🏫",color:"#FFE9A8",treasure:"竹簡書卷",tIcon:"📜",
@@ -1111,6 +1112,127 @@ var FIGURES=[
  kq:{q:"喺圖書館應該點講嘢？",opts:[["輕聲說話","🤫"],["大聲唱歌","🎤"]],ans:0,hint:"等其他人專心睇書。"},
  pq:{q:"借咗書之後要點做？",opts:[["準時歸還","📚"],["掉落海","🌊"],["永遠收埋","🙈"]],ans:0,hint:"等其他人都可以睇。"},
  seq:["去公共圖書館揀書","用圖書證借書","睇完準時歸還"]}
+
+,{id:"luban",name:"魯班",cat:"ancient1",era:"春秋工匠",years:"約前 507 – 前 444 年",sort:-507,icon:"🪚",color:"#FFDFC4",treasure:"神奇小鋸",tIcon:"🪚",added:"2026-12-19",
+ action:{yue:"吱吱吱，鋸開木頭啦！傳說魯班見到草葉邊有細齒，得到靈感做鋸。",cmn:"吱吱吱，锯开木头啦！传说鲁班看见草叶边有细齿，得到灵感做锯。"},
+ quote:{yue:"慢慢觀察，工具就會幫到手。",cmn:"慢慢观察，工具就会帮到手。"},
+ k:{yue:["魯班係好耐以前一位好叻嘅工匠。","傳說佢見到草葉邊有細細嘅齒，諗到鋸嘅樣子。","有咗好工具，木工做嘢方便好多。"],cmn:["鲁班是很久以前一位很厉害的工匠。","传说他看见草叶边有小小的齿，想到锯的样子。","有了好工具，木工做事方便很多。"]},
+ p:{yue:["魯班係春秋時期嘅巧匠，後人將好多工具同建築技巧歸功於佢。","鋸草葉嘅故事係流傳落嚟嘅傳說，唔可以當成確實記錄。","佢嘅名字後來成為工匠智慧嘅象徵，提醒我哋留心觀察。"],cmn:["鲁班是春秋时期的巧匠，后人把很多工具和建筑技巧归功于他。","锯草叶的故事是流传下来的传说，不能当成确实记录。","他的名字后来成为工匠智慧的象征，提醒我们留心观察。"]},
+ vocab:[["木工","🪵","用木頭做物件嘅手藝"],["鋸","🪚","有齒、可以鋸開木頭嘅工具"],["工具","🧰","幫手做事嘅物件"]],
+ tip:"親子共學：喺安全距離觀察一件工具，講吓佢點樣幫人做事；鋒利工具只由大人使用。",
+ kq:{q:"傳說魯班見到咩，諗到鋸？",opts:[["草葉邊嘅細齒","🌿"],["一隻大象","🐘"]],ans:0,hint:"細細嘅齒排成一行。"},
+ pq:{q:"鋸草葉嘅故事應該點理解？",opts:[["係傳說，唔係確實記錄","📖"],["係即時新聞","📺"],["係科學實驗報告","🔬"]],ans:0,hint:"故事流傳好耐，要標示傳說。"},
+ seq:["魯班係春秋巧匠","傳說佢由草葉得到靈感","工具幫助工匠做事"]}
+,{id:"simaqian",name:"司馬遷",cat:"ancient1",era:"西漢史學家",years:"約前 145 – 約前 86 年",sort:-145,icon:"✍️",color:"#FFE9A8",treasure:"《史記》竹簡",tIcon:"📜",added:"2026-12-19",
+ action:{yue:"打開竹簡啦！司馬遷一筆一筆寫低好多人物同故事，成為《史記》。",cmn:"打开竹简啦！司马迁一笔一笔写下很多人物的故事，成为《史记》。"},
+ quote:{yue:"讀歷史，知古今。",cmn:"读历史，知古今。"},
+ k:{yue:["司馬遷好鍾意聽以前嘅故事。","佢將好多人物嘅事寫成一本大書，叫《史記》。","我哋今日仲可以由書入面認識古人。"],cmn:["司马迁很喜欢听以前的故事。","他把很多人的事写成一本大书，叫《史记》。","我们今天还可以从书里面认识古人。"]},
+ p:{yue:["司馬遷係西漢史學家，佢寫成《史記》，記錄由遠古到漢代嘅歷史。","書入面有帝王、將軍，亦有平民百姓嘅故事。","《史記》影響好大，係中國重要嘅歷史著作。"],cmn:["司马迁是西汉史学家，他写成《史记》，记录由远古到汉代的历史。","书里面有帝王、将军，也有平民百姓的故事。","《史记》影响很大，是中国重要的历史著作。"]},
+ vocab:[["歷史","🏺","以前發生過嘅事"],["記錄","📝","將事情寫低保存"],["傳記","📖","寫一個人經歷嘅文章"]],
+ tip:"親子共學：請小朋友講一件今日發生嘅事，大人幫手寫低，做一頁小小歷史記錄。",
+ kq:{q:"司馬遷寫咗邊本大書？",opts:[["《史記》","📜"],["《食譜大全》","🍳"]],ans:0,hint:"個名有「史」字。"},
+ pq:{q:"《史記》入面記錄咗咩？",opts:[["好多人物同歷史故事","📚"],["明日天氣","🌦️"],["太空地圖","🚀"]],ans:0,hint:"由遠古寫到漢代。"},
+ seq:["司馬遷鍾意歷史故事","佢努力寫《史記》","後人由書認識古人"]}
+,{id:"zhugeliang",name:"諸葛亮",cat:"ancient1",era:"三國蜀漢丞相",years:"181 – 234 年",sort:181,icon:"🪭",color:"#CDEEDB",treasure:"智慧羽扇",tIcon:"🪭",added:"2026-12-19",
+ action:{yue:"輕輕搖羽扇，慢慢諗辦法。記住：草船借箭係小說情節，唔係史實。",cmn:"轻轻摇羽扇，慢慢想办法。记住：草船借箭是小说情节，不是史实。"},
+ quote:{yue:"淡泊明志，寧靜致遠。",cmn:"淡泊明志，宁静致远。"},
+ k:{yue:["諸葛亮細個好勤力讀書。","大個之後，佢幫蜀漢處理好多事情。","佢做事認真，又肯動腦筋諗辦法。"],cmn:["诸葛亮小时候很勤力读书。","长大之后，他帮蜀汉处理很多事情。","他做事认真，又肯动脑筋想办法。"]},
+ p:{yue:["諸葛亮係三國時期蜀漢丞相，勤學、認真，受到好多人敬重。","草船借箭係小說《三國演義》嘅情節，唔係確實史實。","木牛流馬嘅詳細樣子亦多屬後人傳說，要分清楚故事同歷史。"],cmn:["诸葛亮是三国时期蜀汉丞相，勤学、认真，受到很多人敬重。","草船借箭是小说《三国演义》的情节，不是确实史实。","木牛流马的详细样子也多属后人传说，要分清楚故事和历史。"]},
+ vocab:[["勤學","📚","努力學習"],["智慧","💡","諗到好辦法嘅能力"],["丞相","🏛️","古代幫皇帝處理政事嘅官員"]],
+ tip:"親子共學：揀一個小難題，一齊慢慢諗三個辦法，再揀最安全嘅一個試。",
+ kq:{q:"諸葛亮細個點樣學習？",opts:[["勤力讀書","📚"],["唔肯睇書","😴"]],ans:0,hint:"佢好勤學㗎。"},
+ pq:{q:"草船借箭係咩？",opts:[["小說情節，唔係史實","📖"],["相機拍低嘅新聞","📸"],["今日發生嘅事","📅"]],ans:0,hint:"出自《三國演義》小說。"},
+ seq:["諸葛亮勤力讀書","成為蜀漢丞相","分清小說同史實"]}
+,{id:"zhenghe",name:"鄭和",cat:"ancient2",era:"明朝航海家",years:"1371 – 1433 年",sort:1371,icon:"⛵",color:"#CDEBFF",treasure:"遠航寶船",tIcon:"🚢",added:"2026-12-19",
+ action:{yue:"揚起大帆啦！鄭和帶住船隊出海，去好遠嘅地方交流。",cmn:"扬起大帆啦！郑和带着船队出海，去很远的地方交流。"},
+ quote:{yue:"揚帆出海，認識世界。",cmn:"扬帆出海，认识世界。"},
+ k:{yue:["鄭和係明朝一位航海家。","佢帶住大船隊，七次出海去遠方。","佢認識咗好多唔同地方嘅人。"],cmn:["郑和是明朝一位航海家。","他带着大船队，七次出海去远方。","他认识了很多不同地方的人。"]},
+ p:{yue:["鄭和喺明朝帶領船隊七下西洋，去到東南亞、南亞同東非一帶。","船隊帶住貨物同禮物，同各地人民交流。","呢啲航行係世界航海史上面重要嘅一頁。"],cmn:["郑和在明朝带领船队七下西洋，去到东南亚、南亚和东非一带。","船队带着货物和礼物，与各地人民交流。","这些航行是世界航海史上重要的一页。"]},
+ vocab:[["航海","⛵","坐船喺海上航行"],["船隊","🚢","好多隻船一齊出發"],["交流","🤝","互相認識同分享"]],
+ tip:"親子共學：喺地圖上面由中國沿海慢慢追蹤船隊去遠方嘅路線。",
+ kq:{q:"鄭和帶船隊出海幾多次？",opts:[["七次","7️⃣"],["一次都冇","0️⃣"]],ans:0,hint:"叫做「七下西洋」。"},
+ pq:{q:"鄭和船隊出海做咩？",opts:[["同各地人民交流","🤝"],["去月球探險","🌕"],["喺海底起學校","🐠"]],ans:0,hint:"帶貨物同禮物去遠方。"},
+ seq:["鄭和準備大船隊","七次揚帆出海","同各地人民交流"]}
+,{id:"davinci",name:"達文西",cat:"world",era:"意大利 · Leonardo da Vinci",years:"1452 – 1519 年",sort:1452,icon:"🎨",color:"#E4D9FF",treasure:"觀察素描本",tIcon:"📓",added:"2026-12-19",
+ action:{yue:"打開素描本啦！達文西一邊觀察，一邊畫低人、動物同機器嘅設計。",cmn:"打开素描本啦！达文西一边观察，一边画下人、动物和机器的设计。"},
+ quote:{yue:"用心觀察，處處都係學問。",cmn:"用心观察，处处都是学问。"},
+ k:{yue:["達文西住喺好耐以前嘅意大利。","佢好鍾意畫畫，又鍾意觀察身邊嘅事物。","佢畫咗好多圖，仲諗咗好多新設計。"],cmn:["达文西住在很久以前的意大利。","他很喜欢画画，又喜欢观察身边的事物。","他画了很多图，还想了很多新设计。"]},
+ p:{yue:["達文西係文藝復興時期嘅藝術家同發明家，畫作好出名。","佢仔細觀察人體、自然同機械，喺筆記入面畫低設計。","佢提醒我哋：好奇同觀察可以帶嚟新發現。"],cmn:["达文西是文艺复兴时期的艺术家和发明家，画作很有名。","他仔细观察人体、自然和机械，在笔记里面画下设计。","他提醒我们：好奇和观察可以带来新发现。"]},
+ vocab:[["繪畫","🎨","用顏色同線條畫圖"],["觀察","👀","留心睇清楚"],["設計","✏️","諗好點樣做一件物件"]],
+ tip:"親子共學：揀一片樹葉或一件玩具，慢慢觀察再畫低佢嘅形狀。",
+ kq:{q:"達文西最鍾意做咩？",opts:[["畫畫同觀察","🎨"],["成日瞓覺","😴"]],ans:0,hint:"佢有好多素描筆記。"},
+ pq:{q:"達文西嘅筆記入面有咩？",opts:[["觀察同設計圖","📓"],["明日餐單","🍽️"],["火車時刻表","🚂"]],ans:0,hint:"人、自然同機械都畫低。"},
+ seq:["達文西留心觀察","畫低素描同設計","好奇心帶嚟新發現"]}
+,{id:"newton",name:"牛頓",cat:"world",era:"英國科學家 · Isaac Newton",years:"1643 – 1727 年",sort:1643,icon:"🍎",color:"#CDEEDB",treasure:"蘋果樹",tIcon:"🌳",added:"2026-12-19",
+ action:{yue:"蘋果跌落嚟啦！呢個係流傳嘅故事，提醒我哋問：點解物件會向下跌？",cmn:"苹果掉下来啦！这是流传的故事，提醒我们问：为什么物件会向下跌？"},
+ quote:{yue:"多問點解，慢慢搵答案。",cmn:"多问为什么，慢慢找答案。"},
+ k:{yue:["牛頓係一位好鍾意思考嘅科學家。","流傳故事話，佢見到蘋果跌落嚟，諗點解會向下跌。","佢研究出重力點樣影響物件。"],cmn:["牛顿是一位很喜欢思考的科学家。","流传故事说，他看见苹果掉下来，想为什么会向下跌。","他研究出重力怎样影响物件。"]},
+ p:{yue:["牛頓係英國科學家，佢提出萬有引力，解釋物件點解會互相吸引。","蘋果跌落嚟嘅故事係後來流傳嘅講法，唔好當成實驗記錄。","佢嘅研究幫助人類理解地球同星球嘅運動。"],cmn:["牛顿是英国科学家，他提出万有引力，解释物件为什么会互相吸引。","苹果掉下来的故事是后来流传的说法，不要当成实验记录。","他的研究帮助人类理解地球和星球的运动。"]},
+ vocab:[["重力","🌍","令物件向下跌嘅力"],["蘋果","🍎","紅紅哋嘅水果"],["思考","🤔","動腦筋諗問題"]],
+ tip:"親子共學：喺安全地方輕輕放低一個軟波，觀察佢向下跌，講吓重力。",
+ kq:{q:"流傳故事入面，牛頓見到咩跌落嚟？",opts:[["蘋果","🍎"],["一架飛機","✈️"]],ans:0,hint:"紅紅哋嘅水果。"},
+ pq:{q:"牛頓提出咩嚟解釋物件互相吸引？",opts:[["萬有引力","🌍"],["魔法咒語","🪄"],["大風吹","🌬️"]],ans:0,hint:"同重力有關。"},
+ seq:["牛頓鍾意思考問題","流傳蘋果故事啟發思考","提出萬有引力"]}
+,{id:"edison",name:"愛迪生",cat:"world",era:"美國發明家 · Thomas Edison",years:"1847 – 1931 年",sort:1847,icon:"💡",color:"#FFE9A8",treasure:"實用電燈",tIcon:"💡",added:"2026-12-19",
+ action:{yue:"燈泡亮起啦！愛迪生同團隊改良電燈，令佢更實用、可以用得耐啲。",cmn:"灯泡亮起来啦！爱迪生和团队改良电灯，让它更实用、可以用得久一点。"},
+ quote:{yue:"試多幾次，慢慢改好佢。",cmn:"试多几次，慢慢改好它。"},
+ k:{yue:["愛迪生好鍾意做實驗。","佢同團隊一次又一次改良電燈。","電燈變得實用，夜晚都有光啦。"],cmn:["爱迪生很喜欢做实验。","他和团队一次又一次改良电灯。","电灯变得实用，夜晚也有光啦。"]},
+ p:{yue:["愛迪生唔係第一個諗到電燈嘅人，佢嘅貢獻係令電燈更實用。","佢同團隊試咗好多材料，又建立供電系統。","佢仲參與好多發明，提醒我哋堅持試驗好重要。"],cmn:["爱迪生不是第一个想到电灯的人，他的贡献是让电灯更实用。","他和团队试了很多材料，又建立供电系统。","他还参与很多发明，提醒我们坚持试验很重要。"]},
+ vocab:[["電燈","💡","用電發光嘅燈"],["實驗","🧪","試一試，睇吓結果"],["堅持","💪","唔輕易放棄"]],
+ tip:"親子共學：用安全嘅手電筒喺牆上照出影子，傾吓光點樣幫我哋夜晚睇嘢。",
+ kq:{q:"愛迪生同團隊改良咗咩？",opts:[["電燈","💡"],["雨傘","☂️"]],ans:0,hint:"夜晚發光嘅嘢。"},
+ pq:{q:"愛迪生對電燈嘅貢獻係咩？",opts:[["令電燈更實用","💡"],["發明太陽","☀️"],["令夜晚消失","🌙"]],ans:0,hint:"佢唔係第一個諗到電燈嘅人。"},
+ seq:["愛迪生鍾意做實驗","同團隊改良電燈","電燈變得實用"]}
+,{id:"curie",name:"居里夫人",cat:"world",era:"科學家 · Marie Curie",years:"1867 – 1934 年",sort:1867,icon:"🔬",color:"#FFD9E4",treasure:"研究筆記",tIcon:"📓",added:"2026-12-19",
+ action:{yue:"打開研究筆記啦！居里夫人小心研究放射性，記住危險物質只可由受訓大人處理。",cmn:"打开研究笔记啦！居里夫人小心研究放射性，记住危险物质只可由受训大人处理。"},
+ quote:{yue:"好奇求知，亦要小心安全。",cmn:"好奇求知，也要小心安全。"},
+ k:{yue:["居里夫人係一位好努力嘅科學家。","佢研究一種會發出能量嘅物質，叫做放射性。","危險嘅嘢唔好亂摸，要搵大人幫手。"],cmn:["居里夫人是一位很努力的科学家。","她研究一种会发出能量的物质，叫做放射性。","危险的东西不要乱摸，要找大人帮忙。"]},
+ p:{yue:["居里夫人研究放射性，發現新元素，兩次得到諾貝爾獎。","放射性物質有危險，今日科學家會用防護裝備小心處理。","佢嘅努力提醒我哋：求知同安全一樣重要。"],cmn:["居里夫人研究放射性，发现新元素，两次得到诺贝尔奖。","放射性物质有危险，今天科学家会用防护装备小心处理。","她的努力提醒我们：求知和安全一样重要。"]},
+ vocab:[["研究","🔬","仔細查探，搵答案"],["獎項","🏅","表揚做得好嘅獎"],["安全","✅","無危險，好安心"]],
+ tip:"親子共學：傾吓屋企邊啲嘢要由大人處理，遇到唔識嘅物質唔好觸摸。",
+ kq:{q:"居里夫人研究咩？",opts:[["放射性","🔬"],["點樣整蛋糕","🍰"]],ans:0,hint:"一種會發出能量嘅物質。"},
+ pq:{q:"居里夫人得到幾多次諾貝爾獎？",opts:[["兩次","🏅"],["一次都冇","0️⃣"],["十次","🔟"]],ans:0,hint:"好厲害，唔止一次。"},
+ seq:["居里夫人努力研究","發現放射性新元素","兩次得到諾貝爾獎"]}
+,{id:"hk_kaitak",name:"啟德機場",cat:"hkLocal",era:"香港生活歷史",years:"1925 年啟用 · 1998 年關閉",sort:1925,icon:"✈️",color:"#CDEBFF",treasure:"啟德跑道",tIcon:"🛫",added:"2026-12-19",
+ action:{yue:"飛機低低飛過九龍城上空，慢慢降落喺啟德跑道上面。",cmn:"飞机低低飞过九龙城上空，慢慢降落在启德跑道上面。"},
+ quote:{yue:"飛機飛過，香港故事喺天空。",cmn:"飞机飞过，香港故事在天空。"},
+ k:{yue:["以前香港嘅機場喺九龍，叫啟德機場。","飛機降落嗰陣，會低低飛過大廈上空。","後來機場搬去赤鱲角，地方大好多。"],cmn:["以前香港的机场在九龙，叫启德机场。","飞机降落时，会低低飞过大厦上空。","后来机场搬去赤鱲角，地方大很多。"]},
+ p:{yue:["啟德機場喺 1925 年啟用，服務香港好多年。","飛機要低飛九龍城上空先降落，係好多人嘅共同回憶。","1998 年機場關閉，搬去赤鱲角嘅新機場。"],cmn:["启德机场在 1925 年启用，服务香港很多年。","飞机要低飞九龙城上空才降落，是很多人的共同回忆。","1998 年机场关闭，搬去赤鱲角的新机场。"]},
+ vocab:[["機場","✈️","飛機起飛降落嘅地方"],["飛機","🛫","喺天空飛嘅交通工具"],["搬遷","📦","搬去新地方"]],
+ tip:"親子共學：喺地圖搵吓九龍城同赤鱲角，傾吓機場點解要搬去大啲嘅地方。",
+ kq:{q:"以前香港機場叫咩名？",opts:[["啟德機場","✈️"],["月球機場","🌕"]],ans:0,hint:"喺九龍嗰個。"},
+ pq:{q:"啟德機場邊一年關閉，搬去赤鱲角？",opts:[["1998 年","✈️"],["1925 年","🛫"],["2025 年","📅"]],ans:0,hint:"1925 年係啟用年份。"},
+ seq:["1925 年啟德機場啟用","飛機低飛九龍城降落","1998 年搬去赤鱲角"]}
+,{id:"hk_aberdeen",name:"香港仔避風塘",cat:"hkLocal",era:"香港生活歷史",years:"漁民生活主題",sort:1965,icon:"⛵",color:"#CDEEDB",treasure:"住家艇",tIcon:"🛶",added:"2026-12-19",
+ action:{yue:"漁船慢慢搖，避風塘嘅水靜靜哋，漁民一家喺住家艇上面生活。",cmn:"渔船慢慢摇，避风塘的水静静的，渔民一家在住家艇上面生活。"},
+ quote:{yue:"靠海生活，珍惜大海。",cmn:"靠海生活，珍惜大海。"},
+ k:{yue:["香港仔避風塘有好多漁船。","以前好多漁民一家住喺船上面，叫住家艇。","佢哋出海捕魚，返嚟喺塘入面休息。"],cmn:["香港仔避风塘有很多渔船。","以前很多渔民一家住在船上面，叫住家艇。","他们出海捕鱼，回来在塘里面休息。"]},
+ p:{yue:["香港仔避風塘係漁船停泊避風嘅地方，水上人喺度生活。","以前唔少漁民住喺住家艇，捕魚維生，鄰里互相照應。","今日避風塘仍然見到漁船，係香港漁民生活嘅回憶。"],cmn:["香港仔避风塘是渔船停泊避风的地方，水上人在这里生活。","以前不少渔民住在住家艇，捕鱼维生，邻里互相照应。","今天避风塘仍然见到渔船，是香港渔民生活的回忆。"]},
+ vocab:[["漁民","🎣","出海捕魚嘅人"],["漁船","⛵","捕魚用嘅船"],["海灣","🌊","海水伸入陸地嘅地方"]],
+ tip:"親子共學：喺安全海旁數吓漁船，傾吓漁民點樣靠大海生活，要愛護海洋。",
+ kq:{q:"以前漁民一家住喺邊度？",opts:[["住家艇","🛶"],["飛機上面","✈️"]],ans:0,hint:"係一隻可以住人嘅船。"},
+ pq:{q:"避風塘有咩用？",opts:[["俾漁船停泊避風","⛵"],["俾飛機降落","🛫"],["種花嘅花園","🌸"]],ans:0,hint:"打風嗰陣船要搵安全地方。"},
+ seq:["漁民出海捕魚","漁船返避風塘休息","住家艇上鄰里生活"]}
+,{id:"hk_cheungchau",name:"長洲太平清醮",cat:"hkLocal",era:"香港傳統節日",years:"長洲傳統節日",sort:1900,icon:"🥯",color:"#FFE9A8",treasure:"平安包",tIcon:"🥯",added:"2026-12-19",
+ action:{yue:"飄色巡遊開始啦！小朋友扮成故事人物，平安包山高高企喺度。",cmn:"飘色巡游开始啦！小朋友扮成故事人物，平安包山高高站在那里。"},
+ quote:{yue:"平平安安，開開心心過節。",cmn:"平平安安，开开心心过节。"},
+ k:{yue:["長洲有一個傳統節日，叫太平清醮。","節日有飄色巡遊，小朋友扮成故事人物。","仲有平安包，祝大家平平安安。"],cmn:["长洲有一个传统节日，叫太平清醮。","节日有飘色巡游，小朋友扮成故事人物。","还有平安包，祝大家平平安安。"]},
+ p:{yue:["長洲太平清醮係島上流傳好耐嘅傳統節日，祈求平安。","飄色巡遊入面，小朋友扮成人物，好似飄喺半空咁。","搶包山係節日活動，參加者要受訓同有安全裝備，小朋友唔可以爬。"],cmn:["长洲太平清醮是岛上流传很久的传统节日，祈求平安。","飘色巡游里面，小朋友扮成人物，好像飘在半空一样。","抢包山是节日活动，参加者要受训和有安全装备，小朋友不可以爬。"]},
+ vocab:[["節日","🎉","大家一齊慶祝嘅日子"],["包子","🥯","蒸熟嘅麵包，平安包係其中一種"],["巡遊","🎊","隊伍沿街行，俾大家欣賞"]],
+ tip:"親子共學：畫一幅飄色巡遊圖畫，傾吓節日點樣祝大家平安；睇活動要由大人陪同。",
+ kq:{q:"太平清醮邊度舉行？",opts:[["長洲","🏝️"],["月球","🌕"]],ans:0,hint:"係一個小島。"},
+ pq:{q:"飄色巡遊入面小朋友做咩？",opts:[["扮成故事人物","🎭"],["爬上包山","🧗"],["揸飛機","✈️"]],ans:0,hint:"好似飄喺半空咁。"},
+ seq:["長洲居民慶祝太平清醮","飄色隊伍巡遊","平安包祝大家平安"]}
+,{id:"hk_mtr",name:"港鐵第一條線",cat:"hkLocal",era:"香港生活歷史",years:"1979 年觀塘線通車",sort:1979,icon:"🚇",color:"#FFD9E4",treasure:"第一列地鐵",tIcon:"🚇",added:"2026-12-19",
+ action:{yue:"列車開門啦！1979 年觀塘線通車，香港人多咗一種快快嘅交通工具。",cmn:"列车开门啦！1979 年观塘线通车，香港人多了一种快快的交通工具。"},
+ quote:{yue:"地鐵開通，出門更方便。",cmn:"地铁开通，出门更方便。"},
+ k:{yue:["以前香港人出門，多數坐巴士同電車。","1979 年，第一條地鐵線通車啦。","地鐵喺地下行，快快載大家去唔同地方。"],cmn:["以前香港人出门，多数坐巴士和电车。","1979 年，第一条地铁线通车啦。","地铁在地下行，快快载大家去不同地方。"]},
+ p:{yue:["港鐵第一條線係觀塘線，喺 1979 年通車。","地鐵喺隧道入面行，唔怕塞車，載好多乘客。","今日港鐵有好多條線，連接香港好多社區。"],cmn:["港铁第一条线是观塘线，在 1979 年通车。","地铁在隧道里面行，不怕塞车，载很多乘客。","今天港铁有很多条线，连接香港很多社区。"]},
+ vocab:[["地鐵","🚇","喺地下隧道行嘅列車"],["車站","🚉","上車落車嘅地方"],["通車","🎉","新鐵路線開始行駛"]],
+ tip:"親子共學：喺港鐵路線圖搵吓觀塘線，數吓經過幾多個站。",
+ kq:{q:"港鐵第一條線叫咩名？",opts:[["觀塘線","🚇"],["月球線","🌕"]],ans:0,hint:"1979 年通車嗰條。"},
+ pq:{q:"觀塘線邊一年通車？",opts:[["1979 年","🚇"],["1879 年","🕰️"],["2079 年","🚀"]],ans:0,hint:"好耐以前，但未夠一百年。"},
+ seq:["以前多坐巴士電車","1979 年觀塘線通車","今日港鐵連接好多社區"]}
 
 ];
 var DEFAULT_REWARDS=[
@@ -1886,7 +2008,7 @@ var UI_PAIRS=[
 ["🌱 K1–K3 啟蒙級","🌱 K1–K3 启蒙级"],["短故事 · 二選一小挑戰","短故事 · 二选一小挑战"],
 ["🌳 P1–P3 進階級","🌳 P1–P3 进阶级"],["長少少嘅故事 · 三選一 + 故事排排隊","长一点的故事 · 三选一 + 故事排排队"],
 ["🗺️ 歷史朋友圖書館","🗺️ 历史朋友图书馆"],["想自己揀先展開，唔展開都完全無問題。","想自己选才展开，不展开也完全没问题。"],
-["📚 展開睇全部 24 位歷史朋友同香港主題","📚 展开看全部 24 位历史朋友和香港主题"],
+["📚 展開睇全部 36 位歷史朋友同香港主題","📚 展开看全部 36 位历史朋友和香港主题"],
 ["只顯示未完成","只显示未完成"],["🌈 搵唔到呀，試吓其他關鍵字啦！","🌈 找不到呀，试试其他关键词啦！"],
 ["🗺️ 歷史地圖旅程","🗺️ 历史地图旅程"],
 ["沿住路慢慢行，完成一站插一支旗，下一站會發光等你。無排名、無倒數，行幾耐都得。","沿着路慢慢走，完成一站插一支旗，下一站会发光等你。无排名、无倒数，走多久都可以。"],
@@ -1917,7 +2039,7 @@ var UI_PAIRS=[
 ["👀 而家做咩：睇吓收集咗邊啲徽章","👀 现在做什么：看看收集了哪些徽章"],["做完去邊：撳徽章睇收藏卡，或者生成獎狀","做完去哪：点徽章看收藏卡，或者生成奖状"],
 ["👀 而家做咩：用星星換禮物券","👀 现在做什么：用星星换礼物券"],["做完去邊：交俾爸爸媽媽兌現","做完去哪：交给爸爸妈妈兑现"],
 ["🧭 更多探索（目標、重溫、程度）","🧭 更多探索（目标、复习、程度）"],
-["🔍 進階入口：搜尋／篩選全部 24 個單元（成人或想自己揀先展開）","🔍 进阶入口：搜索／筛选全部 24 个单元（成人或想自己选才展开）"]
+["🔍 進階入口：搜尋／篩選全部 36 個單元（成人或想自己揀先展開）","🔍 进阶入口：搜索／筛选全部 36 个单元（成人或想自己选才展开）"]
 ];
 function applyLangUI(){
   var target=state.uiLang||"zht",toCmn=target==="zhs",map={};
@@ -2136,7 +2258,7 @@ function renderNextGoal(){
       '<button class="btn blue sm" id="goalGo">▶ 開始目標：'+esc(gf.name)+"</button>";
   }
   else if(due.length)html+="<p style=\"margin:6px 0\">🔁 今日有 "+due.length+" 位朋友到期重溫，揀一位慢慢溫習啦。</p>";
-  else if(doneCount>=FIGURES.length)html+="<p style=\"margin:6px 0\">🏆 24 位朋友同香港主題全部完成晒！可以重溫最鍾意嘅故事，或者玩遊戲。</p>";
+  else if(doneCount>=FIGURES.length)html+="<p style=\"margin:6px 0\">🏆 36 位朋友同香港主題全部完成晒！可以重溫最鍾意嘅故事，或者玩遊戲。</p>";
   else{
     var nxt=FIGURES.filter(function(f){return !s.completed[f.id];})[0];
     html+="<p style=\"margin:6px 0\">完成今日人物之後，下一站係 "+nxt.icon+" "+esc(nxt.name)+"（已完成 "+doneCount+" / "+FIGURES.length+"）。</p>";
@@ -2189,7 +2311,7 @@ function renderGrid(){
   var list=FIGURES.filter(function(f){
     if(state.cat!=="all"&&f.cat!==state.cat)return false;
     if(state.onlyTodo&&s.completed[f.id])return false;
-    if(q&&(f.name+f.era+f.years+f.treasure).indexOf(q)<0)return false;
+    if(q&&(f.name+f.era+f.years+f.treasure+f.vocab.map(function(v){return v[0];}).join("")).indexOf(q)<0)return false;
     return true;
   });
   $("#figGrid").innerHTML=list.map(function(f){
@@ -2901,48 +3023,7 @@ $("#certBtn").addEventListener("click",function(){
     var doc='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>榮譽獎狀</title>'+
       '<style>body{font-family:"Noto Sans TC",sans-serif;background:#FFF9F5;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px}'+
       '.cert{background:linear-gradient(150deg,#FFF9E8,#FFEEF5);border:6px double #D99A16;border-radius:24px;padding:40px 30px;text-align:center;max-width:560px;width:100%}'+
-      '.cav{font-size:64px}.cname{font-size:32px;font-weight:900;color:#E86A92}h2{font-size:32px}</style></head><body>'+certHTML()+'
-<!-- update-check:start -->
-<script>
-(function(){try{
-var CUR="1.0.0",REPO="matthewksc1219/little-history-explorers",REMOTE=0;
-var K="uc2_"+REPO.replace(/\W/g,"_");
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
-function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}
-var l=(document.documentElement.lang||"").toLowerCase();if(l.indexOf("en")===0)return"en";if(l.indexOf("hans")>-1||l==="zh-cn")return"zh-Hans";return"zh-Hant"}
-var T={"zh-Hant":{t:"有新版本",u:"立即更新",l:"稍後提醒",s:"跳過此版",c:"關閉",f:"檢查頻率",d:"每日",w:"每週",o:"關閉檢查"},
-"zh-Hans":{t:"有新版本",u:"立即更新",l:"稍后提醒",s:"跳过此版",c:"关闭",f:"检查频率",d:"每日",w:"每周",o:"关闭检查"},
-"en":{t:"New version available",u:"Update now",l:"Remind me later",s:"Skip this version",c:"Close",f:"Check frequency",d:"Daily",w:"Weekly",o:"Off"}};
-function cmp(a,b){a=a.replace(/^v/,"").split(".").map(Number);b=b.replace(/^v/,"").split(".").map(Number);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0}
-function show(info){if(document.getElementById("uc2-banner"))return;var L=lang(),t=T[L];
-var notes=(info.notes&&(info.notes[L]||info.notes["zh-Hant"]))||"";
-var bar=document.createElement("div");bar.id="uc2-banner";bar.setAttribute("role","status");bar.setAttribute("aria-live","polite");
-bar.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#123332;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:16px;line-height:1.5;max-width:720px;margin:0 auto";
-function btn(label,fn,primary){var b=document.createElement("button");b.textContent=label;b.style.cssText="min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.5);cursor:pointer;font-size:16px;"+(primary?"background:#f59e0b;color:#111;border-color:transparent;font-weight:700":"background:transparent;color:#fff");b.onclick=fn;return b}
-var head=document.createElement("div");head.style.cssText="font-weight:700;font-size:18px";head.textContent="🔔 "+t.t+" v"+info.version;
-var body=document.createElement("div");body.textContent=notes;body.style.margin="4px 0 10px";
-var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
-row.appendChild(btn(t.u,function(){if(info.url&&REMOTE){window.open(info.url,"_blank","noopener")}else{location.reload()}},true));
-row.appendChild(btn(t.l,function(){ls("_snooze",String(Date.now()+7*864e5));bar.remove()}));
-row.appendChild(btn(t.s,function(){ls("_skip",info.version);bar.remove()}));
-var freq=ls("_freq")||"daily";
-var fb=btn(t.f+": "+(freq==="weekly"?t.w:freq==="off"?t.o:t.d),function(){var n=freq==="daily"?"weekly":freq==="weekly"?"off":"daily";ls("_freq",n);fb.textContent=t.f+": "+(n==="weekly"?t.w:n==="off"?t.o:t.d);freq=n});
-row.appendChild(fb);
-row.appendChild(btn("✕ "+t.c,function(){bar.remove()}));
-bar.appendChild(head);if(notes)bar.appendChild(body);bar.appendChild(row);document.body.appendChild(bar)}
-function check(){var freq=ls("_freq")||"daily";if(freq==="off")return;
-var last=+ls("_last")||0,span=freq==="weekly"?7*864e5:864e5;if(Date.now()-last<span)return;
-var urls=[];if(location.protocol==="http:"||location.protocol==="https:")urls.push("version.json");
-if(!urls.length)return;ls("_last",String(Date.now()));
-(function next(i){if(i>=urls.length)return;fetch(urls[i],{cache:"no-store",credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(info){
-if(!info||!info.version||cmp(info.version,CUR)<=0)return;
-if(ls("_skip")===info.version)return;if(Date.now()<(+ls("_snooze")||0))return;show(info)}).catch(function(){next(i+1)})})(0)}
-window.UpdateCheck={checkNow:function(){ls("_last","0");check()},setFrequency:function(f){ls("_freq",f)},current:CUR};
-setTimeout(check,2500);
-}catch(e){}})();
-</script>
-<!-- update-check:end -->
-</body></html>';
+      '.cav{font-size:64px}.cname{font-size:32px;font-weight:900;color:#E86A92}h2{font-size:32px}</style></head><body>'+certHTML()+'</body></html>';
     downloadFile("榮譽獎狀-"+cur().name+".html",doc,"text/html");
     toast("📜 獎狀已下載");
   });
@@ -3129,7 +3210,19 @@ var DEEP={
  hk_ferry:["點解仲有人坐小輪過海？",["船程短，又可以睇海港風景","小輪去到月球","海港唔見咗"],0,"風景好靚。","維多利亞港","以前靠渡輪過海多，今日仲有海底隧道同地鐵。"],
  hk_lion:["獅子山點解成為香港象徵？",["陪住幾代人，代表努力同守望","山上有真獅子","山會行路"],0,"共同回憶好重要。","九龍與新界之間","以前遠望獅子山，今日仍然係地標。"],
  hk_classroom:["以前同今日課室最大分別係咩？",["今日多咗科技設備","以前無老師","今日無書"],0,"黑板變投影。","香港學校","以前粉筆黑板，今日電腦投影。"],
- hk_library:["借書點解要準時歸還？",["等其他人都可以睇","書會自己返嚟","唔使睇完"],0,"分享資源。","各區公共圖書館","以前借書用卡，今日可以用圖書證同網上續借。"]
+ hk_library:["借書點解要準時歸還？",["等其他人都可以睇","書會自己返嚟","唔使睇完"],0,"分享資源。","各區公共圖書館","以前借書用卡，今日可以用圖書證同網上續借。"],
+ luban:["傳說同史實點樣分？",["傳說係流傳故事，要標示清楚","傳說一定係真","唔使分"],0,"鋸草葉係傳說。","春秋魯國一帶","以前用手工工具，今日有電動工具，大人先好用。"],
+ simaqian:["點解要記錄歷史？",["等後人知道以前發生咩事","為咗寫好多字","唔使讀書"],0,"記錄先可以傳落去。","西漢長安一帶","以前寫竹簡，今日用電腦記錄。"],
+ zhugeliang:["草船借箭點解唔係史實？",["佢係小說《三國演義》情節","因為無船","因為天氣好"],0,"分清小說同歷史。","三國蜀漢（成都一帶）","以前靠讀書學習，今日可以查證資料。"],
+ zhenghe:["船隊去遠方交流有咩好？",["認識唔同文化同人民","去海底玩","唔使返嚟"],0,"交流令人互相了解。","由中國沿海去東南亞、南亞、東非","以前坐帆船，今日坐輪船飛機。"],
+ davinci:["觀察點樣幫畫畫同發明？",["睇清楚細節，先諗到新設計","唔使開眼","畫完先睇"],0,"好奇加觀察。","意大利佛羅倫斯一帶","以前用素描本，今日用平板畫畫。"],
+ newton:["蘋果故事應該點理解？",["係流傳故事，唔係實驗記錄","係即時新聞","蘋果識講嘢"],0,"故事啟發思考。","英國劍橋一帶","以前靠觀察思考，今日用儀器測量重力。"],
+ edison:["點解話愛迪生唔係發明電燈本身？",["佢令電燈更實用，之前已有人研究電燈","佢唔鍾意燈","電燈係太陽"],0,"貢獻要講準確。","美國新澤西一帶","以前用蠟燭油燈，今日用電燈。"],
+ curie:["點解放射性物質要小心？",["有危險，要由受訓大人用防護處理","因為好重","因為會唱歌"],0,"安全第一。","法國巴黎","以前防護少，今日有嚴格安全措施。"],
+ hk_kaitak:["啟德飛機點解令人難忘？",["低飛九龍城上空先降落","飛去月球","喺海底降落"],0,"市區機場好特別。","九龍啟德、九龍城","以前機場喺市區，今日喺赤鱲角。"],
+ hk_aberdeen:["水上人生活有咩特色？",["住喺船上面，靠海捕魚生活","住喺山頂","唔使飲水"],0,"住家艇係回憶。","香港仔避風塘","以前住住家艇多，今日多住岸上。"],
+ hk_cheungchau:["搶包山點解小朋友唔可以爬？",["要受訓同安全裝備，保護參加者","包山太好食","唔使大人陪"],0,"安全最重要。","長洲","以前島民慶祝，今日好多訪客一齊欣賞。"],
+ hk_mtr:["地鐵點樣改變香港生活？",["出門更快，連接好多社區","令人唔使出門","街道消失"],0,"1979 年觀塘線開始。","觀塘線沿線","以前坐巴士電車多，今日地鐵好方便。"]
 };
 function deepHTML(f){
   var d=DEEP[f.id];if(!d)return "";
@@ -3163,16 +3256,28 @@ function bindDeep(f){
 
 /* ================= P3：來源透明化 ================= */
 function sourceInfo(f){
-  var type=f.id==="mulan"?"傳說":(f.cat==="hkLocal"?"生活歷史":"史實");
+  var type=f.id==="mulan"?"傳說":((f.id==="luban"||f.id==="zhugeliang"||f.id==="newton")?"史實／傳說標示":(f.cat==="hkLocal"?"生活歷史":"史實"));
   var src={
     hk_tram:"香港電車公司公開歷史資料（1904 年通車）",
     hk_ferry:"天星小輪公開歷史資料（渡海服務源於 1888 年）",
     hk_lion:"香港地理及公共資料（山形與位置）",
     hk_classroom:"生活歷史：長輩口述與香港教育史常識，屬概括描述",
     hk_library:"康樂及文化事務署公共圖書館服務資料",
-    mulan:"《木蘭辭》民間傳說，非確實歷史人物記錄"
+    mulan:"《木蘭辭》民間傳說，非確實歷史人物記錄",
+    luban:"公開歷史資料：春秋巧匠；鋸草葉等工具故事屬傳說，已標示",
+    simaqian:"公開歷史資料：《史記》作者，年份用「約」",
+    zhugeliang:"公開歷史資料：蜀漢丞相；草船借箭屬小說情節、木牛流馬細節屬傳說，已標示",
+    zhenghe:"公開歷史資料：明朝七下西洋（1371–1433）",
+    davinci:"公開歷史資料：Leonardo da Vinci（1452–1519）",
+    newton:"公開歷史資料：Isaac Newton（1643–1727）；蘋果故事屬流傳講法，已標示",
+    edison:"公開歷史資料：Thomas Edison（1847–1931）；貢獻為電燈實用化，非發明電燈本身",
+    curie:"公開歷史資料：Marie Curie（1867–1934），兩次諾貝爾獎；附輻射安全提示",
+    hk_kaitak:"香港機場歷史公開資料：啟德 1925 年啟用、1998 年關閉搬往赤鱲角",
+    hk_aberdeen:"香港漁民生活公開資料：避風塘、住家艇與水上人生活概括",
+    hk_cheungchau:"長洲太平清醮公開資料：飄色、平安包、搶包山；節日由來適齡簡化",
+    hk_mtr:"港鐵公開歷史資料：觀塘線 1979 年通車，為第一條地鐵線"
   }[f.id]||"公開歷史資料核對（年份／任期以通行記載為準，不確定者標「約」）";
-  return {type:type,source:src,checked:"2026-12-13",
+  return {type:type,source:src,checked:f.added||"2026-12-13",
     age:"K1–P3 適齡：短句、圖像化、低刺激；現代人物只用中性事實。"};
 }
 
@@ -3700,13 +3805,14 @@ lam:"女性領導與公共事務",lee:"安全、守法與守護社區",chen:"青
 hu_yb:"改革、嘗試與進步",zhao:"農村生活與食物來源",jiang:"香港澳門回歸與交流",
 hu_jt:"和諧相處、互相幫助",xi:"夢想、努力與幸福生活",hk_tram:"香港交通變遷與社區觀察",
 hk_ferry:"維港交通與地理位置",hk_lion:"香港地標與共同回憶",hk_classroom:"昔日與今日校園生活",
-hk_library:"閱讀習慣、借還規則與分享資源"};
+hk_library:"閱讀習慣、借還規則與分享資源",luban:"觀察、工具與分辨傳說",simaqian:"記錄歷史與閱讀傳記",zhugeliang:"勤學、解難與分辨小說史實",zhenghe:"航海、交流與認識世界",davinci:"觀察、繪畫與設計",newton:"重力、思考與科學探究",edison:"實驗、堅持與準確理解貢獻",curie:"研究、安全與女性科學家",hk_kaitak:"香港機場變遷與社區回憶",hk_aberdeen:"漁民生活與愛護海洋",hk_cheungchau:"傳統節日、平安與安全參與",hk_mtr:"香港交通變遷與社區連繫"};
 function curriculumFor(f){
 var subjects=["中文","普通話"],skills=["聆聽","詞彙","口語"],grades=["K1–K3","P1","P2","P3"];
 if(f.cat==="ancient1"||f.cat==="ancient2"){subjects.push("常識","價值觀教育","時間概念");skills.push("排序","時間");}
 if(f.cat==="modern"){subjects.push("常識","價值觀教育","時間概念","生活技能");skills.push("排序","時間");grades=["K3","P1","P2","P3"];}
 if(f.cat==="hk"||f.cat==="leader"){subjects.push("常識","價值觀教育","時間概念");skills.push("時間","排序");grades=["P1","P2","P3"];}
 if(f.cat==="hkLocal"){subjects.push("常識","生活技能","時間概念","價值觀教育");skills.push("排序","時間");}
+if(f.cat==="world"){subjects.push("常識","價值觀教育","時間概念");skills.push("排序","時間");}
 if(f.id==="libai"||f.id==="kongzi")subjects.push("價值觀教育");
 return {subjects:subjects.filter(function(v,i,a){return a.indexOf(v)===i;}),
 skills:skills.filter(function(v,i,a){return a.indexOf(v)===i;}),grades:grades,
@@ -3847,8 +3953,8 @@ var a=state.contentAudit[f.id]||{};
 var info=sourceInfo(f);
 return {checks:a.checks||{},notes:a.notes||info.source,
 sensitive:a.sensitive||(f.id==="mulan"?"傳說人物，必須清楚標示，唔當真實記錄。":
-(f.cat==="hk"||f.cat==="leader")?"現代政治人物：只用中性事實，避免評價性或宣傳式語言。":"無特別敏感內容，仍需適齡檢查。"),
-revision:a.revision||"P3 建立內容；P4 加入審核制度；P5 加入修訂紀錄與古今對照。",checked:a.checked||info.checked,type:info.type,age:info.age};
+(f.cat==="hk"||f.cat==="leader")?"現代政治人物：只用中性事實，避免評價性或宣傳式語言。":f.id==="curie"?"放射性危險：只作適齡安全提示，危險物質由受訓大人處理。":f.id==="hk_cheungchau"?"傳統節日：唔渲染宗教恐懼；搶包山只限受訓參加者，小朋友唔爬。":(f.id==="luban"||f.id==="zhugeliang"||f.id==="newton")?"傳說／小說情節必須清楚標示，唔當史實。":"無特別敏感內容，仍需適齡檢查。"),
+revision:a.revision||(f.added?f.added+" 新增單元：故事、機關、跟讀、詞彙、挑戰、複述、古今對照與來源標示齊備。":"P3 建立內容；P4 加入審核制度；P5 加入修訂紀錄與古今對照。"),checked:a.checked||info.checked,type:info.type,age:info.age};
 }
 function auditDoneCount(f){
 var a=auditFor(f);
@@ -4034,7 +4140,7 @@ return '<div class="voucher"><span style="flex:1"><b>'+esc(f.date)+"</b> · "+es
 '<p class="sub" id="p4FaultOut">揀一個情境，系統會即刻套用安全處理。</p></div>'+
 
 '<div class="card"><h3 style="margin-top:0;font-weight:900">📚 香港課程對照搜尋（教學建議，非官方認證）</h3>'+
-'<p class="sub">24 位人物／香港主題已標籤年級、常識、中文、普通話、價值觀、生活技能同時間概念；標籤只供老師選材參考。</p>'+
+'<p class="sub">36 位人物／香港主題已標籤年級、常識、中文、普通話、價值觀、生活技能同時間概念；標籤只供老師選材參考。</p>'+
 '<div class="field"><select id="p4CurrGrade" aria-label="年級"><option value="">全部年級</option><option>K1–K3</option><option>K3</option><option>P1</option><option>P2</option><option>P3</option></select>'+
 '<select id="p4CurrSubject" aria-label="科目"><option value="">全部科目</option><option>常識</option><option>中文</option><option>普通話</option><option>價值觀教育</option><option>生活技能</option><option>時間概念</option></select>'+
 '<select id="p4CurrSkill" aria-label="技能"><option value="">全部技能</option><option>聆聽</option><option>詞彙</option><option>排序</option><option>時間</option><option>口語</option><option>專注</option></select>'+
@@ -4072,7 +4178,7 @@ Object.keys(map).map(function(k){return '<option value="'+k+'">'+map[k].label+"<
 '<div class="field"><label style="font-weight:900">審核單元：</label><select id="p4AuditFig" aria-label="審核單元">'+
 FIGURES.map(function(f){return '<option value="'+f.id+'"'+(p4AuditFigId===f.id?" selected":"")+">"+f.icon+" "+esc(f.name)+"（"+auditDoneCount(f)+"/"+AUDIT_ITEMS.length+"）</option>";}).join("")+"</select></div>"+
 '<div id="p4AuditDetail"></div>'+
-'<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer;min-height:44px">查看全部 24 個單元審核狀態</summary>'+
+'<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer;min-height:44px">查看全部 36 個單元審核狀態</summary>'+
 '<div class="p4-table-wrap"><table class="kids"><thead><tr><th>單元</th><th>類型</th><th>核對日期</th><th>清單</th></tr></thead><tbody>'+
 FIGURES.map(function(f){var a=auditFor(f);return "<tr><td>"+f.icon+" "+esc(f.name)+"</td><td>"+esc(a.type)+"</td><td>"+esc(a.checked)+"</td><td>"+auditDoneCount(f)+"/"+AUDIT_ITEMS.length+"</td></tr>";}).join("")+
 "</tbody></table></div></details></div>"+
@@ -4985,7 +5091,7 @@ function p5T(yue,cmn){return state.lang==="cmn"?cmn:yue;}
 function p5GuideHTML(now,next,id){
   return '<div class="p5-guide" '+(id?'id="'+id+'" ':"")+'role="status"><span class="now">👀 '+p5T("而家做咩","现在做什么")+'：'+now+'</span><span class="arr">➡</span><span class="next">'+p5T("做完去邊","做完去哪")+'：'+next+'</span></div>';
 }
-/* ---------- 古今生活對照（24 單元） ----------
+/* ---------- 古今生活對照（36 單元） ----------
    [主題, 以前圖, 以前(粵), 以前(普), 而家圖, 而家(粵), 而家(普), P因果題, 選項, 答案, 提示] */
 var COMPARE_P5={
 kongzi:["學習","📜","喺竹簡上面讀書","在竹简上面读书","📱","用平板點讀故事","用平板点读故事","點解今日更多小朋友可以學習？",["書本同學校更普及","竹簡變大咗","唔使老師"],0,"諗吓學校同書本多咗。"],
@@ -5011,7 +5117,19 @@ hk_tram:["香港交通","🚋","電車係主要交通工具","电车是主要交
 hk_ferry:["過海方法","⛴️","靠小輪渡海去對岸","靠小轮渡海去对岸","🚇","有海底隧道同地鐵過海","有海底隧道和地铁过海","點解仲有人坐小輪過海？",["船程短，又可以睇海港風景","小輪去到月球","海港唔見咗"],0,"風景好靚。"],
 hk_lion:["社區地標","⛰️","遠望獅子山陪住香港人","远望狮子山陪着香港人","🦁","獅子山仍然係香港象徵","狮子山仍然是香港象征","獅子山點解成為香港象徵？",["陪住幾代人，代表努力同守望","山上有真獅子","山會行路"],0,"共同回憶好重要。"],
 hk_classroom:["課室學習","🖍️","用粉筆喺黑板寫字","用粉笔在黑板写字","🖥️","用電腦投影上堂","用电脑投影上课","投影教學有咩方便？",["圖片同影片即刻俾全班睇","老師唔使講嘢","學生唔使睇書"],0,"全班一齊睇得清。"],
-hk_library:["借書方法","🪪","用借書卡記錄借書","用借书卡记录借书","📱","用圖書證同網上續借","用图书证和网上续借","借書點解要準時歸還？",["等其他人都可以睇","書會自己返嚟","唔使睇完"],0,"分享資源。"]
+hk_library:["借書方法","🪪","用借書卡記錄借書","用借书卡记录借书","📱","用圖書證同網上續借","用图书证和网上续借","借書點解要準時歸還？",["等其他人都可以睇","書會自己返嚟","唔使睇完"],0,"分享資源。"],
+luban:["做工具","🌿","傳說由草葉細齒得到鋸嘅靈感","传说由草叶细齿得到锯的灵感","🪚","今日用電動工具要由大人操作","今天用电动工具要由大人操作","點解鋒利工具要由大人使用？",["大人受過訓練，比較安全","工具識自己行","小朋友唔使用手"],0,"安全最重要。"],
+simaqian:["記錄歷史","📜","喺竹簡上面一筆一筆寫","在竹简上面一笔一笔写","💻","用電腦記錄同保存資料","用电脑记录和保存资料","電腦記錄有咩方便？",["容易保存同搜尋","唔使寫字","歷史會自己寫"],0,"保存同搵資料都快。"],
+zhugeliang:["分清故事同史實","📖","小說情節好精彩","小说情节很精彩","🔎","查證先知邊啲係史實","查证才知道哪些是史实","點解要分清小說同史實？",["唔好將故事當成真事","小說唔好睇","史實唔重要"],0,"草船借箭係小說情節。"],
+zhenghe:["出海航行","⛵","坐大帆船慢慢去遠方","坐大帆船慢慢去远方","🚢","坐大輪船同飛機去世界各地","坐大轮船和飞机去世界各地","今日去遠方點解快咗？",["交通工具更快更安全","大海變細咗","唔使出門"],0,"船同飛機都進步咗。"],
+davinci:["畫畫觀察","🎨","用筆喺紙上面素描","用笔在纸上面素描","📷","用相機同平板記錄影像","用相机和平板记录影像","素描觀察有咩好處？",["慢慢睇清楚細節","唔使開眼","畫完會自己郁"],0,"留心睇，先畫得好。"],
+newton:["理解重力","🍎","流傳蘋果跌落嚟嘅故事","流传苹果掉下来的故事","🚀","用重力知識設計太空飛行","用重力知识设计太空飞行","重力知識點樣幫人類？",["理解星球運動同飛行","令蘋果飛起","唔使食飯"],0,"地球同星球都受引力影響。"],
+edison:["夜晚照明","🕯️","以前夜晚靠蠟燭同油燈","以前夜晚靠蜡烛和油灯","💡","今日開電燈就有光","今天开电灯就有光","實用電燈點樣改變生活？",["夜晚都可以安全做事同讀書","太陽唔再升起","唔使瞓覺"],0,"光令夜晚方便好多。"],
+curie:["科學研究安全","🔬","以前防護知識比較少","以前防护知识比较少","🧤","今日用防護裝備小心研究","今天用防护装备小心研究","點解研究危險物質要防護？",["保護自己同其他人安全","裝備好靚","唔使做實驗"],0,"安全同求知一樣重要。"],
+hk_kaitak:["香港機場","✈️","啟德機場喺九龍市區","启德机场在九龙市区","🛫","赤鱲角機場地方大好多","赤鱲角机场地方大很多","機場點解要搬去赤鱲角？",["需要更大地方同跑道","飛機想游水","九龍唔見咗"],0,"大機場先容納更多飛機。"],
+hk_aberdeen:["漁民生活","🛶","漁民一家住喺住家艇","渔民一家住在住家艇","🏠","今日好多漁民住喺岸上屋企","今天很多渔民住在岸上家里","住家艇生活同岸上生活有咩唔同？",["住喺船上面，近住大海","完全一樣","唔使食飯"],0,"靠海生活係特色。"],
+hk_cheungchau:["傳統節日","🎊","以前島民慶祝太平清醮祈平安","以前岛民庆祝太平清醮祈平安","🥯","今日好多人去長洲睇飄色食平安包","今天很多人去长洲看飘色吃平安包","太平清醮最重要嘅心意係咩？",["祝大家平平安安","比賽邊個跑得快","唔使同人講嘢"],0,"平安係節日心意。"],
+hk_mtr:["香港交通","🚋","以前多坐巴士同電車出門","以前多坐巴士和电车出门","🚇","今日坐地鐵快快去好多地方","今天坐地铁快快去很多地方","地鐵點解唔怕塞車？",["喺地下隧道行，有自己路軌","地鐵識飛","街上面無車"],0,"隧道入面行好順暢。"]
 };
 function compareFor(f){return COMPARE_P5[f.id]||null;}
 /* ---------- 人物庫減壓 ---------- */
@@ -5033,8 +5151,8 @@ function renderLibraryP5(){
   '<div class="p5-lib-group"><h3>🌱 '+p5T("未完成，慢慢嚟","未完成，慢慢来")+'</h3><p class="sub">'+
     (todo.length?p5T("呢度只顯示頭幾位未完成，唔會一次過逼你揀晒。","这里只显示头几位未完成，不会一次过逼你选完。"):p5T("全部完成晒啦，可以重溫最鍾意嘅故事。","全部完成啦，可以复习最喜欢的故事。"))+'</p>'+
     (todo.length?'<div class="p5-lib-row">'+todo.map(function(f){return p5MiniCard(f);}).join("")+'</div>':"")+'</div>'+
-  '<div class="p5-lib-group"><h3>🇭🇰 '+p5T("香港主題","香港主题")+'</h3><p class="sub">'+p5T("電車、小輪、獅子山、昔日課室同圖書館，喺我哋身邊嘅生活歷史。","电车、小轮、狮子山、昔日课室和图书馆，在我们身边的生活历史。")+'</p>'+
-    '<div class="p5-lib-row">'+hk.map(function(f){return p5MiniCard(f);}).join("")+'</div></div>'+
+  '<details class="p5-fold"><summary>🇭🇰 '+p5T("香港主題","香港主题")+' <span class="p5-badge info">'+hk.filter(function(f){return s.completed[f.id];}).length+' / '+hk.length+' 已完成</span></summary><p class="sub">'+p5T("電車、小輪、獅子山、課室、圖書館、啟德機場、避風塘、太平清醮同港鐵，喺我哋身邊嘅生活歷史。","电车、小轮、狮子山、课室、图书馆、启德机场、避风塘、太平清醮和港铁，在我们身边的生活历史。")+'</p>'+
+    '<div class="p5-lib-row">'+hk.map(function(f){return p5MiniCard(f);}).join("")+'</div></details>'+
   cats.map(function(c){
     var list=FIGURES.filter(function(f){return f.cat===c.id;});
     var doneN=list.filter(function(f){return s.completed[f.id];}).length;
@@ -5283,7 +5401,7 @@ function revisionHistory(f){
   var a=auditFor(f),info=sourceInfo(f);
   var stored=(state.contentAudit[f.id]&&state.contentAudit[f.id].revisions)||[];
   var base=[{date:a.checked||info.checked,
-    text:"P5 核對：故事、詞彙、題目與古今對照已按適齡原則整理。",
+    text:f.added?"新增單元核對：故事、機關、跟讀、詞彙、挑戰、複述、古今對照與來源標示已按適齡原則整理。":"P5 核對：故事、詞彙、題目與古今對照已按適齡原則整理。",
     reason:"確保史實／傳說標示清楚，現代人物只用中性事實。",
     sourceType:info.type,baseline:true}];
   return base.concat(stored);
@@ -5579,7 +5697,7 @@ function p5ParentHTML(){
     var rows=FIGURES.filter(function(f){
       return state.contentAudit[f.id]&&state.contentAudit[f.id].revisions&&state.contentAudit[f.id].revisions.length;
     });
-    if(!rows.length)return '<p class="sub">未有成人新增修訂；24 個單元均有系統基線核對紀錄（2026-12-13）。</p>';
+    if(!rows.length)return '<p class="sub">未有成人新增修訂；36 個單元均有系統基線核對紀錄（舊單元 2026-12-13、新單元 2026-12-19）。</p>';
     return rows.map(function(f){
       var last=state.contentAudit[f.id].revisions.slice(-1)[0];
       return '<div class="voucher"><span style="flex:1">'+f.icon+' <b>'+esc(f.name)+'</b> · '+esc(last.date)+' · '+esc(last.sourceType)+
@@ -5764,7 +5882,7 @@ function bindP5Parent(){
 - 傳送前必須預覽匿名匯總（不含姓名、頭像、學校、備註原文、錄音），成人逐次確認先傳。
 - AI 只作建議，需成人判斷；不可改寫史實、不可直接同兒童聊天、不可自動改難度／派獎勵。 */
 function p6T(zht,zhs,en){return state.uiLang==="en"?en:(state.uiLang==="zhs"?zhs:zht);}
-var VOCAB_EN={"老師":"teacher","學習":"learning","禮貌":"politeness","紙":"paper","發明":"invention","樹皮":"tree bark","星星":"stars","地震":"earthquake","科學家":"scientist","勇敢":"brave","孝順":"filial love","英雄":"hero","詩":"poem","月亮":"moon","故鄉":"hometown","印刷":"printing","字粒":"movable type piece","工匠":"craftsman","鐵路":"railway","工程師":"engineer","隧道":"tunnel","和平":"peace","國家":"country","幸福":"happiness","回歸":"reunification","特首":"Chief Executive","紫荊花":"bauhinia flower","公務員":"civil servant","基建":"infrastructure","服務":"to serve","房屋":"housing","土地":"land","關心":"to care","認真":"serious / focused","經驗":"experience","希望":"hope","警察":"police officer","守護":"to protect","安全":"safe","雜誌":"magazine","青年":"young people","進步":"progress","改革":"reform","親切":"kind / friendly","成長":"to grow up","農民":"farmer","收成":"harvest","農村":"village / countryside","發展":"development","現代化":"modernisation","創新":"innovation","和諧":"harmony","奧運會":"Olympic Games","互相幫助":"helping each other","夢想":"dream","奮鬥":"to strive","合作":"cooperation","電車":"tram","路軌":"tram track","街道":"street","小輪":"ferry","海港":"harbour","碼頭":"pier","山峰":"mountain peak","地標":"landmark","黑板":"blackboard","粉筆":"chalk","課室":"classroom","圖書館":"library","借書":"borrowing books","故事":"story"};
+var VOCAB_EN={"老師":"teacher","學習":"learning","禮貌":"politeness","紙":"paper","發明":"invention","樹皮":"tree bark","星星":"stars","地震":"earthquake","科學家":"scientist","勇敢":"brave","孝順":"filial love","英雄":"hero","詩":"poem","月亮":"moon","故鄉":"hometown","印刷":"printing","字粒":"movable type piece","工匠":"craftsman","鐵路":"railway","工程師":"engineer","隧道":"tunnel","和平":"peace","國家":"country","幸福":"happiness","回歸":"reunification","特首":"Chief Executive","紫荊花":"bauhinia flower","公務員":"civil servant","基建":"infrastructure","服務":"to serve","房屋":"housing","土地":"land","關心":"to care","認真":"serious / focused","經驗":"experience","希望":"hope","警察":"police officer","守護":"to protect","安全":"safe","雜誌":"magazine","青年":"young people","進步":"progress","改革":"reform","親切":"kind / friendly","成長":"to grow up","農民":"farmer","收成":"harvest","農村":"village / countryside","發展":"development","現代化":"modernisation","創新":"innovation","和諧":"harmony","奧運會":"Olympic Games","互相幫助":"helping each other","夢想":"dream","奮鬥":"to strive","合作":"cooperation","電車":"tram","路軌":"tram track","街道":"street","小輪":"ferry","海港":"harbour","碼頭":"pier","山峰":"mountain peak","地標":"landmark","黑板":"blackboard","粉筆":"chalk","課室":"classroom","圖書館":"library","借書":"borrowing books","故事":"story","木工":"carpentry","鋸":"saw","工具":"tools","歷史":"history","記錄":"record","傳記":"biography","勤學":"diligent study","智慧":"wisdom","丞相":"chancellor (prime minister)","航海":"voyage / sailing","船隊":"fleet","交流":"exchange","繪畫":"painting","觀察":"observation","設計":"design","重力":"gravity","蘋果":"apple","思考":"thinking","電燈":"electric light","實驗":"experiment","堅持":"persistence","研究":"research","獎項":"award","機場":"airport","飛機":"aeroplane","搬遷":"relocation","漁民":"fisherfolk","漁船":"fishing boat","海灣":"bay","節日":"festival","包子":"bun","巡遊":"parade","地鐵":"MTR / underground railway","車站":"station","通車":"opening of a railway line"};
 var UI_EN={
 "小小歷史探索家":"Little History Explorers","K1–P3 SEN 雙語互動樂園":"K1–P3 SEN Bilingual Play Park",
 "⚙️ 設定":"⚙️ Settings","🫧 休息":"🫧 Rest","👧 學童檔案":"👧 Learner profiles","🗣️ 語言":"🗣️ Language",
@@ -5782,7 +5900,7 @@ var UI_EN={
 "🌱 K1–K3 啟蒙級":"🌱 K1–K3 Starter level","短故事 · 二選一小挑戰":"Short stories · 2-choice mini challenge",
 "🌳 P1–P3 進階級":"🌳 P1–P3 Explorer level","長少少嘅故事 · 三選一 + 故事排排隊":"Longer stories · 3 choices + story sequencing",
 "🗺️ 歷史朋友圖書館":"🗺️ History friends library","想自己揀先展開，唔展開都完全無問題。":"Open only if you want to choose yourself — no problem if you don't.",
-"📚 展開睇全部 24 位歷史朋友同香港主題":"📚 Show all 24 history friends and Hong Kong topics",
+"📚 展開睇全部 36 位歷史朋友同香港主題":"📚 Show all 36 history friends and Hong Kong topics",
 "只顯示未完成":"Show unfinished only","🌈 搵唔到呀，試吓其他關鍵字啦！":"🌈 Not found — try another keyword!",
 "🗺️ 歷史地圖旅程":"🗺️ History map journey",
 "沿住路慢慢行，完成一站插一支旗，下一站會發光等你。無排名、無倒數，行幾耐都得。":"Walk along the path slowly. Finish a stop to plant a flag; the next stop glows for you. No rankings, no countdown.",
@@ -5820,7 +5938,7 @@ var UI_EN={
 "👀 而家做咩：用星星換禮物券":"👀 Now: swap stars for a voucher",
 "做完去邊：交俾爸爸媽媽兌現":"Next: give it to your grown-ups",
 "🧭 更多探索（目標、重溫、程度）":"🧭 More exploring (goals, review, level)",
-"🔍 進階入口：搜尋／篩選全部 24 個單元（成人或想自己揀先展開）":"🔍 Advanced: search / filter all 24 units (for grown-ups, or if you want to choose)"
+"🔍 進階入口：搜尋／篩選全部 36 個單元（成人或想自己揀先展開）":"🔍 Advanced: search / filter all 36 units (for grown-ups, or if you want to choose)"
 };
 
 /* ---------- 雙模式：一般（兒童）／進階（成人） ---------- */
@@ -6158,7 +6276,7 @@ return c.toDataURL("image/png");
 }
 function p6Readme(){
 return "# 小小歷史探索家 Little History Explorers\n\n"+
-"K1–P3 SEN 雙語（粵語／普通話朗讀）歷史互動樂園：19 位歷史人物＋5 個香港本地主題、雙模式（一般兒童／進階成人）、繁／簡／英介面、成人區本機分析＋自帶 AI Agent（最多 5 個，本地優先）。\n\n"+
+"K1–P3 SEN 雙語（粵語／普通話朗讀）歷史互動樂園：27 位歷史人物＋9 個香港本地主題、雙模式（一般兒童／進階成人）、繁／簡／英介面、成人區本機分析＋自帶 AI Agent（最多 5 個，本地優先）。\n\n"+
 "## 使用\n- 離線版：直接開啟 index.html（單一檔案、零外部依賴、真離線核心流程）。\n- GitHub Pages：將 index.html 放到倉庫根目錄，Settings → Pages → Deploy from a branch（main / root）。首次開啟需要網絡，之後核心功能本機運行；單檔無完整 service worker。\n\n"+
 "## 私隱\n- 每位訪客資料只存自己裝置（localStorage），唔收集兒童資料、冇追蹤、永不賣廣告。\n- AI Key 成人自備、只存自己裝置（預設 session），匯出／備份／同步碼自動剔除；傳送前預覽匿名匯總並逐次確認。\n- 公開倉庫只放程式碼，唔好放兒童進度、備份或 Key。\n\n"+
 "## 授權提示\n發布前請自行確認倉庫授權條款同內容來源；史實以程式內審核清單為準。\n";

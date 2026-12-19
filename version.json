@@ -1,10 +1,10 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "released": "2026-12-19",
   "url": "https://github.com/matthewksc1219/little-history-explorers",
   "notes": {
-    "zh-Hant": "加入新版本提示：發現更新會溫和提醒，可稍後或跳過。",
-    "zh-Hans": "加入新版本提示：发现更新会温和提醒，可稍后或跳过。",
-    "en": "Adds gentle update notifications with remind-later and skip options."
+    "zh-Hant": "新增 12 個歷史單元（魯班、司馬遷、諸葛亮、鄭和、達文西、牛頓、愛迪生、居里夫人、啟德機場、香港仔避風塘、長洲太平清醮、港鐵第一條線），總數 36 個。",
+    "zh-Hans": "新增 12 个历史单元（鲁班、司马迁、诸葛亮、郑和、达文西、牛顿、爱迪生、居里夫人、启德机场、香港仔避风塘、长洲太平清醮、港铁第一条线），总数 36 个。",
+    "en": "Adds 12 new history units (36 total), including world figures and Hong Kong local history."
   }
 }
