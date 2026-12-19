@@ -1,10 +1,10 @@
 {
-  "version": "1.2.0",
+  "version": "2.0.0",
   "released": "2026-12-19",
   "url": "https://github.com/matthewksc1219/little-history-explorers",
   "notes": {
-    "zh-Hant": "再新增 12 個歷史單元（祖沖之、玄奘、王羲之、李時珍、伽利略、萊特兄弟、海倫·凱勒、貝多芬、大澳棚屋、賽龍舟、圍村盆菜、香港天文台），總數 48 個。",
-    "zh-Hans": "再新增 12 个历史单元（祖冲之、玄奘、王羲之、李时珍、伽利略、莱特兄弟、海伦·凯勒、贝多芬、大澳棚屋、赛龙舟、围村盆菜、香港天文台），总数 48 个。",
-    "en": "Adds 12 more history units (48 total): ancient China, world figures and Hong Kong local history."
+    "zh-Hant": "大更新：100 個歷史單元、每個單元程式內動畫短片、漫畫分格故事、法寶收集冊、每日尋寶線索，整體版面重整。",
+    "zh-Hans": "大更新：100 个历史单元、每个单元程序内动画短片、漫画分格故事、法宝收集册、每日寻宝线索，整体版面重整。",
+    "en": "Major update: 100 history units, in-app animated short film per unit, comic-panel stories, treasure collection and redesigned layout."
   }
 }

@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="歷史探索家">
-<meta name="description" content="小小歷史探索家 Little History Explorers — K1–P3 SEN 雙語歷史互動樂園：35 位歷史人物＋13 個香港本地主題、粵語／普通話朗讀、雙模式、成人區本機分析。資料只存裝置，永不賣廣告。">
+<meta name="description" content="小小歷史探索家 Little History Explorers — K1–P3 SEN 雙語歷史互動樂園：70 位歷史人物＋30 個香港本地主題、粵語／普通話朗讀、雙模式、成人區本機分析。資料只存裝置，永不賣廣告。">
 <meta name="theme-color" content="#C2436F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFF3D6'/%3E%3Ctext x='50' y='58' font-size='52' text-anchor='middle'%3E%F0%9F%A6%89%3C/text%3E%3Cpath d='M12 82 H88' stroke='%231F6FA8' stroke-width='5' stroke-linecap='round'/%3E%3Ctext x='24' y='88' font-size='17' text-anchor='middle'%3E%E2%AD%90%3C/text%3E%3Ctext x='50' y='88' font-size='17' text-anchor='middle'%3E%E2%AD%90%3C/text%3E%3Ctext x='76' y='88' font-size='17' text-anchor='middle'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
 <title>小小歷史探索家 Little History Explorers｜K1–P3 SEN 雙語互動樂園</title>
@@ -589,6 +589,116 @@ body.focus-mode .p5-library,body.focus-mode .p5-lib-group{display:none!important
 body.mode-general #parentBtn,body.mode-general #libraryAdvanced{display:none!important}
 #modeNote,#uiLangNote{flex-basis:100%}
 @media(max-width:640px){.p6-slot{padding:14px}.p6-slot .field input{flex:1 1 100%}}
+
+/* ===== 100 單元版面重整：設計系統（粉彩低眩光、暖奶油底、雲朵大圓角） ===== */
+:root{--era-ancient:#FFE9A8;--era-ancient-d:#8A5A00;--era-world:#E4D9FF;--era-world-d:#4B2E9E;
+--era-hk:#CDEEDB;--era-hk-d:#0B6B3F;--era-modern:#CDEBFF;--era-modern-d:#0B5C8C;--era-leader:#FFD9E4;--era-leader-d:#B81F57;
+--radius-cloud:2rem;--gap:12px}
+.quiz-q{font-size:26px}
+.vocab .vw{font-size:40px}
+.hook-line{font-size:1.22rem;font-weight:900;color:var(--pink-d);margin:6px 0}
+.new-badge{display:inline-flex;padding:2px 12px;border-radius:999px;background:#FF5C8A;color:#fff;font-weight:900;font-size:.85rem;box-shadow:0 3px 0 #C2436F}
+.diff-stars{font-weight:900;color:var(--yellow-d);letter-spacing:2px}
+.era-tag{display:inline-flex;padding:2px 12px;border-radius:999px;font-weight:900;font-size:.85rem}
+.era-ancient1,.era-ancient2{background:var(--era-ancient);color:var(--era-ancient-d)}
+.era-world{background:var(--era-world);color:var(--era-world-d)}
+.era-hkLocal{background:var(--era-hk);color:var(--era-hk-d)}
+.era-modern{background:var(--era-modern);color:var(--era-modern-d)}
+.era-hk,.era-leader{background:var(--era-leader);color:var(--era-leader-d)}
+/* 首頁分區入口大卡 */
+.entry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin:16px 0}
+.entry-card{min-height:104px;border-radius:var(--radius-cloud);border:3px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-weight:900;font-size:1.12rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px}
+.entry-card .ei{font-size:2.2rem;line-height:1.1}
+.entry-card small{color:var(--ink2);font-weight:800;font-size:.88rem}
+/* 漫畫分格 */
+.comic-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+@media(min-width:481px){.comic-grid{grid-template-columns:repeat(3,1fr)}}
+.comic-panel{position:relative;text-align:left;background:linear-gradient(180deg,#FFFDF8,#FFF6EC);border:4px solid var(--line);border-radius:1.6rem;padding:14px;font-size:1.12rem;font-weight:700;line-height:1.65;transition:border-color .35s,background .35s,transform .35s;width:100%}
+.comic-panel .scene{display:flex;align-items:center;gap:10px;font-size:2.15rem;flex-wrap:wrap;line-height:1.15;background:var(--panel-bg,#FFE9A8);border-radius:1.2rem;padding:10px 14px;margin-bottom:10px;overflow:hidden}
+.comic-panel .scene .face{margin-left:auto;font-size:2rem}
+.comic-panel .num{position:absolute;top:-14px;left:14px;width:40px;height:40px;border-radius:50%;background:var(--blue);border:3px solid #fff;display:grid;place-items:center;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.comic-panel .spk{float:right;font-size:1.25rem}
+.comic-panel.hl{background:#FFF6C9;border-color:var(--yellow-d);box-shadow:0 0 0 5px rgba(255,217,90,.45)}
+body:not(.reduce-motion):not(.focus-mode) .comic-panel.hl{transform:translateY(-4px)}
+/* 法寶機關 */
+.mech-box{margin:14px auto 4px;max-width:520px;background:#FFFDF8;border:3px dashed var(--pink-d);border-radius:1.6rem;padding:16px}
+.mech-box input[type=range]{width:100%;height:56px;accent-color:var(--pink-d)}
+.mech-dial{font-size:3.4rem;width:120px;height:120px;border-radius:50%;background:var(--yellow);border:5px solid var(--yellow-d);display:inline-grid;place-items:center;transition:transform .4s}
+.mech-hold{position:relative;overflow:hidden}
+.mech-hold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,92,138,.35);pointer-events:none}
+/* 稀有度邊框 */
+.badge-cell.rar-common{border-color:var(--line)}
+.badge-cell.rar-shiny{border-color:#7FB6E8;background:linear-gradient(180deg,#F2F9FF,#FFF9E3);box-shadow:0 0 0 3px rgba(127,182,232,.35)}
+.badge-cell.rar-legend{border-color:#D99A16;background:linear-gradient(180deg,#FFF6D6,#FFE3EE);box-shadow:0 0 0 4px rgba(217,154,22,.35)}
+.rar-label{font-weight:900;font-size:.85rem}
+.rar-label.rar-shiny{color:#0B5C8C}.rar-label.rar-legend{color:#8A5A00}.rar-label.rar-common{color:var(--ink2)}
+.collect-card-frame{border-radius:2rem;padding:14px}
+.collect-card-frame.rar-shiny{border:5px solid #7FB6E8}
+.collect-card-frame.rar-legend{border:6px double #D99A16}
+.collect-card-frame.rar-common{border:4px solid var(--line)}
+/* 彩虹橋打卡 */
+.rainbow-bridge{display:flex;gap:6px;margin:10px 0 2px;align-items:flex-end}
+.rainbow-bridge .seg{flex:1;height:16px;border-radius:999px;background:#EFE3D4;border:2px solid #fff}
+.rainbow-bridge .seg.on{box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.rainbow-note{font-weight:900;color:var(--ink2)}
+/* 每日尋寶線索 */
+.clue-card{margin-top:14px;background:#FFFDF8;border:3px dashed var(--purple-d);border-radius:1.6rem;padding:16px}
+.clue-opts{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+/* 慶祝動畫 */
+#celebrate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(255,249,245,.88);padding:16px}
+#celebrate .box{text-align:center;background:#fff;border:4px solid var(--yellow-d);border-radius:2.2rem;padding:28px;box-shadow:var(--shadow);max-width:min(480px,100%)}
+#celebrate .big{font-size:4.6rem;line-height:1.15}
+body:not(.reduce-motion):not(.focus-mode) #celebrate .big{animation:celePop 1.3s ease-in-out 2}
+@keyframes celePop{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(-4deg)}}
+/* 節奏拍手 */
+.beat-dots{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.beat-dots span{width:26px;height:26px;border-radius:50%;background:#EFE3D4;border:3px solid var(--line);transition:background .15s,transform .15s}
+.beat-dots span.on{background:#FF5C8A;transform:scale(1.25)}
+/* 詞彙翻卡 */
+body:not(.reduce-motion):not(.focus-mode) .vocab.flip{animation:vocabFlip .55s ease}
+@keyframes vocabFlip{0%{transform:rotateY(0)}50%{transform:rotateY(88deg) scale(1.04)}100%{transform:rotateY(0)}}
+/* 地圖小火車 */
+.map-train{display:inline-block;font-size:1.5rem}
+body:not(.reduce-motion):not(.focus-mode) .map-train{animation:trainBob 1.6s ease-in-out infinite}
+@keyframes trainBob{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.map-prints{letter-spacing:4px;opacity:.75}
+/* 短片影院＋播放器 */
+.cinema-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr));gap:12px;margin:12px 0}
+#filmOverlay{position:fixed;inset:0;z-index:190;background:rgba(58,42,34,.72);display:grid;place-items:center;padding:12px;overflow:auto}
+.film-box{background:#FFF9F5;border-radius:2rem;border:4px solid var(--line);box-shadow:var(--shadow);width:min(920px,100%);padding:16px;margin:auto}
+.film-stage{position:relative;border-radius:1.4rem;overflow:hidden;background:#FFF3D6;border:3px solid var(--line)}
+.film-stage canvas{display:block;width:100%;aspect-ratio:16/9;height:auto}
+.film-subtitle{background:#3A2A22;color:#FFF6EC;font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:900;line-height:1.55;padding:12px 16px;min-height:3.4em;border-radius:0 0 1.4rem 1.4rem}
+.film-subtitle mark{background:#FFD95A;color:#3A2A22;border-radius:6px;padding:0 4px}
+.film-progress{display:flex;gap:6px;margin:12px 0}
+.film-progress span{flex:1;height:14px;border-radius:999px;background:#EFE3D4;border:2px solid #fff}
+.film-progress span.on{background:#FF5C8A}
+.film-controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.film-controls .btn{min-height:56px}
+/* 頂欄收緊＋底部導航安全區 */
+nav.tabs{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(max-width:640px){
+  .top-in{padding:6px 10px;gap:6px;flex-wrap:nowrap}
+  .owl{display:none}
+  .brand h1{font-size:.84rem;white-space:nowrap;letter-spacing:0}
+  .brand{flex:none}
+  #starCount{font-size:.78rem;padding:6px 7px}
+  .brand p{display:none}
+  .top-tools{gap:6px;flex-wrap:nowrap;margin-left:auto}
+  .top-tools .pill,.top-tools .top-btn{font-size:.82rem;padding:6px 8px;min-height:44px;white-space:nowrap}
+  #studentCurrentLabel{font-size:0}
+  #studentCurrentLabel::first-letter{font-size:1.15rem}
+  #settingsBtn{font-size:0}#settingsBtn::before{content:"⚙️";font-size:1.1rem}
+  #restTopBtn{font-size:0}#restTopBtn::before{content:"🫧";font-size:1.1rem}
+  .daily{flex-direction:column;text-align:center}
+  .film-box{padding:10px}
+}
+@media(min-width:481px) and (max-width:1024px){
+  .entry-grid{grid-template-columns:repeat(3,1fr)}
+  .hero{grid-template-columns:1.25fr 1fr}
+}
+@media(min-width:1025px){.entry-grid{grid-template-columns:repeat(5,1fr)}}
+body.focus-mode .entry-grid,body.focus-mode #cinemaSection{display:none!important}
 </style>
 </head>
 <body>
@@ -692,11 +802,24 @@ body.mode-general #parentBtn,body.mode-general #libraryAdvanced{display:none!imp
           <button class="btn ghost sm" id="makeupBtn" hidden>💛 溫和補簽（唔扣星）</button>
           <button class="btn green sm" id="moodRestBtn">🫧 休息吓</button>
         </div>
+        <div class="rainbow-bridge" id="rainbowBridge" aria-label="連續打卡彩虹橋進度"></div>
+        <div class="rainbow-note" id="rainbowNote"></div>
       </div>
     </div>
 
     <div class="pilot-banner" id="pilotBanner" hidden></div>
+    <nav class="entry-grid" aria-label="分區入口">
+      <button class="entry-card" id="entryLibrary"><span class="ei">📚</span>歷史人物庫<small>100 個單元慢慢揀</small></button>
+      <button class="entry-card" id="entryCinema"><span class="ei">🎬</span>短片影院<small>每單元一條小短片</small></button>
+      <button class="entry-card" data-entry-view="map"><span class="ei">🗺️</span>地圖旅程<small>小火車去新單元</small></button>
+      <button class="entry-card" data-entry-view="games"><span class="ei">🎮</span>遊戲<small>轉盤配對時間軸</small></button>
+      <button class="entry-card" data-entry-view="badges"><span class="ei">🏆</span>法寶收集冊<small>普通／閃亮／傳說</small></button>
+    </nav>
     <section class="p5-library" id="libraryP5" aria-label="歷史朋友圖書館（減壓版）"></section>
+    <details class="p5-fold" id="cinemaSection">
+      <summary>🎬 短片影院（100 條程式內動畫短片，撳開揀片）</summary>
+      <div id="cinemaBox"></div>
+    </details>
     <button class="btn ghost" id="moreToggle" aria-expanded="false" style="margin-top:16px">🧭 更多探索（目標、重溫、程度）</button>
     <div id="moreWrap" hidden>
     <div class="goal-card" id="nextGoal" aria-live="polite"></div>
@@ -708,7 +831,7 @@ body.mode-general #parentBtn,body.mode-general #libraryAdvanced{display:none!imp
 
     </div>
     <details class="p5-fold" id="libraryAdvanced">
-    <summary>🔍 進階入口：搜尋／篩選全部 48 個單元（成人或想自己揀先展開）</summary>
+    <summary>🔍 進階入口：搜尋／篩選全部 100 個單元（成人或想自己揀先展開）</summary>
     <div id="libraryWrap">
     <div class="filters" id="catFilters"></div>
     <div class="filters">
@@ -822,7 +945,7 @@ body.mode-general #parentBtn,body.mode-general #libraryAdvanced{display:none!imp
 
 <script>
 "use strict";
-/* ================= 資料：35 位歷史人物＋13 個香港主題（共 48 單元） ================= */
+/* ================= 資料：70 位歷史人物＋30 個香港主題（共 100 單元） ================= */
 var CATS=[
  {id:"all",label:"🌈 全部"},
  {id:"ancient1",label:"🏺 春秋至三國"},
@@ -1354,6 +1477,526 @@ var FIGURES=[
  pq:{q:"颱風嚟嗰陣應該點做？",opts:[["留喺室內，遠離窗邊","🏠"],["去海邊睇浪","🌊"],["喺街上面跑","🏃"]],ans:0,hint:"安全第一。"},
  seq:["天文台觀察天氣","打風發出颱風信號","大家留喺安全地方"]}
 
+,{id:"zhangqian",name:"張騫",cat:"ancient1",era:"西漢外交家",years:"約前 164 – 前 114 年",sort:-164,icon:"🐫",color:"#FFDFC4",treasure:"西行駱駝隊",tIcon:"🐫",added:"2026-12-19",isNew:true,hook:"邊個騎住駱駝，行出條絲綢之路？",
+ action:{yue:"駱駝隊出發啦！張騫帶住大家，慢慢行向好遠好遠嘅西域。",cmn:"骆驼队出发啦！张骞带着大家，慢慢走向很远很远的西域。"},
+ quote:{yue:"行萬里路，識天下朋友。",cmn:"行万里路，识天下朋友。"},
+ k:{yue:["好耐以前，張騫要去好遠嘅地方探訪朋友。","佢騎住駱駝，行咗好多年先返到屋企。","佢帶返好多新消息，令大家認識外面的世界。"],cmn:["很久以前，张骞要去很远的地方探访朋友。","他骑着骆驼，走了很多年才回到家。","他带回很多新消息，让大家认识外面的世界。"]},
+ p:{yue:["張騫係西漢嘅使者，奉命出使西域，一去就係十幾年。","佢帶返西域各國嘅消息，令中國同西域開始互相往來。","呢條連繫東西方嘅路，後來叫做「絲綢之路」。"],cmn:["张骞是西汉的使者，奉命出使西域，一去就是十几年。","他带回西域各国的消息，让中国和西域开始互相往来。","这条连系东西方的路，后来叫做「丝绸之路」。"]},
+ vocab:[["駱駝","🐫","沙漠入面幫手載嘢嘅動物"],["西域","🗺️","古代中國西面嘅地方"],["絲綢","🧵","又滑又靚嘅布料"]],
+ tip:"親子共學：喺地圖上面用手指跟住張騫嘅路線行一次，數吓經過幾多地方。",
+ kq:{q:"張騫騎咩動物去遠方？",opts:[["駱駝","🐫"],["企鵝","🐧"]],ans:0,hint:"沙漠入面嘅好幫手。"},
+ pq:{q:"張騫出使西域有咩重要？",opts:[["令中國同西域開始往來","🤝"],["去西域買玩具","🧸"],["去西域瞓覺","😴"]],ans:0,hint:"佢帶返好多新消息。"},
+ seq:["張騫出發去西域","行咗十幾年先返嚟","絲綢之路開始連繫東西方"]}
+,{id:"mozi",name:"墨子",cat:"ancient1",era:"春秋戰國思想家",years:"約前 476 – 約前 390 年",sort:-476,icon:"🕊️",color:"#CDEEDB",treasure:"和平木鳶",tIcon:"🪁",added:"2026-12-19",isNew:true,hook:"邊個做咗隻識飛嘅木雀，又教大家相親相愛？",
+ action:{yue:"木鳶飛起啦！墨子又識做機關，又教大家要互相愛護。",cmn:"木鸢飞起来啦！墨子又会做机关，又教大家要互相爱护。"},
+ quote:{yue:"兼相愛，交相利。",cmn:"兼相爱，交相利。"},
+ k:{yue:["墨子係一位好叻嘅工匠，識做好多機關。","佢教大家：要愛護身邊每一個人。","唔好打交，要和平相處呀。"],cmn:["墨子是一位很厉害的工匠，会做很多机关。","他教大家：要爱护身边每一个人。","不要打架，要和平相处呀。"]},
+ p:{yue:["墨子係春秋戰國時期嘅思想家，提出「兼愛」，即係愛護所有人。","佢反對戰爭，希望大家和平相處、互相幫助。","佢仲係工匠，識做機關，相傳做過識飛嘅木鳶。"],cmn:["墨子是春秋战国时期的思想家，提出「兼爱」，就是爱护所有人。","他反对战争，希望大家和平相处、互相帮助。","他还是工匠，会做机关，相传做过会飞的木鸢。"]},
+ vocab:[["兼愛","💖","愛護所有人"],["和平","🕊️","大家唔打交、相處融洽"],["機關","⚙️","識郁嘅巧妙裝置"]],
+ tip:"親子共學：同小朋友講一件今日幫咗人嘅事，體驗「兼愛」。",
+ kq:{q:"墨子教大家點樣相處？",opts:[["互相愛護、唔打交","💖"],["成日吵交","😠"]],ans:0,hint:"佢主張兼愛同和平。"},
+ pq:{q:"「兼愛」係咩意思？",opts:[["愛護所有人","💖"],["只愛自己","🪞"],["唔愛任何人","🚫"]],ans:0,hint:"兼即係全部。"},
+ seq:["墨子做工匠學機關","提出兼愛嘅想法","教大家和平相處"]}
+,{id:"wuzetian",name:"武則天",cat:"ancient2",era:"唐朝女皇帝",years:"624 – 705 年",sort:624,icon:"👑",color:"#FFD9E4",treasure:"女皇玉璽",tIcon:"👑",added:"2026-12-19",isNew:true,hook:"中國歷史上唯一一位女皇帝，係邊個？",
+ action:{yue:"玉璽蓋落去啦！武則天坐上皇位，處理國家大事。",cmn:"玉玺盖下去啦！武则天坐上皇位，处理国家大事。"},
+ quote:{yue:"能力唔分男女，努力就有機會。",cmn:"能力不分男女，努力就有机会。"},
+ k:{yue:["好耐以前，有一位好叻嘅女子，叫武則天。","佢成為中國歷史上唯一一位女皇帝。","佢好勤力，日日處理國家大事。"],cmn:["很久以前，有一位很厉害的女子，叫武则天。","她成为中国历史上唯一一位女皇帝。","她很勤力，天天处理国家大事。"]},
+ p:{yue:["武則天係唐朝人物，後來自己做咗皇帝，係中國歷史上唯一嘅女皇帝。","佢重視人才，俾有能力嘅人機會做官，唔理出身。","佢在位期間，社會大致安定，農業同商業都有發展。"],cmn:["武则天是唐朝人物，后来自己做了皇帝，是中国历史上唯一的女皇帝。","她重视人才，给有能力的人机会做官，不论出身。","她在位期间，社会大致安定，农业和商业都有发展。"]},
+ vocab:[["皇帝","👑","古代國家嘅最高領袖"],["人才","🌟","有能力、有本領嘅人"],["勤力","💪","努力做事唔偷懶"]],
+ tip:"親子共學：同小朋友傾吓，男仔女仔都可以做咩職業，能力唔分性別。",
+ kq:{q:"武則天係邊個？",opts:[["中國唯一女皇帝","👑"],["一位廚師","👩‍🍳"]],ans:0,hint:"佢坐上皇位處理大事。"},
+ pq:{q:"武則天點樣揀人才？",opts:[["睇能力，唔理出身","🌟"],["只揀親戚","👪"],["唔揀任何人","🚫"]],ans:0,hint:"有能力就有機會。"},
+ seq:["武則天入宮學習","慢慢處理國家大事","成為女皇帝"]}
+,{id:"huangdaopo",name:"黃道婆",cat:"ancient2",era:"元朝紡織家",years:"約 1245 – 約 1330 年",sort:1245,icon:"🧶",color:"#E4D9FF",treasure:"神奇紡車",tIcon:"🧶",added:"2026-12-19",isNew:true,hook:"邊位婆婆教成村人織出又暖又靚嘅布？",
+ action:{yue:"紡車轉呀轉！棉花變成線，線再織成布啦。",cmn:"纺车转呀转！棉花变成线，线再织成布啦。"},
+ quote:{yue:"一雙巧手，織暖千家。",cmn:"一双巧手，织暖千家。"},
+ k:{yue:["黃道婆好叻織布，識用棉花做衫。","佢將織布嘅方法教俾好多人。","大家有暖笠笠嘅衫着啦！"],cmn:["黄道婆很会织布，会用棉花做衣服。","她把织布的方法教给很多人。","大家有暖暖的衣服穿啦！"]},
+ p:{yue:["黃道婆係元朝嘅紡織家，喺海南學識先進嘅棉紡織技術。","佢返到家鄉松江，改良紡車同織布方法，教大家織棉布。","松江一帶後來成為出名嘅棉布產地，大家生活改善咗。"],cmn:["黄道婆是元朝的纺织家，在海南学会先进的棉纺织技术。","她回到家乡松江，改良纺车和织布方法，教大家织棉布。","松江一带后来成为有名的棉布产地，大家生活改善了。"]},
+ vocab:[["棉花","☁️","白色軟綿綿，用嚟織布"],["織布","🧶","用線織成布料"],["衣服","👕","我哋着嘅衫褲"]],
+ tip:"親子共學：摸吓唔同布料，講吓邊件衫係棉做嘅，軟唔軟。",
+ kq:{q:"黃道婆教大家做咩？",opts:[["織棉布做衫","🧶"],["起高樓","🏙️"]],ans:0,hint:"佢係紡織家。"},
+ pq:{q:"黃道婆喺邊度學識紡織技術？",opts:[["海南","🏝️"],["月球","🌙"],["海底","🐠"]],ans:0,hint:"佢學完返家鄉教人。"},
+ seq:["黃道婆喺海南學紡織","返松江改良紡車","教大家織棉布"]}
+,{id:"nightingale",name:"南丁格爾",cat:"world",era:"英國護理先驅 · Florence Nightingale",years:"1820 – 1910 年",sort:1820,icon:"🪔",color:"#FFE9A8",treasure:"提燈",tIcon:"🪔",added:"2026-12-19",isNew:true,hook:"邊位「提燈女士」夜晚巡房，照顧病人？",
+ action:{yue:"提燈亮起啦！南丁格爾夜晚去巡房，睇吓病人好唔好。",cmn:"提灯亮起来啦！南丁格尔夜晚去巡房，看病人好不好。"},
+ quote:{yue:"細心照顧，係最好嘅藥。",cmn:"细心照顾，是最好的药。"},
+ k:{yue:["南丁格爾係一位好有愛心嘅護士。","夜晚佢提住燈，去睇病人。","佢教大家要乾淨，病人就會好得快啲。"],cmn:["南丁格尔是一位很有爱心的护士。","夜晚她提着灯，去看病人。","她教大家要干净，病人就会好得快一点。"]},
+ p:{yue:["南丁格爾係英國護理先驅，人哋叫佢「提燈女士」。","佢發現乾淨嘅環境同細心照顧，可以幫病人康復。","佢開辦護士學校，奠定現代護理嘅基礎。"],cmn:["南丁格尔是英国护理先驱，人们叫她「提灯女士」。","她发现干净的环境和细心照顾，可以帮病人康复。","她开办护士学校，奠定现代护理的基础。"]},
+ vocab:[["護士","👩‍⚕️","照顧病人嘅人"],["乾淨","🧼","冇污糟，整齊衛生"],["照顧","💖","用心睇住同幫助人"]],
+ tip:"親子共學：練習正確洗手，傾吓點解乾淨可以少啲病。",
+ kq:{q:"南丁格爾夜晚提住咩巡房？",opts:[["一盞燈","🪔"],["一支結他","🎸"]],ans:0,hint:"人哋叫佢提燈女士。"},
+ pq:{q:"南丁格爾發現咩幫到病人？",opts:[["乾淨環境同細心照顧","🧼"],["大聲唱歌","🎤"],["唔使休息","🏃"]],ans:0,hint:"衛生好重要。"},
+ seq:["南丁格爾做護士","提燈夜晚巡房","開辦護士學校"]}
+,{id:"bell",name:"貝爾",cat:"world",era:"發明家 · Alexander Graham Bell",years:"1847 – 1922 年",sort:1847,icon:"☎️",color:"#CDEBFF",treasure:"第一部電話",tIcon:"☎️",added:"2026-12-19",isNew:true,hook:"邊個令聲音可以沿住電線，去到好遠好遠？",
+ action:{yue:"叮鈴鈴！電話響起啦，聲音沿住電線傳過去。",cmn:"叮铃铃！电话响起来啦，声音沿着电线传过去。"},
+ quote:{yue:"一條電線，連起兩顆心。",cmn:"一条电线，连起两颗心。"},
+ k:{yue:["貝爾好想令人嘅聲音傳到好遠。","佢同助手一齊研究，做出電話。","而家我哋可以打電話俾遠方嘅家人啦！"],cmn:["贝尔很想让人的声音传到很远。","他和助手一起研究，做出电话。","现在我们可以打电话给远方的家人啦！"]},
+ p:{yue:["貝爾同好多發明家一樣，研究點樣傳送聲音。","1876 年佢取得電話專利，令電話慢慢變得實用。","電話改變咗人類溝通嘅方法，今日發展成手機。"],cmn:["贝尔和很多发明家一样，研究怎样传送声音。","1876 年他取得电话专利，让电话慢慢变得实用。","电话改变了人类沟通的方法，今天发展成手机。"]},
+ vocab:[["電話","☎️","用嚟同遠方人講嘢嘅工具"],["聲音","🔊","我哋講嘢發出嘅聲"],["溝通","💬","同人講嘢交流"]],
+ tip:"親子共學：用兩個紙杯加一條線做土電話，試吓傳聲。",
+ kq:{q:"貝爾研究咩工具？",opts:[["電話","☎️"],["雪櫃","🧊"]],ans:0,hint:"聲音沿電線傳送。"},
+ pq:{q:"點解唔可以話電話係貝爾一個人發明晒？",opts:[["好多發明家都有研究，貝爾令佢實用","🤝"],["電話自己出現","✨"],["貝爾唔鍾意電話","🚫"]],ans:0,hint:"貢獻要講準確。"},
+ seq:["好多人研究傳聲","貝爾取得電話專利","電話變得實用普及"]}
+,{id:"montessori",name:"蒙特梭利",cat:"world",era:"意大利教育家 · Maria Montessori",years:"1870 – 1952 年",sort:1870,icon:"🧩",color:"#CDEEDB",treasure:"自己動手學習盤",tIcon:"🧺",added:"2026-12-19",isNew:true,hook:"邊位老師話：小朋友自己動手，先學得最好？",
+ action:{yue:"學習盤打開啦！自己揀、自己做、自己學。",cmn:"学习盘打开啦！自己选、自己做、自己学。"},
+ quote:{yue:"幫我自己做，我就會學識。",cmn:"帮我自己做，我就会学会。"},
+ k:{yue:["蒙特梭利係一位好了解小朋友嘅老師。","佢俾小朋友自己動手玩同學習。","自己做到嘅事，記得最牢！"],cmn:["蒙特梭利是一位很了解小朋友的老师。","她让小朋友自己动手玩和学习。","自己做到的事，记得最牢！"]},
+ p:{yue:["蒙特梭利係意大利教育家，觀察小朋友點樣學習。","佢設計咗好多教具，俾小朋友自己動手探索。","佢嘅教育方法傳到全世界，好多學校都用。"],cmn:["蒙特梭利是意大利教育家，观察小朋友怎样学习。","她设计了很多教具，让小朋友自己动手探索。","她的教育方法传到全世界，很多学校都用。"]},
+ vocab:[["動手","✋","自己親手去做"],["探索","🔍","自己去發現新嘢"],["專心","🎯","留心做一件事"]],
+ tip:"親子共學：俾小朋友自己倒水、扣鈕，忍住唔好即刻幫手，俾佢試。",
+ kq:{q:"蒙特梭利鼓勵小朋友點學習？",opts:[["自己動手探索","✋"],["坐定定唔好郁","🪑"]],ans:0,hint:"自己做，學得牢。"},
+ pq:{q:"蒙特梭利設計教具有咩目的？",opts:[["俾小朋友自己動手學習","🧩"],["裝飾課室","🎀"],["俾老師玩","👩‍🏫"]],ans:0,hint:"教具係學習工具。"},
+ seq:["蒙特梭利觀察小朋友","設計動手教具","教育方法傳遍世界"]}
+,{id:"armstrong",name:"阿姆斯特朗",cat:"world",era:"美國太空人 · Neil Armstrong",years:"1930 – 2012 年",sort:1930,icon:"🌕",color:"#E4D9FF",treasure:"月球腳印",tIcon:"👣",added:"2026-12-19",isNew:true,hook:"邊個第一個喺月球上面，留低腳印？",
+ action:{yue:"一步踏上月球啦！阿姆斯特朗留低第一個腳印。",cmn:"一步踏上月球啦！阿姆斯特朗留下第一个脚印。"},
+ quote:{yue:"一小步，係人類嘅一大步。",cmn:"一小步，是人类的一大步。"},
+ k:{yue:["阿姆斯特朗坐火箭去月球。","佢係第一個踏上月球嘅人。","月球上面有佢嘅腳印㗎！"],cmn:["阿姆斯特朗坐火箭去月球。","他是第一个踏上月球的人。","月球上面有他的脚印呢！"]},
+ p:{yue:["1969 年，阿波羅 11 號太空船去到月球。","阿姆斯特朗成為第一位踏上月球嘅太空人。","佢講咗句名言：一小步，係人類嘅一大步。"],cmn:["1969 年，阿波罗 11 号太空船去到月球。","阿姆斯特朗成为第一位踏上月球的太空人。","他说了一句名言：一小步，是人类的一大步。"]},
+ vocab:[["月球","🌕","夜晚天上面嘅月亮"],["太空人","👨‍🚀","去太空工作嘅人"],["火箭","🚀","飛去太空嘅飛行器"]],
+ tip:"親子共學：夜晚一齊望月亮，講吓太空人點樣去月球。",
+ kq:{q:"阿姆斯特朗去咗邊度？",opts:[["月球","🌕"],["海底","🐠"]],ans:0,hint:"佢留低第一個腳印。"},
+ pq:{q:"阿姆斯特朗邊一年登月？",opts:[["1969 年","🚀"],["1888 年","🚂"],["2020 年","📱"]],ans:0,hint:"阿波羅 11 號。"},
+ seq:["火箭升空去月球","阿姆斯特朗踏上月球","留低第一個腳印"]}
+,{id:"hk_firedragon",name:"大坑舞火龍",cat:"hkLocal",era:"香港傳統節日",years:"中秋傳統（約 1880 年代起）",sort:1880,icon:"🐉",color:"#FFDFC4",treasure:"珍珠草火龍",tIcon:"🔥",added:"2026-12-19",isNew:true,hook:"中秋夜，邊條龍插滿線香，喺街上面跳舞？",
+ action:{yue:"火龍舞起啦！插滿線香嘅龍，喺大坑街頭慢慢舞動。",cmn:"火龙舞起来啦！插满线香的龙，在大坑街头慢慢舞动。"},
+ quote:{yue:"火龍舞動，祝大家平安。",cmn:"火龙舞动，祝大家平安。"},
+ k:{yue:["中秋節，大坑有舞火龍睇。","火龍插滿線香，閃閃發光。","大家一齊祝願平平安安。"],cmn:["中秋节，大坑有舞火龙看。","火龙插满线香，闪闪发光。","大家一起祝愿平平安安。"]},
+ p:{yue:["大坑舞火龍係香港中秋傳統，已經有一百幾年歷史。","火龍用珍珠草紮成，插滿線香，由好多人一齊舞動。","相傳以前村民舞火龍祈求平安，今日成為受保護嘅傳統。"],cmn:["大坑舞火龙是香港中秋传统，已经有一百多年历史。","火龙用珍珠草扎成，插满线香，由很多人一起舞动。","相传以前村民舞火龙祈求平安，今天成为受保护的传统。"]},
+ vocab:[["中秋節","🌕","農曆八月十五，賞月食月餅"],["火龍","🐉","插滿線香嘅龍形道具"],["平安","🍎","平平安安，冇危險"]],
+ tip:"親子共學：中秋一齊賞月食月餅，講吓火龍嘅由來傳說；睇火龍要企喺安全距離，大人陪同。",
+ kq:{q:"大坑舞火龍喺邊個節日？",opts:[["中秋節","🌕"],["聖誕節","🎄"]],ans:0,hint:"中秋賞月嗰晚。"},
+ pq:{q:"火龍用咩紮成？",opts:[["珍珠草，插滿線香","🌿"],["塑膠玩具","🧸"],["冰塊","🧊"]],ans:0,hint:"閃閃發光係線香。"},
+ seq:["村民紮珍珠草火龍","插滿線香點亮","中秋夜舞動祈平安"]}
+,{id:"hk_peaktram",name:"山頂纜車",cat:"hkLocal",era:"香港生活歷史",years:"1888 年通車至今",sort:1888,icon:"🚠",color:"#CDEEDB",treasure:"山頂纜車",tIcon:"🚠",added:"2026-12-19",isNew:true,hook:"邊架車沿住斜斜嘅路軌，爬上山頂？",
+ action:{yue:"纜車出發啦！沿住斜路軌，慢慢爬上太平山頂。",cmn:"缆车出发啦！沿着斜路轨，慢慢爬上太平山顶。"},
+ quote:{yue:"慢慢爬上山，風景越嚟越靚。",cmn:"慢慢爬上山，风景越来越美。"},
+ k:{yue:["山頂纜車沿住斜斜嘅路軌行。","佢載大家上太平山頂睇風景。","喺山頂可以望到成個維多利亞港！"],cmn:["山顶缆车沿着斜斜的路轨走。","它载大家上太平山顶看风景。","在山顶可以望到整个维多利亚港！"]},
+ p:{yue:["山頂纜車喺 1888 年通車，係亞洲最早嘅纜索鐵路之一。","以前上山要坐轎子，由人抬上去，又慢又辛苦。","今日纜車又快又穩，載大家上山頂欣賞香港景色。"],cmn:["山顶缆车在 1888 年通车，是亚洲最早的缆索铁路之一。","以前上山要坐轿子，由人抬上去，又慢又辛苦。","今天缆车又快又稳，载大家上山顶欣赏香港景色。"]},
+ vocab:[["纜車","🚠","沿路軌爬山嘅車"],["山頂","⛰️","山最高嘅地方"],["風景","🌆","靚嘅景色"]],
+ tip:"親子共學：坐纜車上山頂，數吓沿途見到幾多高樓大廈。",
+ kq:{q:"山頂纜車載大家去邊？",opts:[["太平山頂","⛰️"],["海底","🐠"]],ans:0,hint:"上山頂睇風景。"},
+ pq:{q:"未有纜車之前，人哋點上山？",opts:[["坐轎子由人抬","🪑"],["坐飛機","✈️"],["游水上去","🏊"]],ans:0,hint:"又慢又辛苦。"},
+ seq:["以前坐轎子上山","1888 年纜車通車","今日坐纜車睇風景"]}
+,{id:"hk_herbaltea",name:"涼茶舖",cat:"hkLocal",era:"香港生活文化",years:"香港生活文化主題",sort:1950,icon:"🍵",color:"#CDEEDB",treasure:"涼茶大銅壺",tIcon:"🫖",added:"2026-12-19",isNew:true,hook:"街角嗰間舖，點解有個大大嘅銅壺？",
+ action:{yue:"銅壺倒出涼茶啦！五花茶香噴噴，廿四味苦苦哋。",cmn:"铜壶倒出凉茶啦！五花茶香喷喷，廿四味苦苦的。"},
+ quote:{yue:"一杯涼茶，街坊情味。",cmn:"一杯凉茶，街坊情味。"},
+ k:{yue:["涼茶舖有個大大嘅銅壺。","五花茶香噴噴，廿四味苦苦哋。","唔舒服嗰陣，要話俾大人知，睇醫生呀。"],cmn:["凉茶铺有个大大的铜壶。","五花茶香喷喷，廿四味苦苦的。","不舒服的时候，要告诉大人，看医生呀。"]},
+ p:{yue:["涼茶係華南地區嘅傳統飲品，香港街頭有好多涼茶舖。","五花茶用幾種花煲成，廿四味用多種草藥，味道偏苦。","涼茶係文化飲品，唔舒服要睇醫生，唔好當藥飲。"],cmn:["凉茶是华南地区的传统饮品，香港街头有很多凉茶铺。","五花茶用几种花煲成，廿四味用多种草药，味道偏苦。","凉茶是文化饮品，不舒服要看医生，不要当药喝。"]},
+ vocab:[["涼茶","🍵","傳統草本飲品"],["銅壺","🫖","裝涼茶嘅大壺"],["醫生","👨‍⚕️","幫人睇病嘅人"]],
+ tip:"親子共學：經過涼茶舖，認吓五花茶同廿四味嘅名牌；提醒小朋友唔舒服要睇醫生。",
+ kq:{q:"涼茶舖用咩裝涼茶？",opts:[["大銅壺","🫖"],["魚缸","🐠"]],ans:0,hint:"街角常見嘅大銅壺。"},
+ pq:{q:"唔舒服嗰陣應該點做？",opts:[["話俾大人知，去睇醫生","👨‍⚕️"],["自己亂飲涼茶當藥","🍵"],["唔出聲忍住","🤐"]],ans:0,hint:"涼茶唔係藥。"},
+ seq:["草藥花材煲成涼茶","倒入大銅壺","街坊買嚟飲"]}
+,{id:"hk_market",name:"香港街市與排檔",cat:"hkLocal",era:"香港生活文化",years:"香港生活文化主題",sort:1960,icon:"🧺",color:"#FFDFC4",treasure:"買餸籃",tIcon:"🧺",added:"2026-12-19",isNew:true,hook:"邊度買餸最熱鬧，仲可以同檔主傾偈？",
+ action:{yue:"買餸籃拎起啦！去街市揀新鮮蔬菜同生果。",cmn:"买菜篮拿起来啦！去街市选新鲜蔬菜和水果。"},
+ quote:{yue:"街市熱鬧，街坊親切。",cmn:"街市热闹，街坊亲切。"},
+ k:{yue:["街市好熱鬧，有好多檔口。","爸爸媽媽喺度買餸煮飯。","記得帶環保袋，唔好浪費膠袋呀。"],cmn:["街市很热闹，有很多档口。","爸爸妈妈在这里买菜煮饭。","记得带环保袋，不要浪费胶袋呀。"]},
+ p:{yue:["香港街市係街坊買餸嘅地方，有菜檔、魚檔同肉檔。","排檔係街邊嘅小檔口，賣日用品同小食，好有特色。","買餸帶環保袋，可以減少垃圾，愛護地球。"],cmn:["香港街市是街坊买菜的地方，有菜档、鱼档和肉档。","排档是街边的小档口，卖日用品和小食，很有特色。","买菜带环保袋，可以减少垃圾，爱护地球。"]},
+ vocab:[["街市","🧺","買餸嘅市場"],["排檔","🏪","街邊嘅小檔口"],["環保袋","🛍️","可以重用嘅袋"]],
+ tip:"親子共學：同小朋友去街市買一樣蔬菜，俾佢拎環保袋，數吓幾多錢。",
+ kq:{q:"去街市做咩？",opts:[["買餸","🧺"],["游水","🏊"]],ans:0,hint:"買菜買魚煮飯。"},
+ pq:{q:"買餸點解帶環保袋？",opts:[["減少膠袋垃圾，愛護地球","🌍"],["環保袋好重","🏋️"],["檔主鍾意","😊"]],ans:0,hint:"重用袋最環保。"},
+ seq:["檔主擺好新鮮餸菜","街坊嚟揀買","帶返屋企煮飯"]}
+,{id:"quyuan",name:"屈原",cat:"ancient1",era:"戰國詩人",years:"約前 340 – 前 278 年",sort:-340,icon:"🌿",color:"#CDEEDB",treasure:"《離騷》詩卷",tIcon:"📜",added:"2026-12-19",isNew:true,hook:"邊位詩人寫咗好長好靚嘅詩《離騷》？",
+ action:{yue:"詩卷打開啦！屈原寫低對國家嘅愛同期望。",cmn:"诗卷打开啦！屈原写下对国家的爱和期望。"},
+ quote:{yue:"路漫漫其修遠兮，吾將上下而求索。",cmn:"路漫漫其修远兮，吾将上下而求索。"},
+ k:{yue:["屈原係一位好愛國家嘅詩人。","佢寫咗好多靚詩，表達心入面嘅想法。","端午節食糭，相傳同紀念佢有關。"],cmn:["屈原是一位很爱国家的诗人。","他写了很多美诗，表达心里面的想法。","端午节吃粽，相传和纪念他有关。"]},
+ p:{yue:["屈原係戰國時期楚國嘅詩人，寫咗《離騷》等著名詩歌。","佢好關心國家同人民，寫詩表達理想同憂慮。","相傳端午節食糭同賽龍舟，同紀念屈原有關，屬傳說講法。"],cmn:["屈原是战国时期楚国的诗人，写了《离骚》等著名诗歌。","他很关心国家和人民，写诗表达理想和忧虑。","相传端午节吃粽和赛龙舟，和纪念屈原有关，属传说讲法。"]},
+ vocab:[["詩人","✍️","寫詩嘅人"],["愛國","💖","愛護自己嘅國家"],["糭","🍙","端午節食嘅糯米糭"]],
+ tip:"親子共學：端午一齊食糭，講吓屈原寫詩愛國嘅故事（傳說部分要標示）。",
+ kq:{q:"屈原最出名係寫咩？",opts:[["詩","📜"],["菜譜","🍳"]],ans:0,hint:"《離騷》好出名。"},
+ pq:{q:"端午節同屈原嘅關係應該點理解？",opts:[["相傳紀念佢，屬傳說講法","🌿"],["係即時新聞","📰"],["完全冇關係","🚫"]],ans:0,hint:"傳說要標示清楚。"},
+ seq:["屈原喺楚國做官寫詩","寫低《離騷》表達理想","後人端午紀念佢（相傳）"]}
+,{id:"mengzi",name:"孟子",cat:"ancient1",era:"戰國思想家",years:"約前 372 – 約前 289 年",sort:-372,icon:"🌱",color:"#FFE9A8",treasure:"仁愛種子",tIcon:"🌱",added:"2026-12-19",isNew:true,hook:"邊個話：每個人心入面都有一粒善良種子？",
+ action:{yue:"種子發芽啦！孟子話人性本善，要好好培育。",cmn:"种子发芽啦！孟子说人性本善，要好好培育。"},
+ quote:{yue:"老吾老，以及人之老。",cmn:"老吾老，以及人之老。"},
+ k:{yue:["孟子係一位好有智慧嘅老師。","佢話每個人心入面都有善良。","要愛護老人家，同情需要幫助嘅人。"],cmn:["孟子是一位很有智慧的老师。","他说每个人心里面都有善良。","要爱护老人家，同情需要帮助的人。"]},
+ p:{yue:["孟子係戰國時期嘅思想家，繼承孔子嘅學說。","佢提出「性善論」，認為人天生有善良嘅心。","佢教導君主要愛護人民，先可以令國家安定。"],cmn:["孟子是战国时期的思想家，继承孔子的学说。","他提出「性善论」，认为人天生有善良的心。","他教导君主要爱护人民，才可以令国家安定。"]},
+ vocab:[["善良","💖","心地好，願意幫人"],["同情","🤲","見到人辛苦會想幫忙"],["智慧","💡","諗得通、明道理"]],
+ tip:"親子共學：同小朋友做一件幫人嘅小事，講吓心入面嘅感覺。",
+ kq:{q:"孟子話人天生點樣？",opts:[["有善良嘅心","💖"],["鍾意吵交","😠"]],ans:0,hint:"性善論。"},
+ pq:{q:"孟子教君主點做？",opts:[["愛護人民","🤲"],["唔理人民","🚫"],["成日玩","🎮"]],ans:0,hint:"愛民先安定。"},
+ seq:["孟子跟孔子學說學習","提出性善論","教導愛護人民"]}
+,{id:"huatuo",name:"華佗",cat:"ancient1",era:"東漢醫生",years:"約 145 – 208 年",sort:145,icon:"🐯",color:"#CDEEDB",treasure:"五禽戲圖",tIcon:"🦌",added:"2026-12-19",isNew:true,hook:"邊位醫生教人學動物郁動，強身健體？",
+ action:{yue:"五禽戲開始啦！學老虎、鹿、熊、猿、鳥咁郁動。",cmn:"五禽戏开始啦！学老虎、鹿、熊、猿、鸟那样活动。"},
+ quote:{yue:"郁動身體，健康快樂。",cmn:"活动身体，健康快乐。"},
+ k:{yue:["華佗係一位好叻嘅醫生。","佢教人學五種動物咁做運動。","做多啲運動，身體就會健康。"],cmn:["华佗是一位很厉害的医生。","他教人学五种动物那样做运动。","做多一点运动，身体就会健康。"]},
+ p:{yue:["華佗係東漢名醫，醫術高明，關心病人。","佢創作「五禽戲」，模仿五種動物嘅動作鍛煉身體。","佢嘅故事提醒我哋：運動同休息都重要。"],cmn:["华佗是东汉名医，医术高明，关心病人。","他创作「五禽戏」，模仿五种动物的动作锻炼身体。","他的故事提醒我们：运动和休息都重要。"]},
+ vocab:[["運動","🏃","郁動身體鍛煉"],["健康","💪","身體好，冇病痛"],["醫生","👨‍⚕️","幫人睇病嘅人"]],
+ tip:"親子共學：一齊學動物行路做運動，記得熱身同飲水。",
+ kq:{q:"華佗教人學咩做運動？",opts:[["五種動物嘅動作","🦌"],["瞓覺","😴"]],ans:0,hint:"五禽戲。"},
+ pq:{q:"五禽戲有咩好處？",opts:[["鍛煉身體，保健康","💪"],["令人變成動物","🐯"],["唔使食飯","🍚"]],ans:0,hint:"運動保健康。"},
+ seq:["華佗做醫生醫病人","觀察動物動作","創作五禽戲教人運動"]}
+,{id:"wangzhaojun",name:"王昭君",cat:"ancient1",era:"西漢人物",years:"約前 52 – 約前 15 年",sort:-52,icon:"🎵",color:"#FFD9E4",treasure:"琵琶",tIcon:"🎵",added:"2026-12-19",isNew:true,hook:"邊位女子彈住琵琶，去遠方促進和平？",
+ action:{yue:"琵琶聲響起啦！王昭君帶住和平嘅心意去遠方。",cmn:"琵琶声响起来啦！王昭君带着和平的心意去远方。"},
+ quote:{yue:"和平相處，友誼長存。",cmn:"和平相处，友谊长存。"},
+ k:{yue:["王昭君好鍾意彈琵琶。","佢去到好遠嘅地方生活。","佢令兩個地方嘅人和平相處。"],cmn:["王昭君很喜欢弹琵琶。","她去到很远的地方生活。","她令两个地方的人和平相处。"]},
+ p:{yue:["王昭君係西漢女子，奉命遠嫁匈奴，促進雙方和平。","佢去到塞外生活，令邊境多年冇戰事。","後人寫咗好多詩歌故事紀念佢，部分情節屬傳說加工。"],cmn:["王昭君是西汉女子，奉命远嫁匈奴，促进双方和平。","她去到塞外生活，令边境多年没有战事。","后人写了很多诗歌故事纪念她，部分情节属传说加工。"]},
+ vocab:[["琵琶","🎵","傳統彈撥樂器"],["和平","🕊️","大家相處融洽唔打交"],["友誼","🤝","朋友之間嘅情誼"]],
+ tip:"親子共學：聽吓琵琶音樂，傾吓點樣同新朋友和平相處。",
+ kq:{q:"王昭君彈咩樂器？",opts:[["琵琶","🎵"],["鋼琴","🎹"]],ans:0,hint:"傳統樂器琵琶。"},
+ pq:{q:"王昭君去遠方有咩作用？",opts:[["促進雙方和平","🕊️"],["去旅行玩","🧳"],["去買嘢","🛍️"]],ans:0,hint:"和平相處好重要。"},
+ seq:["王昭君喺漢朝生活","遠嫁匈奴促進和平","後人寫詩紀念佢"]}
+,{id:"shenkuo",name:"沈括",cat:"ancient2",era:"北宋科學家",years:"1031 – 1095 年",sort:1031,icon:"📓",color:"#CDEBFF",treasure:"《夢溪筆談》",tIcon:"📓",added:"2026-12-19",isNew:true,hook:"邊個將觀察到嘅科學知識，寫成一本大筆記？",
+ action:{yue:"筆記打開啦！沈括寫低觀察到嘅自然現象。",cmn:"笔记打开啦！沈括写下观察到的自然现象。"},
+ quote:{yue:"留心觀察，處處學問。",cmn:"留心观察，处处学问。"},
+ k:{yue:["沈括好鍾意觀察身邊嘅嘢。","佢將發現寫低，變成一本書。","留心睇，處處都有學問㗎。"],cmn:["沈括很喜欢观察身边的东西。","他把发现写下来，变成一本书。","留心看，处处都有学问呢。"]},
+ p:{yue:["沈括係北宋科學家，知識好廣博。","佢寫嘅《夢溪筆談》記錄天文、地理、醫藥等知識。","佢仲發現指南針嘅磁偏角，好有觀察力。"],cmn:["沈括是北宋科学家，知识很广博。","他写的《梦溪笔谈》记录天文、地理、医药等知识。","他还发现指南针的磁偏角，很有观察力。"]},
+ vocab:[["觀察","🔍","留心睇清楚"],["筆記","📓","寫低重點嘅本子"],["指南針","🧭","指示方向嘅工具"]],
+ tip:"親子共學：俾小朋友一本觀察筆記，畫低今日見到嘅自然現象。",
+ kq:{q:"沈括寫咗邊本書？",opts:[["《夢溪筆談》","📓"],["《西遊記》","🐵"]],ans:0,hint:"記錄科學知識。"},
+ pq:{q:"沈括發現咩？",opts:[["指南針磁偏角","🧭"],["月球有兔仔","🐰"],["海底有龍宮","🐉"]],ans:0,hint:"觀察力好強。"},
+ seq:["沈括留心觀察自然","寫低發現做筆記","寫成《夢溪筆談》"]}
+,{id:"xuxiake",name:"徐霞客",cat:"ancient2",era:"明朝旅行家",years:"1587 – 1641 年",sort:1587,icon:"🥾",color:"#CDEEDB",treasure:"旅行日記",tIcon:"📔",added:"2026-12-19",isNew:true,hook:"邊個行遍名山大川，寫低旅行日記？",
+ action:{yue:"背囊孭起啦！徐霞客出發去睇名山大川。",cmn:"背囊背起来啦！徐霞客出发去看名山大川。"},
+ quote:{yue:"行萬里路，睇天下山水。",cmn:"行万里路，看天下山水。"},
+ k:{yue:["徐霞客好鍾意去旅行。","佢行過好多山，睇過好多河。","佢將見到嘅寫低，變成日記。"],cmn:["徐霞客很喜欢去旅行。","他走过很多山，看过很多河。","他把见到的写下来，变成日记。"]},
+ p:{yue:["徐霞客係明朝旅行家，用三十幾年遊歷中國山水。","佢寫嘅《徐霞客遊記》記錄地理同風景，好有價值。","佢唔怕辛苦，親身去睇、去量度、去記錄。"],cmn:["徐霞客是明朝旅行家，用三十几年游历中国山水。","他写的《徐霞客游记》记录地理和风景，很有价值。","他不怕辛苦，亲身去看、去量度、去记录。"]},
+ vocab:[["旅行","🧳","去唔同地方遊覽"],["山水","⛰️","山同河流嘅風景"],["日記","📔","每日寫低經歷嘅本子"]],
+ tip:"親子共學：去公園散步，俾小朋友畫低見到嘅樹同花，做旅行小日記。",
+ kq:{q:"徐霞客鍾意做咩？",opts:[["去旅行睇山水","🥾"],["瞓覺","😴"]],ans:0,hint:"遊歷三十幾年。"},
+ pq:{q:"徐霞客寫咗咩書？",opts:[["《徐霞客遊記》","📔"],["《論語》","📜"],["食譜","🍳"]],ans:0,hint:"記錄地理風景。"},
+ seq:["徐霞客出發遊歷","行遍名山大川","寫成旅行日記"]}
+,{id:"linzexu",name:"林則徐",cat:"modern",era:"清朝官員",years:"1785 – 1850 年",sort:1785,icon:"🛡️",color:"#CDEBFF",treasure:"禁煙告示",tIcon:"📋",added:"2026-12-19",isNew:true,hook:"邊位官員企出嚟，保護人民唔受鴉片傷害？",
+ action:{yue:"告示貼出啦！林則徐決心禁絕鴉片，保護人民健康。",cmn:"告示贴出来啦！林则徐决心禁绝鸦片，保护人民健康。"},
+ quote:{yue:"守護人民，企硬唔退。",cmn:"守护人民，站稳不退。"},
+ k:{yue:["林則徐係一位好有責任心嘅官員。","鴉片害人，佢決心要禁絕。","佢保護人民嘅健康。"],cmn:["林则徐是一位很有责任心的官员。","鸦片害人，他决心要禁绝。","他保护人民的健康。"]},
+ p:{yue:["林則徐係清朝官員，見到鴉片傷害人民健康同國家。","1839 年佢喺虎門銷毀鴉片，表明禁煙決心。","佢嘅故事提醒我哋，要遠離有害嘅嘢，守護健康。"],cmn:["林则徐是清朝官员，看到鸦片伤害人民健康和国家。","1839 年他在虎门销毁鸦片，表明禁烟决心。","他的故事提醒我们，要远离有害的东西，守护健康。"]},
+ vocab:[["健康","💪","身體好，冇病痛"],["守護","🛡️","保護唔受傷害"],["責任","🎯","應該做嘅事"]],
+ tip:"親子共學：傾吓咩嘢對身體有害，遇到唔識嘅嘢要話俾大人知，唔好亂食。",
+ kq:{q:"林則徐禁絕咩害人嘅嘢？",opts:[["鴉片","🚫"],["蔬菜","🥦"]],ans:0,hint:"鴉片傷害健康。"},
+ pq:{q:"林則徐邊一年虎門銷煙？",opts:[["1839 年","📋"],["1997 年","🌸"],["2020 年","📱"]],ans:0,hint:"表明禁煙決心。"},
+ seq:["鴉片傷害人民","林則徐決心禁煙","虎門銷毀鴉片"]}
+,{id:"qiujin",name:"秋瑾",cat:"modern",era:"近代女性先驅",years:"1875 – 1907 年",sort:1875,icon:"🌸",color:"#FFD9E4",treasure:"女子學堂書本",tIcon:"📚",added:"2026-12-19",isNew:true,hook:"邊位女子爭取女仔都可以讀書學習？",
+ action:{yue:"書本打開啦！秋瑾相信女仔一樣可以讀書做大事。",cmn:"书本打开啦！秋瑾相信女孩子一样可以读书做大事。"},
+ quote:{yue:"女仔一樣有夢想，一樣有力量。",cmn:"女孩子一样有梦想，一样有力量。"},
+ k:{yue:["秋瑾係一位好勇敢嘅女子。","佢相信女仔都可以讀書學習。","佢鼓勵女仔要有夢想。"],cmn:["秋瑾是一位很勇敢的女子。","她相信女孩子都可以读书学习。","她鼓励女孩子要有梦想。"]},
+ p:{yue:["秋瑾係近代女性先驅，提倡男女平等、女子教育。","佢辦報、辦學，鼓勵女性學習知識、獨立自主。","佢嘅精神鼓勵後來好多女性追求夢想。"],cmn:["秋瑾是近代女性先驱，提倡男女平等、女子教育。","她办报、办学，鼓励女性学习知识、独立自主。","她的精神鼓励后来很多女性追求梦想。"]},
+ vocab:[["平等","⚖️","人人機會一樣"],["夢想","🌟","心入面想達成嘅目標"],["勇敢","💪","唔怕困難肯嘗試"]],
+ tip:"親子共學：同小朋友傾吓自己嘅夢想，男仔女仔都可以做咩。",
+ kq:{q:"秋瑾爭取咩？",opts:[["女仔都可以讀書","📚"],["女仔唔使讀書","🚫"]],ans:0,hint:"男女平等。"},
+ pq:{q:"秋瑾做過咩鼓勵女性？",opts:[["辦報辦學","📰"],["開玩具店","🧸"],["去旅行","🧳"]],ans:0,hint:"鼓勵學習獨立。"},
+ seq:["秋瑾學習新知識","提倡女子教育","鼓勵女性追夢"]}
+,{id:"caiyuanpei",name:"蔡元培",cat:"modern",era:"教育家",years:"1868 – 1940 年",sort:1868,icon:"🎓",color:"#E4D9FF",treasure:"大學校門",tIcon:"🏫",added:"2026-12-19",isNew:true,hook:"邊位校長話：大學要包容唔同想法？",
+ action:{yue:"校門打開啦！蔡元培歡迎唔同想法嘅老師同學生。",cmn:"校门打开啦！蔡元培欢迎不同想法的老师和学生。"},
+ quote:{yue:"兼容並包，思想自由。",cmn:"兼容并包，思想自由。"},
+ k:{yue:["蔡元培係一位好尊重學生嘅校長。","佢話學校要包容唔同想法。","大家可以自由學習同討論。"],cmn:["蔡元培是一位很尊重学生的校长。","他说学校要包容不同想法。","大家可以自由学习和讨论。"]},
+ p:{yue:["蔡元培係近代教育家，曾任北京大學校長。","佢主張「兼容並包」，俾唔同學術思想自由討論。","佢推動教育改革，令更多人有學習機會。"],cmn:["蔡元培是近代教育家，曾任北京大学校长。","他主张「兼容并包」，让不同学术思想自由讨论。","他推动教育改革，令更多人有学习机会。"]},
+ vocab:[["包容","🤲","接納唔同想法"],["自由","🕊️","可以自己選擇同表達"],["大學","🎓","畢業後深造嘅學校"]],
+ tip:"親子共學：同小朋友輪流講唔同想法，練習聽完先回應。",
+ kq:{q:"蔡元培係邊間大學校長？",opts:[["北京大學","🎓"],["幼稚園","🧸"]],ans:0,hint:"推動教育改革。"},
+ pq:{q:"「兼容並包」係咩意思？",opts:[["包容唔同想法自由討論","🤲"],["只准一種想法","🚫"],["唔使學習","😴"]],ans:0,hint:"思想自由好重要。"},
+ seq:["蔡元培做教育家","任北京大學校長","推動兼容並包"]}
+,{id:"luxun",name:"魯迅",cat:"modern",era:"作家",years:"1881 – 1936 年",sort:1881,icon:"✒️",color:"#FFDFC4",treasure:"寫作鋼筆",tIcon:"✒️",added:"2026-12-19",isNew:true,hook:"邊位作家用筆，喚醒大家思考？",
+ action:{yue:"鋼筆寫起啦！魯迅用文字寫低對社會嘅觀察。",cmn:"钢笔写起来啦！鲁迅用文字写下对社会的观察。"},
+ quote:{yue:"用筆寫真話，喚醒人心。",cmn:"用笔写真话，唤醒人心。"},
+ k:{yue:["魯迅係一位好出名嘅作家。","佢寫故事，令人諗吓點樣做得更好。","文字嘅力量好大㗎。"],cmn:["鲁迅是一位很有名的作家。","他写故事，让人想想怎样做得更好。","文字的力量很大呢。"]},
+ p:{yue:["魯迅係近代作家，寫咗《吶喊》《彷徨》等作品。","佢用小說同文章，批評社會問題，喚醒國人思考。","佢嘅作品到今日仲有好多人讀同研究。"],cmn:["鲁迅是近代作家，写了《呐喊》《彷徨》等作品。","他用小说和文章，批评社会问题，唤醒国人思考。","他的作品到今天还有很多人读和研究。"]},
+ vocab:[["作家","✒️","寫書寫故事嘅人"],["思考","💭","用腦諗清楚"],["故事","📖","講述經歷嘅文字"]],
+ tip:"親子共學：同小朋友一齊編一個小故事，寫低或者畫低。",
+ kq:{q:"魯迅係做咩嘅？",opts:[["作家","✒️"],["廚師","👨‍🍳"]],ans:0,hint:"用筆喚醒思考。"},
+ pq:{q:"魯迅寫作有咩目的？",opts:[["喚醒大家思考社會問題","💭"],["賺好多錢","💰"],["寫食譜","🍳"]],ans:0,hint:"文字有力量。"},
+ seq:["魯迅學習醫學同文學","開始寫作喚醒國人","作品流傳至今"]}
+,{id:"meilanfang",name:"梅蘭芳",cat:"modern",era:"京劇藝術家",years:"1894 – 1961 年",sort:1894,icon:"🎭",color:"#FFD9E4",treasure:"京劇水袖",tIcon:"🎭",added:"2026-12-19",isNew:true,hook:"邊位京劇大師，將中國戲曲帶到世界舞台？",
+ action:{yue:"水袖舞起啦！梅蘭芳喺舞台上面表演京劇。",cmn:"水袖舞起来啦！梅兰芳在舞台上面表演京剧。"},
+ quote:{yue:"台上一分鐘，台下十年功。",cmn:"台上一分钟，台下十年功。"},
+ k:{yue:["梅蘭芳係京劇表演藝術家。","佢唱歌做戲都好叻。","佢將京劇帶到世界各地表演。"],cmn:["梅兰芳是京剧表演艺术家。","他唱歌演戏都很厉害。","他把京剧带到世界各地表演。"]},
+ p:{yue:["梅蘭芳係京劇大師，工旦角，唱腔優美。","佢勤力練習基本功，表演細膩動人。","佢去外國演出，令世界認識中國京劇藝術。"],cmn:["梅兰芳是京剧大师，工旦角，唱腔优美。","他勤力练习基本功，表演细腻动人。","他去外国演出，令世界认识中国京剧艺术。"]},
+ vocab:[["京劇","🎭","中國傳統戲曲"],["舞台","🎤","表演嘅地方"],["練習","🔁","重複做嚟熟習"]],
+ tip:"親子共學：睇一小段京劇，認吓臉譜顏色同水袖動作。",
+ kq:{q:"梅蘭芳表演咩藝術？",opts:[["京劇","🎭"],["魔術","🎩"]],ans:0,hint:"京劇大師。"},
+ pq:{q:"梅蘭芳點樣令世界認識京劇？",opts:[["去外國演出交流","🌍"],["唔俾人睇","🚫"],["只喺屋企唱","🏠"]],ans:0,hint:"文化交流好重要。"},
+ seq:["梅蘭芳勤練基本功","成為京劇大師","去世界各地演出"]}
+,{id:"qianxuesen",name:"錢學森",cat:"modern",era:"航天科學家",years:"1911 – 2009 年",sort:1911,icon:"🚀",color:"#CDEBFF",treasure:"火箭模型",tIcon:"🚀",added:"2026-12-19",isNew:true,hook:"邊位科學家幫中國火箭飛上太空？",
+ action:{yue:"火箭升空啦！錢學森嘅研究幫火箭飛得穩。",cmn:"火箭升空啦！钱学森的研究帮火箭飞得稳。"},
+ quote:{yue:"科學報國，夢想升空。",cmn:"科学报国，梦想升空。"},
+ k:{yue:["錢學森係一位好叻嘅科學家。","佢研究火箭點樣飛上太空。","中國火箭升空，有佢嘅功勞。"],cmn:["钱学森是一位很厉害的科学家。","他研究火箭怎样飞上太空。","中国火箭升空，有他的功劳。"]},
+ p:{yue:["錢學森係航天科學家，專門研究火箭同導彈技術。","佢返國之後，帶領團隊發展中國航天事業。","佢被稱為「中國航天之父」，貢獻好大。"],cmn:["钱学森是航天科学家，专门研究火箭和导弹技术。","他回国之后，带领团队发展中国航天事业。","他被称为「中国航天之父」，贡献很大。"]},
+ vocab:[["火箭","🚀","飛去太空嘅飛行器"],["太空","🌌","地球外面嘅宇宙空間"],["科學家","🔬","研究世界點運作嘅人"]],
+ tip:"親子共學：用紙摺火箭，講吓火箭點樣飛上太空。",
+ kq:{q:"錢學森研究咩？",opts:[["火箭同航天","🚀"],["煮餸","🍳"]],ans:0,hint:"中國航天之父。"},
+ pq:{q:"錢學森有咩稱號？",opts:[["中國航天之父","🚀"],["廚神","👨‍🍳"],["歌王","🎤"]],ans:0,hint:"航天貢獻大。"},
+ seq:["錢學森學習科學","返國研究火箭","中國航天發展起來"]}
+,{id:"yuanlongping",name:"袁隆平",cat:"modern",era:"農業科學家",years:"1930 – 2021 年",sort:1930,icon:"🌾",color:"#FFE9A8",treasure:"雜交水稻穗",tIcon:"🌾",added:"2026-12-19",isNew:true,hook:"邊位科學家令水稻收成多好多，人人有飯食？",
+ action:{yue:"稻穗金黃啦！袁隆平研究嘅水稻收成好豐富。",cmn:"稻穗金黄啦！袁隆平研究的水稻收成很丰富。"},
+ quote:{yue:"一粒種子，餵飽千萬人。",cmn:"一粒种子，喂饱千万人。"},
+ k:{yue:["袁隆平好鍾意研究水稻。","佢令水稻收成多咗好多。","好多人因為咁有飯食。"],cmn:["袁隆平很喜欢研究水稻。","他令水稻收成多了很多。","很多人因为这样有饭吃。"]},
+ p:{yue:["袁隆平係農業科學家，研究雜交水稻幾十年。","佢培育嘅水稻產量高，幫好多人解決糧食問題。","佢被稱為「雜交水稻之父」，一生勤力樸素。"],cmn:["袁隆平是农业科学家，研究杂交水稻几十年。","他培育的水稻产量高，帮很多人解决粮食问题。","他被称为「杂交水稻之父」，一生勤力朴素。"]},
+ vocab:[["水稻","🌾","種米嘅農作物"],["收成","🧺","農作物收穫"],["糧食","🍚","我哋食嘅食物"]],
+ tip:"親子共學：食飯嗰陣講吓米點嚟，珍惜食物唔好浪費。",
+ kq:{q:"袁隆平研究咩農作物？",opts:[["水稻","🌾"],["蘋果","🍎"]],ans:0,hint:"雜交水稻之父。"},
+ pq:{q:"雜交水稻有咩好處？",opts:[["產量高，更多人有飯食","🍚"],["稻米變色","🌈"],["唔使種田","🚫"]],ans:0,hint:"解決糧食問題。"},
+ seq:["袁隆平研究水稻","培育雜交水稻","收成增加餵飽多人"]}
+,{id:"tuyouyou",name:"屠呦呦",cat:"modern",era:"藥學家",years:"1930 年生",sort:1930,icon:"🌿",color:"#CDEEDB",treasure:"青蒿標本",tIcon:"🌿",added:"2026-12-19",isNew:true,hook:"邊位科學家由青蒿入面，搵到救人嘅藥？",
+ action:{yue:"青蒿標本打開啦！屠呦呦研究出青蒿素。",cmn:"青蒿标本打开啦！屠呦呦研究出青蒿素。"},
+ quote:{yue:"耐心研究，救人無數。",cmn:"耐心研究，救人无数。"},
+ k:{yue:["屠呦呦係一位好有耐性嘅科學家。","佢研究青蒿呢種植物。","佢搵到嘅藥，救咗好多人。"],cmn:["屠呦呦是一位很有耐性的科学家。","她研究青蒿这种植物。","她找到的药，救了很多人。"]},
+ p:{yue:["屠呦呦係藥學家，研究治療瘧疾嘅藥物。","佢由青蒿提取青蒿素，救咗全球好多病人。","2015 年佢獲得諾貝爾獎，係中國首位獲獎女性科學家。"],cmn:["屠呦呦是药学家，研究治疗疟疾的药物。","她由青蒿提取青蒿素，救了全球很多病人。","2015 年她获得诺贝尔奖，是中国首位获奖女性科学家。"]},
+ vocab:[["植物","🌿","花草樹木"],["藥物","💊","醫病用嘅藥"],["耐性","⏳","唔心急，慢慢做"]],
+ tip:"親子共學：觀察一種植物嘅葉，講吓科學家點樣耐心研究；藥物要由醫生處方，唔好亂食。",
+ kq:{q:"屠呦呦研究邊種植物？",opts:[["青蒿","🌿"],["玫瑰","🌹"]],ans:0,hint:"提取青蒿素。"},
+ pq:{q:"屠呦呦獲得咩獎？",opts:[["諾貝爾獎","🏆"],["奧運金牌","🥇"],["歌唱獎","🎤"]],ans:0,hint:"2015 年獲獎。"},
+ seq:["屠呦呦研究藥物","由青蒿提取青蒿素","救人無數獲諾貝爾獎"]}
+,{id:"archimedes",name:"阿基米德",cat:"world",era:"古希臘科學家 · Archimedes",years:"約前 287 – 前 212 年",sort:-287,icon:"🛁",color:"#CDEBFF",treasure:"浮力水盆",tIcon:"💧",added:"2026-12-19",isNew:true,hook:"邊個浸浴嗰陣，諗通咗浮力嘅秘密？",
+ action:{yue:"水盆滿啦！阿基米德發現浮力，開心到叫出嚟。",cmn:"水盆满啦！阿基米德发现浮力，开心到叫出来。"},
+ quote:{yue:"畀我一個支點，我可以撬起地球。",cmn:"给我一个支点，我可以撬起地球。"},
+ k:{yue:["阿基米德好鍾意諗科學問題。","相傳佢浸浴嗰陣諗通浮力。","船浮喺水面，都同浮力有關。"],cmn:["阿基米德很喜欢想科学问题。","相传他洗澡的时候想通浮力。","船浮在水面，都和浮力有关。"]},
+ p:{yue:["阿基米德係古希臘科學家，研究數學同物理。","相傳佢浸浴時發現浮力原理，開心大叫「我發現啦」。","佢仲研究槓桿原理，話畀佢支點可以撬起地球。"],cmn:["阿基米德是古希腊科学家，研究数学和物理。","相传他洗澡时发现浮力原理，开心大叫「我发现啦」。","他还研究杠杆原理，说给他支点可以撬起地球。"]},
+ vocab:[["浮力","💧","令嘢浮起嘅力量"],["槓桿","⚖️","用支點撬起重嘢"],["發現","🔍","搵到新知識"]],
+ tip:"親子共學：喺水盆放唔同物件，睇吓邊啲浮邊啲沉（大人陪同，注意安全）。",
+ kq:{q:"阿基米德發現咩力量？",opts:[["浮力","💧"],["電力","⚡"]],ans:0,hint:"船浮水面靠浮力。"},
+ pq:{q:"浴缸故事應該點理解？",opts:[["係流傳講法，啟發思考","🛁"],["係即時新聞","📰"],["完全冇科學道理","🚫"]],ans:0,hint:"傳說要標示。"},
+ seq:["阿基米德研究科學","相傳浸浴發現浮力","浮力原理流傳後世"]}
+,{id:"copernicus",name:"哥白尼",cat:"world",era:"波蘭天文學家 · Nicolaus Copernicus",years:"1473 – 1543 年",sort:1473,icon:"☀️",color:"#FFE9A8",treasure:"日心說模型",tIcon:"🪐",added:"2026-12-19",isNew:true,hook:"邊個發現地球圍住太陽轉，唔係太陽圍住地球？",
+ action:{yue:"模型轉起啦！地球圍住太陽慢慢轉。",cmn:"模型转起来啦！地球围着太阳慢慢转。"},
+ quote:{yue:"觀察星空，尋找真相。",cmn:"观察星空，寻找真相。"},
+ k:{yue:["哥白尼好鍾意望星星。","佢發現地球圍住太陽轉。","呢個發現改變咗大家對宇宙嘅認識。"],cmn:["哥白尼很喜欢看星星。","他发现地球围着太阳转。","这个发现改变了大家对宇宙的认识。"]},
+ p:{yue:["哥白尼係波蘭天文學家，長年觀察星空。","佢提出「日心說」：地球同行星圍住太陽轉。","呢個理論改變人類對宇宙嘅理解。"],cmn:["哥白尼是波兰天文学家，长年观察星空。","他提出「日心说」：地球和行星围着太阳转。","这个理论改变人类对宇宙的理解。"]},
+ vocab:[["太陽","☀️","發光發熱嘅恆星"],["地球","🌍","我哋住嘅星球"],["宇宙","🌌","所有星球同空間"]],
+ tip:"親子共學：用手電筒做太陽，波做地球，示範地球圍住太陽轉。",
+ kq:{q:"地球圍住咩轉？",opts:[["太陽","☀️"],["月亮","🌕"]],ans:0,hint:"日心說。"},
+ pq:{q:"哥白尼提出咩理論？",opts:[["日心說","☀️"],["地平說","🗺️"],["月亮說","🌙"]],ans:0,hint:"地球圍太陽轉。"},
+ seq:["哥白尼觀察星空","提出日心說","改變宇宙認識"]}
+,{id:"shakespeare",name:"莎士比亞",cat:"world",era:"英國劇作家 · William Shakespeare",years:"1564 – 1616 年",sort:1564,icon:"🎭",color:"#E4D9FF",treasure:"戲劇劇本",tIcon:"📜",added:"2026-12-19",isNew:true,hook:"邊位作家寫嘅戲，四百年後仲有人演？",
+ action:{yue:"劇本打開啦！演員喺舞台上面講莎士比亞嘅對白。",cmn:"剧本打开啦！演员在舞台上面讲莎士比亚的对白。"},
+ quote:{yue:"全世界都係一個舞台。",cmn:"全世界都是一个舞台。"},
+ k:{yue:["莎士比亞寫咗好多戲劇故事。","佢嘅故事有開心有感動。","到今日仲有人演佢嘅戲。"],cmn:["莎士比亚写了很多戏剧故事。","他的故事有开心有感动。","到今天还有人演他的戏。"]},
+ p:{yue:["莎士比亞係英國劇作家，寫咗《哈姆雷特》《羅密歐與茱麗葉》等名劇。","佢嘅作品探討愛、友誼同人生，影響深遠。","四百幾年後，全世界仲上演佢嘅戲劇。"],cmn:["莎士比亚是英国剧作家，写了《哈姆雷特》《罗密欧与朱丽叶》等名剧。","他的作品探讨爱、友谊和人生，影响深远。","四百多年后，全世界还上演他的戏剧。"]},
+ vocab:[["戲劇","🎭","喺舞台表演嘅故事"],["演員","🎤","表演角色嘅人"],["舞台","🎪","表演嘅地方"]],
+ tip:"親子共學：同小朋友扮角色演一小段故事，練習表達感情。",
+ kq:{q:"莎士比亞寫咩出名？",opts:[["戲劇","🎭"],["菜譜","🍳"]],ans:0,hint:"名劇流傳四百年。"},
+ pq:{q:"點解莎士比亞嘅戲咁耐仲有人演？",opts:[["故事講人性，令人共鳴","💖"],["戲服好靚","👗"],["舞台好大","🎪"]],ans:0,hint:"好故事跨越時間。"},
+ seq:["莎士比亞寫劇本","戲劇喺倫敦上演","名劇流傳全世界"]}
+,{id:"mozart",name:"莫扎特",cat:"world",era:"奧地利作曲家 · Wolfgang Amadeus Mozart",years:"1756 – 1791 年",sort:1756,icon:"🎼",color:"#FFD9E4",treasure:"小提琴樂譜",tIcon:"🎻",added:"2026-12-19",isNew:true,hook:"邊位音樂神童，細細個就識作曲？",
+ action:{yue:"樂譜打開啦！莫扎特嘅音樂輕快又好聽。",cmn:"乐谱打开啦！莫扎特的音乐轻快又好听。"},
+ quote:{yue:"音樂係心入面嘅語言。",cmn:"音乐是心里面的语言。"},
+ k:{yue:["莫扎特細細個就好鍾意音樂。","佢識彈琴，仲識作曲。","佢嘅音樂到今日仲有人聽。"],cmn:["莫扎特小小年纪就很喜欢音乐。","他会弹琴，还会作曲。","他的音乐到今天还有人听。"]},
+ p:{yue:["莫扎特係奧地利作曲家，細個已經展現音樂天份。","佢作咗好多交響曲、歌劇同鋼琴曲，旋律優美。","佢短短一生留下大量作品，影響音樂發展。"],cmn:["莫扎特是奥地利作曲家，小时候已经展现音乐天分。","他作了很多交响曲、歌剧和钢琴曲，旋律优美。","他短短一生留下大量作品，影响音乐发展。"]},
+ vocab:[["音樂","🎵","好聽嘅聲音藝術"],["作曲","🎼","創作音樂"],["鋼琴","🎹","黑白鍵嘅樂器"]],
+ tip:"親子共學：聽一首莫扎特小步舞曲，跟住拍子拍手。",
+ kq:{q:"莫扎特細個有咩天份？",opts:[["音樂","🎵"],["煮餸","🍳"]],ans:0,hint:"音樂神童。"},
+ pq:{q:"莫扎特作過咩音樂？",opts:[["交響曲同歌劇","🎼"],["只作兒歌","🧸"],["冇作過曲","🚫"]],ans:0,hint:"作品好豐富。"},
+ seq:["莫扎特細個學音樂","周遊各地表演","作曲流傳後世"]}
+,{id:"andersen",name:"安徒生",cat:"world",era:"丹麥童話作家 · Hans Christian Andersen",years:"1805 – 1875 年",sort:1805,icon:"🦢",color:"#CDEBFF",treasure:"童話故事書",tIcon:"📖",added:"2026-12-19",isNew:true,hook:"邊個寫咗《醜小鴨》，教大家唔好睇小自己？",
+ action:{yue:"故事書打開啦！醜小鴨慢慢變成靚天鵝。",cmn:"故事书打开啦！丑小鸭慢慢变成美天鹅。"},
+ quote:{yue:"每個人都可以發光。",cmn:"每个人都可以发光。"},
+ k:{yue:["安徒生寫咗好多童話故事。","《醜小鴨》講小鴨變天鵝。","唔好睇小自己，你都可以發光。"],cmn:["安徒生写了很多童话故事。","《丑小鸭》讲小鸭变天鹅。","不要看小自己，你都可以发光。"]},
+ p:{yue:["安徒生係丹麥童話作家，寫咗《醜小鴨》《賣火柴的女孩》等故事。","佢嘅童話有想像力，又令人思考善良同夢想。","佢嘅故事翻譯成好多語言，陪伴一代代小朋友。"],cmn:["安徒生是丹麦童话作家，写了《丑小鸭》《卖火柴的女孩》等故事。","他的童话有想象力，又令人思考善良和梦想。","他的故事翻译成很多语言，陪伴一代代小朋友。"]},
+ vocab:[["童話","📖","俾小朋友睇嘅想像故事"],["天鵝","🦢","白色優美嘅水鳥"],["想像力","🌈","腦入面諗出新畫面"]],
+ tip:"親子共學：讀《醜小鴨》，傾吓點樣欣賞自己同朋友嘅唔同。",
+ kq:{q:"《醜小鴨》邊個寫嘅？",opts:[["安徒生","📖"],["魯迅","✒️"]],ans:0,hint:"丹麥童話作家。"},
+ pq:{q:"《醜小鴨》教我哋咩？",opts:[["唔好睇小自己同別人","🦢"],["鴨仔好醜","🦆"],["唔使努力","😴"]],ans:0,hint:"每個人都可以發光。"},
+ seq:["安徒生鍾意講故事","寫低童話作品","故事傳遍世界"]}
+,{id:"grimm",name:"格林兄弟",cat:"world",era:"德國童話收集者 · Brothers Grimm",years:"雅各 1785–1863 · 威廉 1786–1859 年",sort:1785,icon:"🏰",color:"#E4D9FF",treasure:"童話收集冊",tIcon:"📚",added:"2026-12-19",isNew:true,hook:"邊兩兄弟周圍收集民間故事，寫成童話集？",
+ action:{yue:"收集冊打開啦！格林兄弟寫低民間童話。",cmn:"收集册打开啦！格林兄弟写下民间童话。"},
+ quote:{yue:"好故事，要傳俾下一代。",cmn:"好故事，要传给下一代。"},
+ k:{yue:["格林兄弟好鍾意聽故事。","佢哋收集民間童話寫成書。","《白雪公主》就係其中一個。"],cmn:["格林兄弟很喜欢听故事。","他们收集民间童话写成书。","《白雪公主》就是其中一个。"]},
+ p:{yue:["格林兄弟係德國學者，收集民間口傳故事。","佢哋編成《格林童話》，包括《白雪公主》《灰姑娘》。","佢哋保存咗好多民間文化，影響深遠。"],cmn:["格林兄弟是德国学者，收集民间口传故事。","他们编成《格林童话》，包括《白雪公主》《灰姑娘》。","他们保存了很多民间文化，影响深远。"]},
+ vocab:[["收集","🧺","將嘢收集埋一齊"],["民間","🏘️","普通百姓之間"],["公主","👸","國王嘅女兒"]],
+ tip:"親子共學：請長輩講一個細個聽過嘅故事，幫佢記錄低。",
+ kq:{q:"格林兄弟做咩出名？",opts:[["收集民間童話","📚"],["起城堡","🏰"]],ans:0,hint:"編成《格林童話》。"},
+ pq:{q:"《白雪公主》出自邊度？",opts:[["《格林童話》","📚"],["《論語》","📜"],["報紙","📰"]],ans:0,hint:"民間故事收集。"},
+ seq:["格林兄弟聽民間故事","記錄整理成冊","《格林童話》傳遍世界"]}
+,{id:"tchaikovsky",name:"柴可夫斯基",cat:"world",era:"俄羅斯作曲家 · Pyotr Ilyich Tchaikovsky",years:"1840 – 1893 年",sort:1840,icon:"🩰",color:"#FFD9E4",treasure:"《胡桃夾子》樂譜",tIcon:"🎼",added:"2026-12-19",isNew:true,hook:"邊位作曲家寫咗聖誕芭蕾舞劇《胡桃夾子》？",
+ action:{yue:"樂譜打開啦！《胡桃夾子》音樂響起，芭蕾舞者跳起舞。",cmn:"乐谱打开啦！《胡桃夹子》音乐响起，芭蕾舞者跳起舞。"},
+ quote:{yue:"音樂帶我哋入夢幻世界。",cmn:"音乐带我们入梦幻世界。"},
+ k:{yue:["柴可夫斯基寫咗好靚嘅音樂。","《胡桃夾子》係聖誕芭蕾舞劇。","音樂同舞蹈一齊講故事。"],cmn:["柴可夫斯基写了很美的音乐。","《胡桃夹子》是圣诞芭蕾舞剧。","音乐和舞蹈一起讲故事。"]},
+ p:{yue:["柴可夫斯基係俄羅斯作曲家，作品旋律優美動人。","佢寫嘅芭蕾舞劇《天鵝湖》《胡桃夾子》世界聞名。","佢嘅音樂充滿感情，令人聽完好難忘。"],cmn:["柴可夫斯基是俄罗斯作曲家，作品旋律优美动人。","他写的芭蕾舞剧《天鹅湖》《胡桃夹子》世界闻名。","他的音乐充满感情，令人听完很难忘。"]},
+ vocab:[["芭蕾舞","🩰","優美嘅舞台舞蹈"],["旋律","🎵","音樂嘅調子"],["夢幻","✨","好似發夢咁靚"]],
+ tip:"親子共學：聽《胡桃夾子》糖梅仙子舞曲，跟住音樂輕輕郁動身體。",
+ kq:{q:"《胡桃夾子》係咩表演？",opts:[["芭蕾舞劇","🩰"],["魔術表演","🎩"]],ans:0,hint:"聖誕經典。"},
+ pq:{q:"柴可夫斯基邊度人？",opts:[["俄羅斯","🌍"],["日本","🗾"],["巴西","⚽"]],ans:0,hint:"俄羅斯作曲家。"},
+ seq:["柴可夫斯基學習音樂","寫芭蕾舞劇音樂","作品世界聞名"]}
+,{id:"gandhi",name:"甘地",cat:"world",era:"印度和平領袖 · Mahatma Gandhi",years:"1869 – 1948 年",sort:1869,icon:"🕊️",color:"#CDEEDB",treasure:"和平紡車",tIcon:"🧶",added:"2026-12-19",isNew:true,hook:"邊位領袖用和平方法，為人民爭取公平？",
+ action:{yue:"紡車轉起啦！甘地提倡和平同自力更生。",cmn:"纺车转起来啦！甘地提倡和平和自力更生。"},
+ quote:{yue:"以和平嘅方法，改變世界。",cmn:"以和平的方法，改变世界。"},
+ k:{yue:["甘地好愛和平，唔鍾意打交。","佢用和平方法幫人民爭取公平。","佢教大家要善良同堅持。"],cmn:["甘地很爱和平，不喜欢打架。","他用和平方法帮人民争取公平。","他教大家要善良和坚持。"]},
+ p:{yue:["甘地係印度領袖，提倡非暴力同和平抗爭。","佢帶領印度人民爭取獨立同公平對待。","佢嘅和平理念影響全世界好多領袖。"],cmn:["甘地是印度领袖，提倡非暴力和平抗争。","他带领印度人民争取独立和公平对待。","他的和平理念影响全世界很多领袖。"]},
+ vocab:[["非暴力","🕊️","唔用武力，和平解決"],["公平","⚖️","人人得到合理對待"],["堅持","💪","唔放棄，繼續努力"]],
+ tip:"親子共學：傾吓同朋友有爭執嗰陣，點樣用說話和平解決。",
+ kq:{q:"甘地提倡咩方法？",opts:[["和平非暴力","🕊️"],["打交","🥊"]],ans:0,hint:"和平爭取公平。"},
+ pq:{q:"甘地帶領邊度人民爭取獨立？",opts:[["印度","🌍"],["日本","🗾"],["法國","🗼"]],ans:0,hint:"印度和平領袖。"},
+ seq:["甘地學習法律","提倡非暴力和平","帶領印度爭取獨立"]}
+,{id:"einstein",name:"愛因斯坦",cat:"world",era:"物理學家 · Albert Einstein",years:"1879 – 1955 年",sort:1879,icon:"🧠",color:"#E4D9FF",treasure:"相對論筆記",tIcon:"📓",added:"2026-12-19",isNew:true,hook:"邊位科學家諗通時間同空間嘅秘密？",
+ action:{yue:"筆記打開啦！愛因斯坦諗緊宇宙嘅奧秘。",cmn:"笔记打开啦！爱因斯坦想着宇宙的奥秘。"},
+ quote:{yue:"想像力比知識更重要。",cmn:"想象力比知识更重要。"},
+ k:{yue:["愛因斯坦好鍾意問點解。","佢諗通咗時間同空間嘅秘密。","好奇心令人變得聰明。"],cmn:["爱因斯坦很喜欢问为什么。","他想通了时间和空间的秘密。","好奇心令人变得聪明。"]},
+ p:{yue:["愛因斯坦係物理學家，提出相對論，改變人類對時間同空間嘅理解。","佢好有想像力，成日諗「如果……會點」。","佢嘅理論幫我哋理解宇宙同光嘅速度。"],cmn:["爱因斯坦是物理学家，提出相对论，改变人类对时间和空间的理解。","他很有想象力，常常想「如果……会怎样」。","他的理论帮我们理解宇宙和光的速度。"]},
+ vocab:[["想像力","🌈","腦入面諗出新畫面"],["時間","⏰","鐘錶量度嘅時刻"],["好奇心","🔍","想知多啲嘅心"]],
+ tip:"親子共學：鼓勵小朋友問「點解」，一齊搵答案，唔好怕問問題。",
+ kq:{q:"愛因斯坦提出咩理論？",opts:[["相對論","🧠"],["進化論","🦒"]],ans:0,hint:"時間空間秘密。"},
+ pq:{q:"愛因斯坦話咩比知識更重要？",opts:[["想像力","🌈"],["玩具","🧸"],["零食","🍬"]],ans:0,hint:"想像力推動發現。"},
+ seq:["愛因斯坦好奇發問","提出相對論","改變宇宙理解"]}
+,{id:"turing",name:"圖靈",cat:"world",era:"英國電腦科學家 · Alan Turing",years:"1912 – 1954 年",sort:1912,icon:"💻",color:"#CDEBFF",treasure:"早期電腦模型",tIcon:"🖥️",added:"2026-12-19",isNew:true,hook:"邊位科學家諗出電腦點樣思考？",
+ action:{yue:"電腦模型亮起啦！圖靈諗緊機器點樣運算。",cmn:"电脑模型亮起来啦！图灵想着机器怎样运算。"},
+ quote:{yue:"用邏輯思考，解開難題。",cmn:"用逻辑思考，解开难题。"},
+ k:{yue:["圖靈好叻數學同邏輯。","佢諗出電腦運算嘅原理。","今日嘅電腦同佢嘅想法有關。"],cmn:["图灵很会数学和逻辑。","他想出电脑运算的原理。","今天的电脑和他的想法有关。"]},
+ p:{yue:["圖靈係英國數學家，被稱為電腦科學之父。","佢提出圖靈機概念，奠定現代電腦嘅理論基礎。","二戰期間佢幫忙破解密碼，貢獻好大。"],cmn:["图灵是英国数学家，被称为电脑科学之父。","他提出图灵机概念，奠定现代电脑的理论基础。","二战期间他帮忙破解密码，贡献很大。"]},
+ vocab:[["電腦","💻","幫人運算同處理資料嘅機器"],["邏輯","🧩","有條理咁思考"],["密碼","🔐","保密嘅符號"]],
+ tip:"親子共學：玩簡單編碼遊戲，用圖案代表字母，互相解碼。",
+ kq:{q:"圖靈被稱為咩之父？",opts:[["電腦科學","💻"],["飛行","✈️"]],ans:0,hint:"圖靈機概念。"},
+ pq:{q:"圖靈二戰期間做咩？",opts:[["幫忙破解密碼","🔐"],["去旅行","🧳"],["開餐廳","🍳"]],ans:0,hint:"貢獻好大。"},
+ seq:["圖靈研究數學邏輯","提出圖靈機概念","奠定電腦理論基礎"]}
+,{id:"teresa",name:"德蘭修女",cat:"world",era:"慈善家 · Mother Teresa",years:"1910 – 1997 年",sort:1910,icon:"💖",color:"#FFD9E4",treasure:"愛心手帕",tIcon:"🤲",added:"2026-12-19",isNew:true,hook:"邊位修女用一生照顧貧病嘅人？",
+ action:{yue:"愛心手帕拎起啦！德蘭修女溫柔照顧有需要嘅人。",cmn:"爱心手帕拿起来啦！德兰修女温柔照顾有需要的人。"},
+ quote:{yue:"用愛做小事，溫暖世界。",cmn:"用爱做小事，温暖世界。"},
+ k:{yue:["德蘭修女好有愛心。","佢照顧貧窮同生病嘅人。","佢教大家用愛幫助別人。"],cmn:["德兰修女很有爱心。","她照顾贫穷和生病的人。","她教大家用爱帮助别人。"]},
+ p:{yue:["德蘭修女喺印度加爾各答服務貧病者幾十年。","佢創辦仁愛傳教修女會，照顧最有需要嘅人。","1979 年佢獲得諾貝爾和平獎。"],cmn:["德兰修女在印度加尔各答服务贫病者几十年。","她创办仁爱传教修女会，照顾最有需要的人。","1979 年她获得诺贝尔和平奖。"]},
+ vocab:[["愛心","💖","關心同幫助人嘅心"],["貧窮","🏚️","生活好困難，冇錢"],["服務","🤲","為人做事幫助人"]],
+ tip:"親子共學：同小朋友捐一件玩具俾有需要嘅小朋友，體驗分享。",
+ kq:{q:"德蘭修女照顧咩人？",opts:[["貧病嘅人","🤲"],["有錢人","💰"]],ans:0,hint:"用愛服務。"},
+ pq:{q:"德蘭修女獲得咩獎？",opts:[["諾貝爾和平獎","🕊️"],["奧運金牌","🥇"],["歌唱獎","🎤"]],ans:0,hint:"1979 年獲獎。"},
+ seq:["德蘭修女去印度服務","照顧貧病者幾十年","獲諾貝爾和平獎"]}
+,{id:"mandela",name:"曼德拉",cat:"world",era:"南非領袖 · Nelson Mandela",years:"1918 – 2013 年",sort:1918,icon:"🌈",color:"#CDEEDB",treasure:"彩虹旗幟",tIcon:"🌈",added:"2026-12-19",isNew:true,hook:"邊位領袖用寬恕，令國家和平團結？",
+ action:{yue:"彩虹旗升起啦！曼德拉帶領大家走向團結。",cmn:"彩虹旗升起来啦！曼德拉带领大家走向团结。"},
+ quote:{yue:"寬恕同團結，令國家更強。",cmn:"宽恕和团结，令国家更强。"},
+ k:{yue:["曼德拉好有耐性同寬恕心。","佢帶領南非人民走向公平。","佢教大家要團結，唔好仇恨。"],cmn:["曼德拉很有耐性和宽恕心。","他带领南非人民走向公平。","他教大家要团结，不要仇恨。"]},
+ p:{yue:["曼德拉係南非領袖，爭取種族平等，坐咗好多年監。","出獄後佢提倡寬恕同團結，成為南非總統。","佢獲得諾貝爾和平獎，受全世界尊敬。"],cmn:["曼德拉是南非领袖，争取种族平等，坐了很多年监。","出狱后他提倡宽恕和团结，成为南非总统。","他获得诺贝尔和平奖，受全世界尊敬。"]},
+ vocab:[["寬恕","💖","原諒別人嘅過錯"],["團結","🤝","大家齊心合作"],["平等","⚖️","人人機會一樣"]],
+ tip:"親子共學：同朋友吵交之後，練習講對唔住同原諒對方。",
+ kq:{q:"曼德拉提倡咩？",opts:[["寬恕同團結","🌈"],["仇恨","😠"]],ans:0,hint:"和平團結。"},
+ pq:{q:"曼德拉爭取咩？",opts:[["種族平等","⚖️"],["自己做國王","👑"],["去旅行","🧳"]],ans:0,hint:"公平對待所有人。"},
+ seq:["曼德拉爭取平等","坐監多年唔放棄","提倡寬恕團結做總統"]}
+,{id:"mlk",name:"馬丁·路德·金",cat:"world",era:"美國民權領袖 · Martin Luther King Jr.",years:"1929 – 1968 年",sort:1929,icon:"🌟",color:"#FFE9A8",treasure:"夢想演講稿",tIcon:"🎤",added:"2026-12-19",isNew:true,hook:"邊位領袖講咗「我有一個夢想」？",
+ action:{yue:"演講開始啦！馬丁·路德·金講出佢嘅夢想。",cmn:"演讲开始啦！马丁·路德·金讲出他的梦想。"},
+ quote:{yue:"我有一個夢想，人人平等。",cmn:"我有一个梦想，人人平等。"},
+ k:{yue:["馬丁·路德·金有一個夢想。","佢希望人人平等，唔分膚色。","佢用和平方法爭取公平。"],cmn:["马丁·路德·金有一个梦想。","他希望人人平等，不分肤色。","他用和平方法争取公平。"]},
+ p:{yue:["馬丁·路德·金係美國民權領袖，爭取種族平等。","1963 年佢發表「我有一個夢想」演講，感動好多人。","佢提倡非暴力，獲得諾貝爾和平獎。"],cmn:["马丁·路德·金是美国民权领袖，争取种族平等。","1963 年他发表「我有一个梦想」演讲，感动很多人。","他提倡非暴力，获得诺贝尔和平奖。"]},
+ vocab:[["夢想","🌟","心入面想達成嘅目標"],["平等","⚖️","人人機會一樣"],["演講","🎤","公開講嘢表達想法"]],
+ tip:"親子共學：同小朋友講自己嘅夢想，畫低夢想中嘅世界。",
+ kq:{q:"馬丁·路德·金嘅夢想係咩？",opts:[["人人平等","🌟"],["做歌星","🎤"]],ans:0,hint:"唔分膚色平等。"},
+ pq:{q:"佢用咩方法爭取公平？",opts:[["和平非暴力","🕊️"],["打交","🥊"],["唔出聲","🤐"]],ans:0,hint:"和平演講遊行。"},
+ seq:["馬丁·路德·金爭取平等","發表夢想演講","獲諾貝爾和平獎"]}
+,{id:"hk_brucelee",name:"李小龍",cat:"hkLocal",era:"香港武術電影明星",years:"1940 – 1973 年",sort:1940,icon:"🥋",color:"#FFDFC4",treasure:"雙節棍（表演道具）",tIcon:"🥋",added:"2026-12-19",isNew:true,hook:"邊位香港明星，將功夫電影帶到全世界？",
+ action:{yue:"功夫表演開始啦！李小龍動作快如閃電。",cmn:"功夫表演开始啦！李小龙动作快如闪电。"},
+ quote:{yue:"練好基本功，專心做好一件事。",cmn:"练好基本功，专心做好一件事。"},
+ k:{yue:["李小龍係香港功夫電影明星。","佢勤力練習武術同演戲。","佢嘅電影去到全世界。"],cmn:["李小龙是香港功夫电影明星。","他勤力练习武术和演戏。","他的电影去到全世界。"]},
+ p:{yue:["李小龍喺香港長大，學習武術，後來拍功夫電影。","佢創立截拳道，強調實用同靈活。","佢嘅電影令世界認識香港功夫文化。"],cmn:["李小龙在香港长大，学习武术，后来拍功夫电影。","他创立截拳道，强调实用和灵活。","他的电影令世界认识香港功夫文化。"]},
+ vocab:[["武術","🥋","強身健體嘅功夫"],["電影","🎬","喺銀幕睇嘅故事"],["專心","🎯","留心做一件事"]],
+ tip:"親子共學：做簡單伸展運動，講吓武術係強身健體，唔係打交；唔好模仿危險動作。",
+ kq:{q:"李小龍拍咩電影出名？",opts:[["功夫電影","🥋"],["卡通片","🧸"]],ans:0,hint:"香港功夫明星。"},
+ pq:{q:"學武術最重要係咩？",opts:[["強身健體，唔好打交","💪"],["打贏同學","🥊"],["唔使練習","😴"]],ans:0,hint:"武德好重要。"},
+ seq:["李小龍學武術","拍功夫電影","電影傳遍世界"]}
+,{id:"hk_kookahfai",name:"顧嘉煇",cat:"hkLocal",era:"香港作曲家",years:"1931 – 2023 年",sort:1931,icon:"🎹",color:"#E4D9FF",treasure:"電視主題曲樂譜",tIcon:"🎼",added:"2026-12-19",isNew:true,hook:"邊位作曲家寫嘅電視歌，幾代香港人都識唱？",
+ action:{yue:"樂譜打開啦！顧嘉煇嘅旋律一響，大家就識唱。",cmn:"乐谱打开啦！顾嘉辉的旋律一响，大家就会唱。"},
+ quote:{yue:"好旋律，陪住幾代人。",cmn:"好旋律，陪着几代人。"},
+ k:{yue:["顧嘉煇寫咗好多好聽嘅歌。","電視劇主題曲好多出自佢手。","爸爸媽媽細個都聽佢嘅歌。"],cmn:["顾嘉辉写了很多好听的歌。","电视剧主题曲很多出自他手。","爸爸妈妈小时候都听他的歌。"]},
+ p:{yue:["顧嘉煇係香港作曲家，被稱為「煇哥」。","佢為好多電視劇寫主題曲，旋律深入民心。","佢推動香港流行音樂發展，影響幾代人。"],cmn:["顾嘉辉是香港作曲家，被称为「辉哥」。","他为很多电视剧写主题曲，旋律深入民心。","他推动香港流行音乐发展，影响几代人。"]},
+ vocab:[["作曲","🎼","創作音樂"],["旋律","🎵","音樂嘅調子"],["電視劇","📺","電視上面嘅故事劇"]],
+ tip:"親子共學：請長輩唱一首細個聽嘅電視歌，一齊跟住哼。",
+ kq:{q:"顧嘉煇寫咩出名？",opts:[["電視劇主題曲","🎼"],["菜譜","🍳"]],ans:0,hint:"香港流行音樂。"},
+ pq:{q:"點解佢嘅歌幾代人都識？",opts:[["旋律好聽，陪住大家成長","🎵"],["歌好短","⏱️"],["電視好大","📺"]],ans:0,hint:"音樂係集體回憶。"},
+ seq:["顧嘉煇學習音樂","寫電視主題曲","旋律陪住幾代人"]}
+,{id:"hk_chachaanteng",name:"茶餐廳",cat:"hkLocal",era:"香港飲食文化",years:"香港飲食文化主題",sort:1950,icon:"🍽️",color:"#FFE9A8",treasure:"茶餐廳餐牌",tIcon:"🍽️",added:"2026-12-19",isNew:true,hook:"邊間餐廳有常餐、快餐，仲有好快嘅伙計？",
+ action:{yue:"餐牌拎起啦！茶餐廳有好多選擇，快啲揀啦。",cmn:"餐牌拿起来啦！茶餐厅有很多选择，快点选啦。"},
+ quote:{yue:"茶餐廳，香港人嘅飯堂。",cmn:"茶餐厅，香港人的饭堂。"},
+ k:{yue:["茶餐廳係香港人鍾意去食嘢嘅地方。","有常餐、快餐同奶茶。","伙計好快手，食物熱辣辣。"],cmn:["茶餐厅是香港人喜欢去吃东西的地方。","有常餐、快餐和奶茶。","伙计很快手，食物热辣辣。"]},
+ p:{yue:["茶餐廳係香港特色飲食文化，融合中西食物。","常餐有通粉、煎蛋同奶茶，快餐有碟頭飯。","茶餐廳價錢大眾化，係街坊嘅飯堂。"],cmn:["茶餐厅是香港特色饮食文化，融合中西食物。","常餐有通粉、煎蛋和奶茶，快餐有碟头饭。","茶餐厅价钱大众化，是街坊的饭堂。"]},
+ vocab:[["餐廳","🍽️","食飯嘅地方"],["常餐","🍳","茶餐廳套餐"],["伙計","🧑‍🍳","餐廳服務員"]],
+ tip:"親子共學：去茶餐廳食早餐，俾小朋友睇餐牌揀一樣食物，練習禮貌點餐。",
+ kq:{q:"茶餐廳有咩食？",opts:[["常餐同奶茶","🍳"],["壽司","🍣"]],ans:0,hint:"中西融合。"},
+ pq:{q:"茶餐廳有咩特色？",opts:[["融合中西食物，快靚正","🍽️"],["只賣西餐","🍝"],["冇嘢飲","🚫"]],ans:0,hint:"香港飲食文化。"},
+ seq:["街坊入茶餐廳","揀常餐快餐","熱辣辣開餐"]}
+,{id:"hk_milktea",name:"港式奶茶",cat:"hkLocal",era:"香港飲食文化",years:"香港飲食文化主題",sort:1950,icon:"🧋",color:"#FFDFC4",treasure:"拉茶茶袋",tIcon:"🫖",added:"2026-12-19",isNew:true,hook:"邊杯奶茶要用茶袋拉嚟拉去，先夠滑？",
+ action:{yue:"茶袋拉起啦！港式奶茶香滑濃郁。",cmn:"茶袋拉起来啦！港式奶茶香滑浓郁。"},
+ quote:{yue:"一杯奶茶，拉出香港情味。",cmn:"一杯奶茶，拉出香港情味。"},
+ k:{yue:["港式奶茶要用茶袋沖。","拉嚟拉去，奶茶先夠滑。","小朋友唔好飲多，入面有咖啡因㗎。"],cmn:["港式奶茶要用茶袋冲。","拉来拉去，奶茶才够滑。","小朋友不要喝多，里面有咖啡因呢。"]},
+ p:{yue:["港式奶茶用幾種茶葉混合，用茶袋反覆拉茶。","加入淡奶，味道香濃順滑，係香港特色飲品。","奶茶含咖啡因，小朋友唔好飲多，飲水最健康。"],cmn:["港式奶茶用几种茶叶混合，用茶袋反复拉茶。","加入淡奶，味道香浓顺滑，是香港特色饮品。","奶茶含咖啡因，小朋友不要喝多，喝水最健康。"]},
+ vocab:[["奶茶","🧋","茶加奶嘅飲品"],["茶袋","🫖","沖茶用嘅布袋"],["咖啡因","⚡","令人精神嘅物質"]],
+ tip:"親子共學：睇師傅拉茶表演，講吓點解小朋友飲水最好，奶茶只可以淺嚐。",
+ kq:{q:"港式奶茶點沖？",opts:[["用茶袋拉茶","🫖"],["用咖啡機","☕"]],ans:0,hint:"拉嚟拉去先滑。"},
+ pq:{q:"點解小朋友唔好飲多奶茶？",opts:[["有咖啡因，影響睡眠","⚡"],["奶茶好貴","💰"],["杯好大","🥤"]],ans:0,hint:"飲水最健康。"},
+ seq:["混合幾種茶葉","用茶袋拉茶","加淡奶完成"]}
+,{id:"hk_eggtart",name:"蛋撻與菠蘿包",cat:"hkLocal",era:"香港餅食文化",years:"香港飲食文化主題",sort:1950,icon:"🥧",color:"#FFE9A8",treasure:"新鮮蛋撻",tIcon:"🥧",added:"2026-12-19",isNew:true,hook:"邊件餅冇菠蘿，但叫做菠蘿包？",
+ action:{yue:"蛋撻出爐啦！熱辣辣，蛋香撲鼻。",cmn:"蛋挞出炉啦！热辣辣，蛋香扑鼻。"},
+ quote:{yue:"熱辣辣蛋撻，幸福味道。",cmn:"热辣辣蛋挞，幸福味道。"},
+ k:{yue:["蛋撻熱辣辣，好香蛋味。","菠蘿包上面脆脆哋。","菠蘿包入面冇菠蘿㗎，只係個樣似。"],cmn:["蛋挞热辣辣，很香蛋味。","菠萝包上面脆脆的。","菠萝包里面没有菠萝呢，只是样子像。"]},
+ p:{yue:["蛋撻同菠蘿包係香港經典餅食，茶餐廳同餅店都有。","菠蘿包因為脆皮似菠蘿皮而得名，入面冇菠蘿。","新鮮出爐嘅蛋撻，外脆內滑，好受歡迎。"],cmn:["蛋挞和菠萝包是香港经典饼食，茶餐厅和饼店都有。","菠萝包因为脆皮像菠萝皮而得名，里面没有菠萝。","新鲜出炉的蛋挞，外脆内滑，很受欢迎。"]},
+ vocab:[["蛋撻","🥧","蛋餡嘅酥皮餅"],["菠蘿包","🍞","脆皮麵包"],["出爐","🔥","啱啱焗好拎出嚟"]],
+ tip:"親子共學：買蛋撻同菠蘿包，摸吓脆皮，講吓菠蘿包點解冇菠蘿。",
+ kq:{q:"菠蘿包入面有冇菠蘿？",opts:[["冇，只係脆皮似菠蘿","🍞"],["有好多菠蘿","🍍"]],ans:0,hint:"個名嚟自外形。"},
+ pq:{q:"蛋撻幾時最好食？",opts:[["新鮮出爐熱辣辣","🔥"],["放幾日之後","📅"],["雪到硬晒","🧊"]],ans:0,hint:"外脆內滑。"},
+ seq:["師傅焗蛋撻菠蘿包","新鮮出爐","街坊買嚟食"]}
+,{id:"hk_wonton",name:"雲吞麵",cat:"hkLocal",era:"香港飲食文化",years:"香港飲食文化主題",sort:1950,icon:"🍜",color:"#CDEEDB",treasure:"竹昇麵",tIcon:"🍜",added:"2026-12-19",isNew:true,hook:"邊碗麵嘅麵條，要用竹竿壓出嚟？",
+ action:{yue:"竹昇壓麵啦！雲吞麵爽口彈牙。",cmn:"竹升压面啦！云吞面爽口弹牙。"},
+ quote:{yue:"一碗雲吞麵，師傅手藝。",cmn:"一碗云吞面，师傅手艺。"},
+ k:{yue:["雲吞麵有細細粒雲吞。","麵條爽口彈牙，好好食。","師傅用竹竿壓麵，好有功夫。"],cmn:["云吞面有小小粒云吞。","面条爽口弹牙，很好吃。","师傅用竹竿压面，很有功夫。"]},
+ p:{yue:["雲吞麵係廣東同香港特色麵食，雲吞包住鮮蝦豬肉。","傳統竹昇麵用竹竿壓麵團，令麵條爽口彈牙。","呢門手藝需要多年練習，值得保留。"],cmn:["云吞面是广东和香港特色面食，云吞包住鲜虾猪肉。","传统竹升面用竹竿压面团，令面条爽口弹牙。","这门手艺需要多年练习，值得保留。"]},
+ vocab:[["雲吞","🥟","包住餡嘅小麵食"],["麵條","🍜","長長嘅麵"],["手藝","✋","熟練嘅技能"]],
+ tip:"親子共學：食雲吞麵嗰陣數吓有幾粒雲吞，講吓師傅手藝。",
+ kq:{q:"雲吞入面包咩？",opts:[["鮮蝦豬肉","🍤"],["朱古力","🍫"]],ans:0,hint:"爽口彈牙。"},
+ pq:{q:"竹昇麵點整？",opts:[["用竹竿壓麵團","🎋"],["用腳踩","🦶"],["用雪櫃雪","🧊"]],ans:0,hint:"傳統手藝。"},
+ seq:["師傅用竹昇壓麵","包雲吞煮麵","熱辣辣上枱"]}
+,{id:"hk_templestreet",name:"廟街夜市",cat:"hkLocal",era:"香港夜市文化",years:"香港生活文化主題",sort:1970,icon:"🏮",color:"#FFD9E4",treasure:"夜市燈籠",tIcon:"🏮",added:"2026-12-19",isNew:true,hook:"邊條街夜晚最熱鬧，有大排檔同攤檔？",
+ action:{yue:"燈籠亮起啦！廟街夜市熱鬧起來。",cmn:"灯笼亮起来啦！庙街夜市热闹起来。"},
+ quote:{yue:"夜市熱鬧，街坊開心。",cmn:"夜市热闹，街坊开心。"},
+ k:{yue:["廟街夜晚好熱鬧。","有大排檔同好多攤檔。","燈光閃閃，好多人行街食嘢。"],cmn:["庙街夜晚很热闹。","有大排档和很多摊档。","灯光闪闪，很多人逛街吃东西。"]},
+ p:{yue:["廟街位於油麻地，係香港著名夜市。","夜晚有大排檔、攤檔賣日用品同小食，好熱鬧。","廟街保留咗香港市井生活嘅特色。"],cmn:["庙街位于油麻地，是香港著名夜市。","夜晚有大排档、摊档卖日用品和小食，很热闹。","庙街保留了香港市井生活的特色。"]},
+ vocab:[["夜市","🏮","夜晚擺檔嘅市場"],["大排檔","🍽️","街邊食肆檔口"],["熱鬧","🎉","好多人好開心"]],
+ tip:"親子共學：夜晚去廟街要拖實大人，睇吓攤檔賣咩，唔好走失。",
+ kq:{q:"廟街幾時最熱鬧？",opts:[["夜晚","🏮"],["清晨","🌅"]],ans:0,hint:"夜市文化。"},
+ pq:{q:"廟街喺邊區？",opts:[["油麻地","🗺️"],["山頂","⛰️"],["機場","✈️"]],ans:0,hint:"九龍油麻地。"},
+ seq:["夜晚燈籠亮起","攤檔大排檔開檔","街坊遊客行夜市"]}
+,{id:"hk_rainbow",name:"彩虹邨",cat:"hkLocal",era:"香港公共屋邨",years:"1962 年入伙",sort:1962,icon:"🌈",color:"#FFD9E4",treasure:"彩虹色大廈",tIcon:"🏢",added:"2026-12-19",isNew:true,hook:"邊條屋邨嘅大廈，油到彩虹咁色彩繽紛？",
+ action:{yue:"彩虹大廈出現啦！紅橙黃綠藍，色彩繽紛。",cmn:"彩虹大厦出现啦！红橙黄绿蓝，色彩缤纷。"},
+ quote:{yue:"彩虹屋邨，色彩繽紛。",cmn:"彩虹屋邨，色彩缤纷。"},
+ k:{yue:["彩虹邨嘅大廈有好多顏色。","好似彩虹咁靚。","好多人嚟影相打卡。"],cmn:["彩虹邨的大厦有很多颜色。","好像彩虹那么美。","很多人来拍照打卡。"]},
+ p:{yue:["彩虹邨位於牛池灣，1962 年入伙，係早期公共屋邨。","大廈外牆油上彩虹顏色，成為香港打卡地標。","屋邨入面有街市、學校同球場，生活方便。"],cmn:["彩虹邨位于牛池湾，1962 年入伙，是早期公共屋邨。","大厦外墙涂上彩虹颜色，成为香港打卡地标。","屋邨里面有街市、学校和球场，生活方便。"]},
+ vocab:[["屋邨","🏢","好多人住嘅住宅區"],["彩虹","🌈","雨後天上面嘅彩色弧"],["地標","📍","出名嘅地方標誌"]],
+ tip:"親子共學：去彩虹邨球場，數吓大廈有幾多種顏色。",
+ kq:{q:"彩虹邨大廈咩顏色？",opts:[["彩虹色","🌈"],["全黑色","⬛"]],ans:0,hint:"色彩繽紛。"},
+ pq:{q:"彩虹邨邊一年入伙？",opts:[["1962 年","🏢"],["1997 年","🌸"],["2020 年","📱"]],ans:0,hint:"早期公共屋邨。"},
+ seq:["彩虹邨建成入伙","外牆油上彩虹色","成為打卡地標"]}
+,{id:"hk_tsingma",name:"青馬大橋",cat:"hkLocal",era:"香港基建",years:"1997 年通車",sort:1997,icon:"🌉",color:"#CDEBFF",treasure:"跨海大橋模型",tIcon:"🌉",added:"2026-12-19",isNew:true,hook:"邊條大橋跨過大海，連接機場同市區？",
+ action:{yue:"大橋模型砌好啦！青馬大橋跨過海面。",cmn:"大桥模型砌好啦！青马大桥跨过海面。"},
+ quote:{yue:"大橋跨海，連繫我哋。",cmn:"大桥跨海，联系我们。"},
+ k:{yue:["青馬大橋好長好壯觀。","佢跨過大海，連接機場。","車同火車都喺橋上面行。"],cmn:["青马大桥很长很壮观。","它跨过大海，连接机场。","车和火车都在桥上面走。"]},
+ p:{yue:["青馬大橋喺 1997 年通車，連接青衣同馬灣。","佢係世界著名嘅懸索橋，上面行車，下面行鐵路。","大橋令去機場方便好多。"],cmn:["青马大桥在 1997 年通车，连接青衣和马湾。","它是世界著名的悬索桥，上面行车，下面行铁路。","大桥令去机场方便很多。"]},
+ vocab:[["大橋","🌉","跨過水面嘅橋"],["跨海","🌊","跨越大海"],["機場","✈️","飛機起降嘅地方"]],
+ tip:"親子共學：坐機場快綫過青馬大橋，數吓橋塔有幾高。",
+ kq:{q:"青馬大橋連接邊度？",opts:[["青衣同馬灣，去機場","🌉"],["山頂同海底","🐠"]],ans:0,hint:"1997 年通車。"},
+ pq:{q:"青馬大橋有咩特別設計？",opts:[["上面行車，下面行鐵路","🚗"],["橋會飛","✈️"],["橋入水","💧"]],ans:0,hint:"懸索橋設計。"},
+ seq:["工程師設計大橋","建造跨海橋樑","1997 年通車"]}
+,{id:"hk_hzmb",name:"港珠澳大橋",cat:"hkLocal",era:"香港基建",years:"2018 年通車",sort:2018,icon:"🌉",color:"#CDEEDB",treasure:"跨海大橋地圖",tIcon:"🗺️",added:"2026-12-19",isNew:true,hook:"邊條大橋連接香港、珠海同澳門三個地方？",
+ action:{yue:"地圖打開啦！港珠澳大橋連起三地。",cmn:"地图打开啦！港珠澳大桥连起三地。"},
+ quote:{yue:"大橋連三地，友誼更親近。",cmn:"大桥连三地，友谊更亲近。"},
+ k:{yue:["港珠澳大橋好長好長。","佢連接香港、珠海同澳門。","坐車過橋好快就到。"],cmn:["港珠澳大桥很长很长。","它连接香港、珠海和澳门。","坐车过桥很快就到。"]},
+ p:{yue:["港珠澳大橋喺 2018 年通車，係世界最長跨海大橋之一。","大橋連接香港、珠海同澳門，令三地往來更方便。","工程包括橋樑、隧道同人工島，好壯觀。"],cmn:["港珠澳大桥在 2018 年通车，是世界最长跨海大桥之一。","大桥连接香港、珠海和澳门，令三地往来更方便。","工程包括桥梁、隧道和人工岛，很壮观。"]},
+ vocab:[["大橋","🌉","跨過水面嘅橋"],["隧道","🚇","穿過山或海底嘅通道"],["連接","🔗","將兩個地方連埋"]],
+ tip:"親子共學：喺地圖上面搵香港、珠海、澳門，畫出大橋路線。",
+ kq:{q:"港珠澳大橋連接邊三地？",opts:[["香港、珠海、澳門","🌉"],["北京、上海、廣州","🗺️"]],ans:0,hint:"2018 年通車。"},
+ pq:{q:"港珠澳大橋工程包括咩？",opts:[["橋樑、隧道同人工島","🌉"],["只有一條橋","🌁"],["海底城市","🐠"]],ans:0,hint:"工程好壯觀。"},
+ seq:["三地合作興建大橋","橋隧工程完成","2018 年通車"]}
+,{id:"hk_airport",name:"香港國際機場",cat:"hkLocal",era:"香港生活歷史",years:"1998 年赤鱲角啟用",sort:1998,icon:"✈️",color:"#CDEBFF",treasure:"機場跑道模型",tIcon:"🛫",added:"2026-12-19",isNew:true,hook:"邊個機場喺人工島上面，飛機飛遍世界？",
+ action:{yue:"飛機起飛啦！香港國際機場忙碌又壯觀。",cmn:"飞机起飞啦！香港国际机场忙碌又壮观。"},
+ quote:{yue:"飛機起飛，夢想啟程。",cmn:"飞机起飞，梦想启程。"},
+ k:{yue:["香港國際機場好大好忙。","飛機喺度起飛去世界各地。","機場喺赤鱲角人工島上面。"],cmn:["香港国际机场很大很忙。","飞机在这里起飞去世界各地。","机场在赤鱲角人工岛上面。"]},
+ p:{yue:["香港國際機場喺 1998 年啟用，取代市區嘅啟德機場。","機場建喺赤鱲角人工島，跑道長，設施先進。","佢連接世界好多城市，係香港重要門戶。"],cmn:["香港国际机场在 1998 年启用，取代市区的启德机场。","机场建在赤鱲角人工岛，跑道长，设施先进。","它连接世界很多城市，是香港重要门户。"]},
+ vocab:[["機場","✈️","飛機起降嘅地方"],["跑道","🛫","飛機起飛降落嘅路"],["人工島","🏝️","人造嘅島嶼"]],
+ tip:"親子共學：去機場觀景台睇飛機起飛，數吓邊啲航空公司。",
+ kq:{q:"香港國際機場喺邊度？",opts:[["赤鱲角人工島","✈️"],["山頂","⛰️"]],ans:0,hint:"1998 年啟用。"},
+ pq:{q:"新機場取代邊個舊機場？",opts:[["啟德機場","🛬"],["山頂纜車站","🚠"],["天星碼頭","⛴️"]],ans:0,hint:"市區機場搬遷。"},
+ seq:["啟德機場喺市區","赤鱲角建新機場","1998 年新機場啟用"]}
+,{id:"hk_oceanpark",name:"海洋公園",cat:"hkLocal",era:"香港主題公園",years:"1977 年開幕",sort:1977,icon:"🐼",color:"#CDEEDB",treasure:"大熊貓徽章",tIcon:"🐼",added:"2026-12-19",isNew:true,hook:"邊個公園可以睇熊貓、海豚，仲學保育？",
+ action:{yue:"熊貓出場啦！海洋公園入面好多動物朋友。",cmn:"熊猫出场啦！海洋公园里面很多动物朋友。"},
+ quote:{yue:"愛護動物，認識大自然。",cmn:"爱护动物，认识大自然。"},
+ k:{yue:["海洋公園有熊貓同海豚。","小朋友可以認識好多動物。","要愛護動物，唔好嚇佢哋。"],cmn:["海洋公园有熊猫和海豚。","小朋友可以认识很多动物。","要爱护动物，不要吓它们。"]},
+ p:{yue:["海洋公園喺 1977 年開幕，係香港主題公園。","公園有大熊貓、海洋生物同機動遊戲，寓教育於娛樂。","公園推動保育教育，教大家愛護動物同環境。"],cmn:["海洋公园在 1977 年开幕，是香港主题公园。","公园有大熊猫、海洋生物和机动游戏，寓教育于娱乐。","公园推动保育教育，教大家爱护动物和环境。"]},
+ vocab:[["熊貓","🐼","黑白相間嘅珍貴動物"],["保育","🌿","保護動物同環境"],["海洋","🌊","大海"]],
+ tip:"親子共學：去海洋公園認識一種動物，講吓點樣保護佢哋嘅家。",
+ kq:{q:"海洋公園有咩珍貴動物？",opts:[["大熊貓","🐼"],["恐龍","🦕"]],ans:0,hint:"1977 年開幕。"},
+ pq:{q:"海洋公園推動咩教育？",opts:[["保育教育，愛護動物","🌿"],["打獵","🏹"],["浪費食物","🍔"]],ans:0,hint:"寓教育於娛樂。"},
+ seq:["海洋公園開幕","動物保育教育","小朋友認識大自然"]}
+,{id:"hk_mai_po",name:"米埔濕地與候鳥",cat:"hkLocal",era:"香港自然保育",years:"自然保育主題",sort:1995,icon:"🦩",color:"#CDEEDB",treasure:"候鳥望遠鏡",tIcon:"🔭",added:"2026-12-19",isNew:true,hook:"邊片濕地係候鳥休息嘅五星級酒店？",
+ action:{yue:"望遠鏡拎起啦！米埔濕地有好多候鳥休息。",cmn:"望远镜拿起来啦！米埔湿地有很多候鸟休息。"},
+ quote:{yue:"保護濕地，候鳥有家。",cmn:"保护湿地，候鸟有家。"},
+ k:{yue:["米埔濕地係候鳥嘅休息站。","冬天好多雀鳥飛嚟過冬。","唔好餵野生動物，靜靜觀察就好。"],cmn:["米埔湿地是候鸟的休息站。","冬天很多雀鸟飞来过冬。","不要喂野生动物，静静观察就好。"]},
+ p:{yue:["米埔濕地位於元朗，係國際重要濕地。","每年冬天大量候鳥飛嚟休息同覓食。","保護濕地，候鳥先有安全嘅家。"],cmn:["米埔湿地位于元朗，是国际重要湿地。","每年冬天大量候鸟飞来休息和觅食。","保护湿地，候鸟才有安全的家。"]},
+ vocab:[["濕地","🌾","水同泥土混合嘅土地"],["候鳥","🦩","隨季節遷徙嘅雀鳥"],["保護","🛡️","守護唔受傷害"]],
+ tip:"親子共學：用望遠鏡觀察雀鳥，記得唔好餵野生動物，保持安靜。",
+ kq:{q:"米埔濕地有咩動物休息？",opts:[["候鳥","🦩"],["企鵝","🐧"]],ans:0,hint:"冬天飛嚟過冬。"},
+ pq:{q:"觀察野生動物要注意咩？",opts:[["唔好餵，靜靜觀察","🔭"],["大聲叫佢哋","📢"],["餵佢哋食薯片","🍟"]],ans:0,hint:"保護動物健康。"},
+ seq:["候鳥飛嚟米埔","喺濕地休息覓食","春天飛返北方"]}
 ];
 var DEFAULT_REWARDS=[
  {id:"r1",icon:"📖",name:"揀一本睡前故事書",cost:20},
@@ -1418,8 +2061,8 @@ function dailyFigure(){
   var now=new Date();var start=new Date(now.getFullYear(),0,0);var day=Math.floor((now-start)/86400000);return FIGURES[day%FIGURES.length];
 }
 function isDouble(f){return f.id===dailyFigure().id||f.id===state.wheelBonusId;}
-var PRAISE={yue:["好犀利呀！答啱啦！","叻叻！你真係好聰明！","做得好！貓頭鷹博士好欣賞你！","啱晒！繼續加油呀！"],
-           cmn:["太厉害了！答对啦！","真聪明！你做得真好！","做得好！猫头鹰博士很欣赏你！","完全正确！继续加油！"]};
+var PRAISE={yue:["好犀利呀！答啱啦！","叻叻！你真係好聰明！","做得好！貓頭鷹博士好欣賞你！","啱晒！繼續加油呀！","你留心聽故事，先答得咁準！","你諗清楚先揀，好有耐性！","星星為你閃閃發光啦！","你記性真好，故事記得牢！"],
+           cmn:["太厉害了！答对啦！","真聪明！你做得真好！","做得好！猫头鹰博士很欣赏你！","完全正确！继续加油！","你留心听故事，才答得这么准！","你想清楚才选，很有耐性！","星星为你闪闪发光啦！","你记性真好，故事记得牢！"]};
 var ENCOURAGE={yue:["差少少咋，再諗吓啦，你得㗎！","唔緊要，慢慢嚟，再試一次啦。","好接近啦，睇吓提示再揀過。"],
                cmn:["差一点点，再想一想，你可以的！","没关系，慢慢来，再试一次。","很接近了，看看提示再选一次。"]};
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
@@ -1862,7 +2505,7 @@ function applyA11y(){
 }
 
 /* ================= 學習記錄輔助 ================= */
-var JYUTPING={"老師":"lou5 si1","學習":"hok6 zaap6","禮貌":"lai5 maau6","紙":"zi2","發明":"faat3 ming4","樹皮":"syu6 pei4","星星":"sing1 sing1","地震":"dei6 zan3","科學家":"fo1 hok6 gaa1","勇敢":"jung5 gam2","孝順":"haau3 seon6","英雄":"jing1 hung4","詩":"si1","月亮":"jyut6 loeng6","故鄉":"gu3 hoeng1","印刷":"jan3 caat3","字粒":"zi6 nap1","工匠":"gung1 zoeng6","鐵路":"tit3 lou6","工程師":"gung1 cing4 si1","隧道":"seoi6 dou6","和平":"wo4 ping4","國家":"gwok3 gaa1","幸福":"hang6 fuk1","回歸":"wui4 gwai1","特首":"dak6 sau2","紫荊花":"zi2 ging1 faa1","公務員":"gung1 mou6 jyun4","基建":"gei1 gin3","服務":"fuk6 mou6","房屋":"fong4 uk1","土地":"tou2 dei6","關心":"gwaan1 sam1","認真":"jing6 zan1","經驗":"ging1 jim6","希望":"hei1 mong6","警察":"ging2 caat3","守護":"sau2 wu6","安全":"on1 cyun4","雜誌":"zaap6 zi3","青年":"cing1 nin4","進步":"zeon3 bou6","改革":"goi2 gaak3","親切":"can1 cit3","成長":"sing4 zoeng2","農民":"nung4 man4","收成":"sau1 sing4","農村":"nung4 cyun1","發展":"faat3 zin2","現代化":"jin6 doi6 faa3","創新":"cong3 san1","和諧":"wo4 haai4","奧運會":"ou3 wan6 wui6","互相幫助":"wu6 soeng1 bong1 zo6","夢想":"mung6 soeng2","奮鬥":"fan5 dau3","合作":"hap6 zok3","電車":"din6 ce1","路軌":"lou6 gwai2","街道":"gaai1 dou6","小輪":"siu2 leon4","海港":"hoi2 gong2","碼頭":"maa5 tau4","山峰":"saan1 fung1","地標":"dei6 biu1","黑板":"hak1 baan2","粉筆":"fan2 bat1","課室":"fo3 sat1","圖書館":"tou4 syu1 gun2","借書":"ze3 syu1","故事":"gu3 si6"};
+var JYUTPING={"老師":"lou5 si1","學習":"hok6 zaap6","禮貌":"lai5 maau6","紙":"zi2","發明":"faat3 ming4","樹皮":"syu6 pei4","星星":"sing1 sing1","地震":"dei6 zan3","科學家":"fo1 hok6 gaa1","勇敢":"jung5 gam2","孝順":"haau3 seon6","英雄":"jing1 hung4","詩":"si1","月亮":"jyut6 loeng6","故鄉":"gu3 hoeng1","印刷":"jan3 caat3","字粒":"zi6 nap1","工匠":"gung1 zoeng6","鐵路":"tit3 lou6","工程師":"gung1 cing4 si1","隧道":"seoi6 dou6","和平":"wo4 ping4","國家":"gwok3 gaa1","幸福":"hang6 fuk1","回歸":"wui4 gwai1","特首":"dak6 sau2","紫荊花":"zi2 ging1 faa1","公務員":"gung1 mou6 jyun4","基建":"gei1 gin3","服務":"fuk6 mou6","房屋":"fong4 uk1","土地":"tou2 dei6","關心":"gwaan1 sam1","認真":"jing6 zan1","經驗":"ging1 jim6","希望":"hei1 mong6","警察":"ging2 caat3","守護":"sau2 wu6","安全":"on1 cyun4","雜誌":"zaap6 zi3","青年":"cing1 nin4","進步":"zeon3 bou6","改革":"goi2 gaak3","親切":"can1 cit3","成長":"sing4 zoeng2","農民":"nung4 man4","收成":"sau1 sing4","農村":"nung4 cyun1","發展":"faat3 zin2","現代化":"jin6 doi6 faa3","創新":"cong3 san1","和諧":"wo4 haai4","奧運會":"ou3 wan6 wui6","互相幫助":"wu6 soeng1 bong1 zo6","夢想":"mung6 soeng2","奮鬥":"fan5 dau3","合作":"hap6 zok3","電車":"din6 ce1","路軌":"lou6 gwai2","街道":"gaai1 dou6","小輪":"siu2 leon4","海港":"hoi2 gong2","碼頭":"maa5 tau4","山峰":"saan1 fung1","地標":"dei6 biu1","黑板":"hak1 baan2","粉筆":"fan2 bat1","課室":"fo3 sat1","圖書館":"tou4 syu1 gun2","借書":"ze3 syu1","故事":"gu3 si6","木工":"muk6 gung1","鋸":"goe3","工具":"gung1 geoi6","歷史":"lik6 si2","記錄":"gei3 luk6","傳記":"zyun6 gei3","勤學":"kan4 hok6","丞相":"sing4 soeng3","航海":"hong4 hoi2","船隊":"syun4 deoi2","交流":"gaau1 lau4","繪畫":"kui2 waa2","設計":"cit3 gai3","重力":"cung5 lik6","蘋果":"ping4 gwo2","電燈":"din6 dang1","實驗":"sat6 jim6","研究":"jin4 gau3","獎項":"zoeng2 hong6","飛機":"fei1 gei1","搬遷":"bun1 cin1","漁民":"jyu4 man4","漁船":"jyu4 syun4","海灣":"hoi2 waan1","節日":"zit3 jat6","包子":"baau1 zi2","巡遊":"ceon4 jau4","地鐵":"dei6 tit3","車站":"ce1 zaam6","通車":"tung1 ce1","圓周率":"jyun4 zau1 leot2","圓形":"jyun4 jing4","數學":"sou3 hok6","取經":"ceoi2 ging1","旅程":"leoi5 cing4","經書":"ging1 syu1","書法":"syu1 faat3","毛筆":"mou4 bat1","藥草":"joek6 cou2","望遠鏡":"mong6 jyun5 geng3","星球":"sing1 kau4","飛行":"fei1 hang4","翼":"jik6","兄弟":"hing1 dai6","觸摸":"zuk1 mok1","勇氣":"jung5 hei3","聆聽":"ling4 ting1","棚屋":"paang4 uk1","鹽":"jim4","蝦醬":"haa1 zoeng3","龍舟":"lung4 zau1","鼓":"gu2","盆菜":"pun4 coi3","圍村":"wai4 cyun1","分享":"fan1 hoeng2","天文台":"tin1 man4 toi4","颱風":"toi4 fung1","信號":"seon3 hou6","駱駝":"lok3 to4","西域":"sai1 wik6","絲綢":"si1 cau4","兼愛":"gim1 oi3","機關":"gei1 gwaan1","皇帝":"wong4 dai3","人才":"jan4 coi4","勤力":"kan4 lik6","棉花":"min4 faa1","織布":"zik1 bou3","衣服":"ji1 fuk6","護士":"wu6 si6","乾淨":"gon1 zeng6","照顧":"ziu3 gu3","電話":"din6 waa2","聲音":"sing1 jam1","溝通":"kau1 tung1","動手":"dung6 sau2","探索":"taam3 sok3","專心":"zyun1 sam1","月球":"jyut6 kau4","太空人":"taai3 hung1 jan4","火箭":"fo2 zin3","中秋節":"zung1 cau1 zit3","火龍":"fo2 lung4","平安":"ping4 on1","纜車":"laam6 ce1","山頂":"saan1 deng2","風景":"fung1 ging2","涼茶":"loeng4 caa4","銅壺":"tung4 wu4","醫生":"ji1 sang1","街市":"gaai1 si5","排檔":"paai4 dong3","環保袋":"waan4 bou2 doi2","詩人":"si1 jan4","愛國":"oi3 gwok3","糭":"zung2","善良":"sin6 loeng4","同情":"tung4 cing4","智慧":"zi3 wai6","運動":"wan6 dung6","健康":"gin6 hong1","琵琶":"pei4 paa4","友誼":"jau5 ji4","觀察":"gun1 caat3","筆記":"bat1 gei3","指南針":"zi2 naam4 zam1","旅行":"leoi5 hang4","山水":"saan1 seoi2","日記":"jat6 gei3","責任":"zaak3 jam6","平等":"ping4 dang2","包容":"baau1 jung4","自由":"zi6 jau4","大學":"daai6 hok6","作家":"zok3 gaa1","思考":"si1 haau2","京劇":"ging1 kek6","舞台":"mou5 toi4","練習":"lin6 zaap6","太空":"taai3 hung1","水稻":"seoi2 dou6","糧食":"loeng4 sik6","植物":"zik6 mat6","藥物":"joek6 mat6","耐性":"noi6 sing3","浮力":"fau4 lik6","槓桿":"gong3 gon3","發現":"faat3 jin6","太陽":"taai3 joeng4","地球":"dei6 kau4","宇宙":"jyu5 zau6","戲劇":"hei3 kek6","演員":"jin2 jyun4","音樂":"jam1 ngok6","作曲":"zok3 kuk1","鋼琴":"gong3 kam4","童話":"tung4 waa2","天鵝":"tin1 ngo4","想像力":"soeng2 zoeng6 lik6","收集":"sau1 zaap6","民間":"man4 gaan1","公主":"gung1 zyu2","芭蕾舞":"baa1 leoi4 mou5","旋律":"syun4 leot6","夢幻":"mung6 waan6","非暴力":"fei1 bou6 lik6","公平":"gung1 ping4","堅持":"gin1 ci4","時間":"si4 gaan3","好奇心":"hou3 kei4 sam1","電腦":"din6 nou5","邏輯":"lo4 cap1","密碼":"mat6 maa5","愛心":"oi3 sam1","貧窮":"pan4 kung4","寬恕":"fun1 syu3","團結":"tyun4 git3","演講":"jin2 gong2","武術":"mou5 seot6","電影":"din6 jing2","電視劇":"din6 si6 kek6","餐廳":"caan1 teng1","常餐":"soeng4 caan1","伙計":"fo2 gei3","奶茶":"naai5 caa4","茶袋":"caa4 doi2","咖啡因":"gaa3 fe1 jan1","蛋撻":"daan6 taat3","菠蘿包":"bo1 lo4 baau1","出爐":"ceot1 lou4","雲吞":"wan4 tan1","麵條":"min6 tiu4","手藝":"sau2 ngai6","夜市":"je6 si5","大排檔":"daai6 paai4 dong3","熱鬧":"jit6 naau6","屋邨":"uk1 cyun1","彩虹":"coi2 hung4","大橋":"daai6 kiu4","跨海":"kwaa1 hoi2","機場":"gei1 coeng4","連接":"lin4 zip3","跑道":"paau2 dou6","人工島":"jan4 gung1 dou2","熊貓":"hung4 maau1","保育":"bou2 juk6","海洋":"hoi2 joeng4","濕地":"sap1 dei6","候鳥":"hau6 niu5","保護":"bou2 wu6"};
 function addDaysStr(days,from){
   var d=from?new Date(from+"T12:00:00"):new Date();
   d.setDate(d.getDate()+days);return todayStr(d);
@@ -2128,7 +2771,7 @@ var UI_PAIRS=[
 ["🌱 K1–K3 啟蒙級","🌱 K1–K3 启蒙级"],["短故事 · 二選一小挑戰","短故事 · 二选一小挑战"],
 ["🌳 P1–P3 進階級","🌳 P1–P3 进阶级"],["長少少嘅故事 · 三選一 + 故事排排隊","长一点的故事 · 三选一 + 故事排排队"],
 ["🗺️ 歷史朋友圖書館","🗺️ 历史朋友图书馆"],["想自己揀先展開，唔展開都完全無問題。","想自己选才展开，不展开也完全没问题。"],
-["📚 展開睇全部 48 位歷史朋友同香港主題","📚 展开看全部 48 位历史朋友和香港主题"],
+["📚 展開睇全部 100 位歷史朋友同香港主題","📚 展开看全部 100 位历史朋友和香港主题"],
 ["只顯示未完成","只显示未完成"],["🌈 搵唔到呀，試吓其他關鍵字啦！","🌈 找不到呀，试试其他关键词啦！"],
 ["🗺️ 歷史地圖旅程","🗺️ 历史地图旅程"],
 ["沿住路慢慢行，完成一站插一支旗，下一站會發光等你。無排名、無倒數，行幾耐都得。","沿着路慢慢走，完成一站插一支旗，下一站会发光等你。无排名、无倒数，走多久都可以。"],
@@ -2159,7 +2802,7 @@ var UI_PAIRS=[
 ["👀 而家做咩：睇吓收集咗邊啲徽章","👀 现在做什么：看看收集了哪些徽章"],["做完去邊：撳徽章睇收藏卡，或者生成獎狀","做完去哪：点徽章看收藏卡，或者生成奖状"],
 ["👀 而家做咩：用星星換禮物券","👀 现在做什么：用星星换礼物券"],["做完去邊：交俾爸爸媽媽兌現","做完去哪：交给爸爸妈妈兑现"],
 ["🧭 更多探索（目標、重溫、程度）","🧭 更多探索（目标、复习、程度）"],
-["🔍 進階入口：搜尋／篩選全部 48 個單元（成人或想自己揀先展開）","🔍 进阶入口：搜索／筛选全部 48 个单元（成人或想自己选才展开）"]
+["🔍 進階入口：搜尋／篩選全部 100 個單元（成人或想自己揀先展開）","🔍 进阶入口：搜索／筛选全部 100 个单元（成人或想自己选才展开）"]
 ];
 function applyLangUI(){
   var target=state.uiLang||"zht",toCmn=target==="zhs",map={};
@@ -2316,11 +2959,16 @@ function renderDaily(){
   $("#dailyCard").innerHTML=
     '<div class="big-icon" style="background:'+f.color+'">'+f.icon+'</div><div>'+
     '<span class="badge-chip double">🌟 每日歷史之星 · 雙倍星星 ⭐⭐</span>'+
-    '<h2>'+esc(f.name)+' '+f.tIcon+'</h2>'+
-    '<p>'+esc(f.era)+' · '+esc(f.years)+'<br>法寶：'+esc(f.treasure)+(done?' · ✅ 已完成':'')+'</p>'+
+    '<h2>'+esc(f.name)+' '+f.tIcon+(f.isNew?' <span class="new-badge">新</span>':'')+'</h2>'+
+    '<p class="hook-line">🤔 '+esc(hookFor(f))+'</p>'+
+    '<p><span class="era-tag era-'+f.cat+'">'+esc(f.era)+'</span> '+esc(f.years)+' <span class="diff-stars" aria-label="難度">'+diffStars(f)+'</span><br>法寶：'+esc(f.treasure)+(done?' · ✅ 已完成':'')+'</p>'+
     '<button class="btn big-start" id="dailyGo">🚀 開始今日探索</button> '+
-    '<button class="btn ghost sm" id="dailySpeak" aria-label="朗讀介紹">🔊</button></div>';
+    '<button class="btn purple" id="dailyFilm">🎬 睇短片</button> '+
+    '<button class="btn ghost sm" id="dailySpeak" aria-label="朗讀介紹">🔊</button>'+
+    '<div class="clue-card" id="clueCard"></div></div>';
   $("#dailyGo").addEventListener("click",function(){openFigure(f.id);});
+  var df=$("#dailyFilm");if(df)df.addEventListener("click",function(){openFilm(f.id);});
+  if(typeof renderClue==="function")renderClue(f);
   $("#dailySpeak").addEventListener("click",function(){
     speak(state.lang==="yue"?("今日嘅歷史之星係"+f.name+"！完成挑戰有雙倍星星㗎，快啲嚟探索啦！"):("今天的历史之星是"+f.name+"！完成挑战有双倍星星哦，快来探索啦！"));
   });
@@ -2335,6 +2983,11 @@ function renderMoodStreak(){
   var yesterday=addDaysStr(-1);
   var canMakeup=!checked&&s.streak>0&&s.lastCheckin&&s.lastCheckin<yesterday&&s.makeupDate!==todayStr();
   $("#makeupBtn").hidden=!canMakeup;
+  var rb=$("#rainbowBridge"),rn=$("#rainbowNote");
+  if(rb){var cols=["#FF8FA3","#FFB26B","#FFD95A","#8FD694","#6EC1E8","#8E9BE8","#C39BE8"];
+    var lit=Math.min(s.streak,7);
+    rb.innerHTML=cols.map(function(c,i){return '<span class="seg'+(i<lit?" on":"")+'"'+(i<lit?' style="background:'+c+'"':"")+'></span>';}).join("");
+    if(rn)rn.textContent=lit>=7?"🌈 彩虹橋完成啦，好犀利！":("🌈 彩虹橋已亮 "+lit+" / 7 格，連續打卡慢慢完成。");}
 }
 $$("#moodRow .mood-btn").forEach(function(b){b.addEventListener("click",function(){
   var s=cur();s.mood=b.dataset.mood;s.moodDate=todayStr();logActivity("mood","",{mood:b.dataset.mood});renderMoodStreak();softChord();
@@ -2378,7 +3031,7 @@ function renderNextGoal(){
       '<button class="btn blue sm" id="goalGo">▶ 開始目標：'+esc(gf.name)+"</button>";
   }
   else if(due.length)html+="<p style=\"margin:6px 0\">🔁 今日有 "+due.length+" 位朋友到期重溫，揀一位慢慢溫習啦。</p>";
-  else if(doneCount>=FIGURES.length)html+="<p style=\"margin:6px 0\">🏆 48 位朋友同香港主題全部完成晒！可以重溫最鍾意嘅故事，或者玩遊戲。</p>";
+  else if(doneCount>=FIGURES.length)html+="<p style=\"margin:6px 0\">🏆 100 位朋友同香港主題全部完成晒！可以重溫最鍾意嘅故事，或者玩遊戲。</p>";
   else{
     var nxt=FIGURES.filter(function(f){return !s.completed[f.id];})[0];
     html+="<p style=\"margin:6px 0\">完成今日人物之後，下一站係 "+nxt.icon+" "+esc(nxt.name)+"（已完成 "+doneCount+" / "+FIGURES.length+"）。</p>";
@@ -2438,9 +3091,10 @@ function renderGrid(){
     var done=!!s.completed[f.id];
     return '<button class="fig-card" data-fig="'+f.id+'" aria-label="探索'+esc(f.name)+'">'+
       '<span class="icon" style="background:'+f.color+'">'+f.icon+'</span>'+
-      '<h3>'+esc(f.name)+'</h3>'+
-      '<span class="treasure">'+f.tIcon+' 法寶：'+esc(f.treasure)+'</span>'+
-      '<span class="chips"><span class="badge-chip">'+esc(f.era)+'</span><span class="badge-chip years">'+esc(f.years)+'</span>'+
+      '<h3>'+esc(f.name)+(f.isNew?' <span class="new-badge">新</span>':'')+' <span class="diff-stars">'+diffStars(f)+'</span></h3>'+
+      '<span class="hook-line" style="font-size:1rem">🤔 '+esc(hookFor(f))+'</span>'+
+      '<span class="treasure">'+f.tIcon+' 法寶：'+esc(f.treasure)+' · '+rarityFor(f).label+'</span>'+
+      '<span class="chips"><span class="era-tag era-'+f.cat+'">'+esc(f.era)+'</span><span class="badge-chip years">'+esc(f.years)+'</span>'+
       (done?'<span class="badge-chip done">✅ 已完成</span>':'')+
       (isDouble(f)?'<span class="badge-chip double">⭐⭐ 雙倍星星</span>':'')+'</span></button>';
   }).join("");
@@ -2462,6 +3116,7 @@ $("#levelP").addEventListener("click",function(){setLevel("P");speak(state.lang=
 function renderHome(){renderDaily();renderMoodStreak();renderNextGoal();renderReview();
   if(typeof renderPilotBanner==="function")renderPilotBanner();
   if(typeof renderLibraryP5==="function")renderLibraryP5();
+  if(typeof renderCinema==="function")renderCinema();
   var adv=$("#libraryAdvanced");
   if(adv&&adv.open){renderFilters();renderGrid();}}
 </script>
@@ -2499,7 +3154,10 @@ function renderDetail(id,keepState){
   (isDouble(f)?'<span class="badge-chip double">⭐⭐ 雙倍星星祝福</span>':'')+'</div>'+
   '<div class="card"><div class="detail-head">'+
     '<div class="icon" style="background:'+f.color+'">'+f.icon+'</div>'+
-    '<div><h2>'+esc(f.name)+'</h2><p class="sub" style="margin:4px 0 0">專屬法寶：'+f.tIcon+' '+esc(f.treasure)+' · '+(state.level==="K"?"🌱 K1–K3 啟蒙級":"🌳 P1–P3 進階級")+'</p></div>'+
+    '<div><h2>'+esc(f.name)+(f.isNew?' <span class="new-badge">新</span>':'')+' <span class="diff-stars">'+diffStars(f)+'</span></h2>'+
+    '<p class="hook-line">🤔 '+esc(hookFor(f))+'</p>'+
+    '<p class="sub" style="margin:4px 0 0">專屬法寶：'+f.tIcon+' '+esc(f.treasure)+' · <span class="rar-label '+rarityFor(f).cls+'">'+rarityFor(f).label+'收藏</span> · '+(state.level==="K"?"🌱 K1–K3 啟蒙級":"🌳 P1–P3 進階級")+'</p>'+
+    '<button class="btn purple sm" id="detailFilm" style="margin-top:8px">🎬 睇短片（約 30–45 秒）</button></div>'+
   '</div>'+
   '<div class="steps">'+
     '<div class="step" data-step="1">① 👂 聽故事</div>'+
@@ -2511,9 +3169,12 @@ function renderDetail(id,keepState){
   /* Step 1 */
   '<div class="card" id="stepCard1"><h2 class="sec" style="margin-top:0">① 👂 聽故事</h2>'+
   '<p class="sub">撳任何一句，貓頭鷹博士就會讀俾你聽。'+(mood==="tired"?"😴 輕鬆模式：今日只聽兩句短故事就夠啦。":mood==="calm"?"😌 標準短流程，慢慢嚟。":"")+'</p>'+
-  lines.map(function(line,i){
-    return '<button class="sentence" data-line="'+i+'" aria-label="朗讀第 '+(i+1)+' 句"><span class="num">'+(i+1)+'</span><span>'+highlightLine(line,f)+'</span><span class="spk">🔊</span></button>';
-  }).join("")+
+  '<div class="comic-grid">'+lines.map(function(line,i){
+    var faces=["😊","🤔","🌟"],scenes=[f.icon+" "+f.tIcon,f.icon+" "+(f.vocab[i]?f.vocab[i][1]:f.tIcon),f.tIcon+" ✨"];
+    return '<button class="sentence comic-panel" data-line="'+i+'" aria-label="漫畫第 '+(i+1)+' 格，朗讀第 '+(i+1)+' 句">'+
+      '<span class="num">'+(i+1)+'</span><span class="scene" style="--panel-bg:'+f.color+'">'+scenes[i%3]+'<span class="face" aria-hidden="true">'+faces[i%3]+'</span></span>'+
+      '<span>'+highlightLine(line,f)+'</span><span class="spk">🔊</span></button>';
+  }).join("")+'</div>'+
   '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">'+
   '<button class="btn blue" id="playAll">▶️ 聽晒成個故事</button>'+
   '<button class="btn" id="toStep2">下一步：玩機關 ➡</button></div></div>'+
@@ -2522,15 +3183,19 @@ function renderDetail(id,keepState){
   '<div class="card" id="stepCard2"><h2 class="sec" style="margin-top:0">② ✨ 玩機關與跟讀</h2>'+
   '<div class="treasure-stage" style="position:relative">'+
     '<button class="treasure-btn" id="treasureBtn" aria-label="啟動法寶機關：'+esc(f.treasure)+'">'+f.tIcon+'</button>'+
-    '<p style="font-weight:900;font-size:1.15rem;margin:12px 0 2px">撳吓法寶「'+esc(f.treasure)+'」，睇吓有咩機關！</p>'+
-    '<p class="sub" id="treasureText">（撳完會有神奇變化㗎）</p></div>'+
+    '<p style="font-weight:900;font-size:1.15rem;margin:12px 0 2px">玩吓法寶「'+esc(f.treasure)+'」機關，睇吓有咩神奇變化！</p>'+
+    '<div class="mech-box" id="mechBox"></div>'+
+    '<p class="sub" id="treasureText">（完成機關就會解鎖跟讀；唔識可以撳提示或者跳過，唔會卡住）</p></div>'+
   '<div class="quote-box"><p class="sub" style="margin:0">🌟 小小演說家跟讀句子</p>'+
     '<p class="q quote-chars" id="quoteChars">「'+f.quote[state.lang].split("").map(function(ch){return "<span>"+esc(ch)+"</span>";}).join("")+'」</p>'+
     '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">'+
     '<button class="btn blue sm" id="quoteSpeak">🔊 聽一次</button>'+
     '<button class="btn purple sm" id="quoteCharsBtn">👀 逐字帶讀</button>'+
     '<button class="btn sm" id="quoteMic">🎤 我嚟讀</button>'+
-    '<button class="btn green sm" id="quoteDone">🙋 我大聲讀完啦</button></div>'+
+    '<button class="btn green sm" id="quoteDone">🙋 我大聲讀完啦</button>'+
+    '<button class="btn ghost sm" id="rhythmBtn" aria-pressed="false">👏 節奏拍手</button></div>'+
+    '<div class="beat-dots" id="beatDots" hidden aria-hidden="true"><span></span><span></span><span></span><span></span></div>'+
+    '<p class="sub" id="quoteLockNote">🔒 完成上面法寶機關（或者撳跳過），就可以解鎖跟讀啦。</p>'+
     '<p class="feedback" id="readFeedback" aria-live="polite"></p></div>'+
   '<h3 style="font-weight:900;font-size:1.25rem;margin:22px 0 8px">📖 重點詞彙有聲字典卡（撳卡聽讀音）</h3>'+
   '<div class="vocab-grid">'+f.vocab.map(function(v,i){
@@ -2566,7 +3231,10 @@ function renderDetail(id,keepState){
   $("#view-detail").innerHTML=html;
   updateSteps();
   /* events */
-  $("#backHome").addEventListener("click",function(){stopSpeak();switchView("home");});
+  $("#backHome").addEventListener("click",function(){stopSpeak();stopRhythm();switchView("home");});
+  var dFilm=$("#detailFilm");if(dFilm)dFilm.addEventListener("click",function(){openFilm(f.id);});
+  if(typeof bindMech==="function")bindMech(f);
+  if(typeof bindRhythm==="function")bindRhythm(f);
   $$("#view-detail .sentence").forEach(function(b){b.addEventListener("click",function(){
     $$("#view-detail .sentence").forEach(function(x){x.classList.remove("hl");});
     b.classList.add("hl");
@@ -2599,6 +3267,7 @@ function renderDetail(id,keepState){
     $("#treasureText").textContent=f.action[state.lang];
     speak(f.action[state.lang]);
     if(!ui.treasurePlayed){ui.treasurePlayed=true;}
+    if(typeof unlockQuote==="function")unlockQuote();
   });
   $("#quoteSpeak").addEventListener("click",function(){speak(f.quote[state.lang]);});
   $("#quoteCharsBtn").addEventListener("click",function(){
@@ -2617,6 +3286,7 @@ function renderDetail(id,keepState){
     masteryFor(cur(),f.id).vocab++;if(typeof recordSkill==="function")recordSkill("vocab",true,false);saveState();
     speak(v[0]+"。"+v[2]);
     softChord();
+    b.classList.remove("flip");void b.offsetWidth;b.classList.add("flip");
   });});
   $("#quizSpeak").addEventListener("click",function(){
     speak(quiz.q+"。"+quiz.opts.map(function(o,i){return (i+1)+"，"+o[0];}).join("。"));
@@ -2789,6 +3459,7 @@ function checkClaim(f){
       goalMsg="🎯 家長目標完成（"+GOAL_TYPES[st.goal.type]+"），報告已記錄喺家長專區。";
     }
     happyChord();starRain(20);
+    if(typeof celebrate==="function")celebrate(f,reward);
     if(reward)addStars(reward,"完成「"+f.name+"」單元");else saveState();
     var msg=state.lang==="yue"
       ?("恭喜你，"+st.name+"！你完成咗"+f.name+"嘅探索"+(reward?"，攞到"+reward+"粒星星":"")+(first?"同法寶徽章":"")+"！好犀利呀！")
@@ -3016,11 +3687,15 @@ function gameTimeline(){
 function renderBadges(){
   var s=cur();
   var unlockedCount=state.previewBadges?FIGURES.length:s.badges.length;
-  $("#badgeSub").textContent=s.avatar+" "+s.name+" 已收集 "+unlockedCount+" / "+FIGURES.length+" 個法寶徽章"+(state.previewBadges?"（家長預覽模式）":"")+"。完成一位朋友嘅挑戰，就可以收集佢嘅徽章！";
+  var rarCount={common:0,shiny:0,legend:0};
+  FIGURES.forEach(function(f){if(state.previewBadges||s.badges.indexOf(f.id)>=0)rarCount[rarityFor(f).key]++;});
+  $("#badgeSub").textContent=s.avatar+" "+s.name+" 法寶收集冊：已收集 "+unlockedCount+" / "+FIGURES.length+"（普通 "+rarCount.common+" · 閃亮 "+rarCount.shiny+" · 傳說 "+rarCount.legend+"）"+(state.previewBadges?"（家長預覽模式）":"")+"。稀有度只靠完成單元獲得，唔抽獎唔課金。";
   $("#badgeGrid").innerHTML=FIGURES.map(function(f){
     var un=state.previewBadges||s.badges.indexOf(f.id)>=0;
-    return '<button class="badge-cell'+(un?" unlocked":"")+'" data-card="'+f.id+'" aria-label="'+esc(f.name)+' 收藏卡'+(un?"":"（未解鎖）")+'"><div class="bi">'+f.tIcon+'</div>'+
-      '<div class="bn">'+esc(f.name)+'</div><div class="bt">'+(un?esc(f.treasure):"🔒 未解鎖")+'</div></button>';
+    var rar=rarityFor(f);
+    return '<button class="badge-cell '+rar.cls+(un?" unlocked":"")+'" data-card="'+f.id+'" aria-label="'+esc(f.name)+' 收藏卡，'+rar.label+(un?"":"（未解鎖）")+'"><div class="bi">'+f.tIcon+'</div>'+
+      '<div class="bn">'+esc(f.name)+(f.isNew?' <span class="new-badge">新</span>':'')+'</div><div class="bt">'+(un?esc(f.treasure):"🔒 未解鎖")+'</div>'+
+      '<div class="rar-label '+rar.cls+'">'+rar.label+'收藏</div></button>';
   }).join("");
   $$("#badgeGrid [data-card]").forEach(function(b){
     b.addEventListener("click",function(){openCollectionCard(b.dataset.card);});
@@ -3036,8 +3711,9 @@ function openCollectionCard(id){
       '<button class="btn" id="cardGo">🚀 去探索'+esc(f.name)+'</button>'+
       '<button class="btn ghost" id="cardClose">關閉</button></div></div>');
   }else{
-    openModal('<div style="text-align:center"><div style="font-size:4.4rem;background:'+f.color+';border-radius:2rem;padding:18px">'+f.icon+' '+f.tIcon+'</div>'+
-      '<h2>'+esc(f.name)+' · 收藏卡</h2>'+
+    openModal('<div style="text-align:center"><div class="collect-card-frame '+rarityFor(f).cls+'"><div style="font-size:4.4rem;background:'+f.color+';border-radius:2rem;padding:18px">'+f.icon+' '+f.tIcon+'</div></div>'+
+      '<h2>'+esc(f.name)+' · 收藏卡</h2><p class="rar-label '+rarityFor(f).cls+'">'+rarityFor(f).label+'收藏（完成單元獲得）</p>'+
+      '<p class="hook-line">🤔 '+esc(hookFor(f))+'</p>'+
       '<p style="font-weight:800">'+esc(f.era)+' · 🗓️ '+esc(f.years)+'<br>法寶：'+f.tIcon+' '+esc(f.treasure)+'</p>'+
       '<p style="font-size:1.25rem;font-weight:900">「'+esc(f.quote[state.lang])+'」</p>'+
       '<div class="vocab-grid">'+f.vocab.map(function(v){
@@ -3065,7 +3741,8 @@ function renderMap(){
       'aria-label="第 '+(i+1)+' 站 '+esc(f.name)+(done?"，已完成":isNext?"，下一站":"")+'">'+
       '<span class="map-rail"><span class="map-dot">'+(done?"🚩":f.icon)+'</span>'+
       (i<FIGURES.length-1?'<span class="map-line"></span>':'')+'</span>'+
-      '<span class="map-body"><h3>'+(i+1)+'. '+esc(f.name)+' '+f.tIcon+' '+(done?"✅ 已完成":isNext?"🌟 下一站":"")+'</h3>'+
+      '<span class="map-body"><h3>'+(i+1)+'. '+esc(f.name)+' '+f.tIcon+(f.isNew?' <span class="new-badge">新</span>':'')+' '+(done?'✅ 已完成 <span class="map-prints">👣👣</span>':isNext?'🌟 下一站 <span class="map-train">🚂</span>':"")+'</h3>'+
+      '<span>🤔 '+esc(hookFor(f))+'<br></span>'+
       '<span>'+(cat?cat.label:"")+' · '+esc(f.era)+' · 🗓️ '+esc(f.years)+'<br>法寶：'+esc(f.treasure)+
       (s.reviews[f.id]?' · 🔁 重溫日期 '+s.reviews[f.id].due:'')+'</span></span></button>';
   }).join("");
@@ -3354,7 +4031,59 @@ var DEEP={
  hk_taio:["棚屋點解建喺水邊？",["方便漁民出海同返嚟休息","水上面涼啲","唔使起地基"],0,"靠海生活嘅智慧。","大嶼山西部大澳","以前靠鹽田曬鹽，今日大澳保留漁村風貌。"],
  hk_dragonboat:["賽龍舟點解要齊心？",["跟鼓聲一齊划，先會快","龍舟會自己行","唔使划都得"],0,"團隊合作最重要。","香港各區海旁","以前村民賽龍舟祈福，今日係國際賽事。"],
  hk_poonchoi:["盆菜層層疊有咩意思？",["象徵團圓同豐盛","方便搬運","唔使洗碗"],0,"大家分享同一盆。","新界圍村","以前圍村節慶圍食，今日好多人訂盆菜慶祝。"],
- hk_observatory:["颱風信號點樣保護市民？",["提早通知大家做好準備","令颱風消失","令天氣變好"],0,"早知早準備。","尖沙咀天文台","以前掛信號波，今日用數字信號同手機通知。"]
+ hk_observatory:["颱風信號點樣保護市民？",["提早通知大家做好準備","令颱風消失","令天氣變好"],0,"早知早準備。","尖沙咀天文台","以前掛信號波，今日用數字信號同手機通知。"],
+ zhangqian:["點解絲綢之路咁重要？",["令唔同地方嘅人可以交流同做買賣","令駱駝行得快啲","令沙漠消失"],0,"交流同貿易都靠呢條路。","由西漢長安去西域","以前騎駱駝行好多年，今日坐飛機好快到。"],
+ mozi:["點解和平相處咁重要？",["大家都可以安心生活同學習","可以瞓多啲","唔使做功課"],0,"安心先學得好。","春秋戰國魯國一帶","以前靠講道理勸和，今日有更多和平交流方法。"],
+ wuzetian:["女仔做皇帝有咩意義？",["證明能力唔分性別","只係好玩","無特別"],0,"睇能力，唔睇性別。","唐朝洛陽、長安","以前女性機會少，今日更多女性做領袖。"],
+ huangdaopo:["點解教人手藝咁重要？",["大家學識之後可以自力更生","手藝會唔見","唔使再織布"],0,"分享知識幫到好多人。","元朝松江（今日上海一帶）","以前用人手紡車織布，今日用機器大量生產。"],
+ nightingale:["點解洗手咁重要？",["減少細菌，唔容易病","手會變白","水好玩"],0,"乾淨保健康。","英國倫敦","以前護理冇系統，今日護士受專業訓練。"],
+ bell:["電話點樣改變生活？",["遠方嘅人都可以即刻講嘢","人唔使見面","信件消失晒"],0,"溝通快咗好多。","美國波士頓一帶","以前要寫信等好耐，今日視像通話即刻見。"],
+ montessori:["點解自己做到會開心啲？",["有成功感，記得更牢","唔使大人","做得快啲"],0,"成功感令人想再試。","意大利羅馬","以前老師講得多，今日重視小朋友主動學習。"],
+ armstrong:["點解登月咁重要？",["人類第一次去到另一個天體","月球變大咗","火箭好靚"],0,"探索宇宙嘅一大步。","月球寧靜海","以前只可以望月亮，今日太空站有人生活。"],
+ hk_firedragon:["點解要保留舞火龍傳統？",["保存社區回憶同文化","火龍識飛","線香好香"],0,"傳統連繫幾代人。","港島大坑","以前村民祈福，今日列入非物質文化遺產。"],
+ hk_peaktram:["纜車點樣爬斜坡？",["用鋼纜拉住車沿路軌行","車識跳","山變平"],0,"鋼纜拉力好重要。","中環至太平山頂","以前坐轎子，今日坐纜車。"],
+ hk_herbaltea:["點解涼茶舖係香港文化？",["陪住街坊好多年，係生活回憶","銅壺好大","涼茶好苦"],0,"街坊情味好珍貴。","香港各區街頭","以前涼茶舖係街坊聚腳點，今日仲有好多老字號。"],
+ hk_market:["街市同超市有咩唔同？",["街市可以同檔主傾偈，餸菜新鮮","完全一樣","街市冇人"],0,"人情味係特色。","香港各區街市","以前排檔遍地，今日街市同超市並存。"],
+ quyuan:["點解詩可以表達愛國心？",["用文字寫低對國家嘅期望","詩會自己飛","唔使寫字"],0,"文字傳心意。","戰國楚國（湖北一帶）","以前寫詩抒情，今日可以用好多方式表達。"],
+ mengzi:["點樣培育善良種子？",["多做幫人嘅事，慢慢長大","唔使理佢","淋好多水"],0,"行動令善良成長。","戰國鄒國（山東一帶）","以前靠老師教導，今日學校同家庭一齊培育品格。"],
+ huatuo:["點解運動咁重要？",["令身體強壯，少啲病","令人飛起","唔使瞓覺"],0,"郁動保健康。","東漢沛國（安徽一帶）","以前做五禽戲，今日有好多運動選擇。"],
+ wangzhaojun:["點解和平咁珍貴？",["大家可以安心生活做朋友","唔使講嘢","邊境變大"],0,"和平令人安心。","由長安去塞外","以前靠和親促和平，今日靠外交交流。"],
+ shenkuo:["點解寫筆記有用？",["幫自己記住同分享知識","筆記好靚","唔使再學"],0,"寫低先記得牢。","北宋汴京、潤州一帶","以前手寫筆記，今日用平板記錄。"],
+ xuxiake:["親身去睇有咩好處？",["睇得真，記得牢","唔使行路","山變細"],0,"親身體驗最深刻。","遊歷中國多省山水","以前靠行路旅行，今日交通方便好多。"],
+ linzexu:["點解要遠離有害嘢？",["保護自己同家人健康","有害嘢好玩","唔使理大人"],0,"健康最珍貴。","廣東虎門","以前鴉片害人，今日我哋要遠離毒品同有害物質。"],
+ qiujin:["點解男女平等重要？",["人人都有機會發揮能力","女仔唔使努力","男仔唔使讀書"],0,"機會公平最重要。","浙江紹興","以前女仔讀書機會少，今日男女一齊上學。"],
+ caiyuanpei:["點解要聽唔同想法？",["學到更多，諗得更全面","唔使自己諗","想法會唔見"],0,"集思廣益。","北京大學","以前教育機會少，今日更多人入大學。"],
+ luxun:["點解文字有力量？",["令人思考同改變想法","字會飛","紙好靚"],0,"思想推動進步。","浙江紹興、北京、上海","以前靠書本文章，今日網上寫作更方便。"],
+ meilanfang:["點解基本功咁重要？",["打好基礎先表演得好","唔使練習","舞台會變大"],0,"台下十年功。","北京、上海","以前戲班演出，今日京劇入學校推廣。"],
+ qianxuesen:["點解團隊合作重要？",["火箭工程要好多人合作","一個人做晒","唔使計算"],0,"合作先成功。","北京航天部門","以前火箭技術起步，今日中國太空站運行。"],
+ yuanlongping:["點解珍惜食物重要？",["農民辛苦種植，唔好浪費","飯好食","碗好大"],0,"粒粒皆辛苦。","湖南長沙一帶稻田","以前收成少，今日雜交水稻產量高。"],
+ tuyouyou:["點解研究要耐性？",["試好多次先搵到答案","藥會自己出現","唔使實驗"],0,"堅持先成功。","北京藥物研究所","以前瘧疾難醫，今日青蒿素救人。"],
+ archimedes:["點解大船浮得起？",["浮力托住成隻船","船好輕","水識托嘢"],0,"浮力好重要。","古希臘敘拉古","以前用浮力造船，今日潛水艇都用浮力原理。"],
+ copernicus:["點解觀察咁重要？",["睇清楚先知真相","星星好靚","唔使思考"],0,"證據說話。","波蘭弗龍堡","以前以為太陽圍地球，今日知地球圍太陽。"],
+ shakespeare:["演戲點樣幫人表達？",["扮角色體會唔同感受","唔使講嘢","舞台會郁"],0,"同理心好重要。","英國倫敦","以前喺露天劇場演戲，今日有電影同網上劇場。"],
+ mozart:["天份加練習點解重要？",["天份要練習先發光","唔使練習","樂器自己彈"],0,"勤力成就天才。","奧地利薩爾茨堡、維也納","以前去音樂廳聽，今日隨時串流聽。"],
+ andersen:["點解童話咁受歡迎？",["有想像力又教道理","故事好短","書好靚"],0,"故事入心。","丹麥哥本哈根","以前講故事俾小朋友聽，今日有動畫同繪本。"],
+ grimm:["點解要保存民間故事？",["保存文化同回憶","故事好長","書好厚"],0,"文化要傳承。","德國卡塞爾一帶","以前口耳相傳，今日寫成書同動畫。"],
+ tchaikovsky:["音樂點樣講故事？",["旋律同節奏表達感情同情節","音樂識講嘢","舞者唔使跳"],0,"聽得出畫面。","俄羅斯聖彼得堡、莫斯科","以前去劇院睇芭蕾，今日可以網上欣賞。"],
+ gandhi:["點解和平方法有力量？",["令人心服，減少傷害","和平好慢","唔使努力"],0,"善良改變人心。","印度","以前用和平抗爭爭取公平，今日和平理念傳遍世界。"],
+ einstein:["點解問點解咁重要？",["問題帶嚟發現同學習","唔使諗","老師唔鍾意"],0,"好奇心係科學起點。","德國、瑞士、美國","以前靠思考實驗，今日用儀器驗證理論。"],
+ turing:["電腦點樣幫人？",["快速運算同處理資料","電腦識食飯","唔使人思考"],0,"工具幫手，思考靠人。","英國倫敦、布萊切利園","以前電腦好大部，今日手機都係電腦。"],
+ teresa:["小小愛心點樣溫暖世界？",["每個人做少少，合埋好大力量","愛心會唔見","唔使做"],0,"積少成多。","印度加爾各答","以前靠修女照顧，今日好多慈善團體幫忙。"],
+ mandela:["點解寬恕咁重要？",["放低仇恨，先可以團結向前","寬恕好易","唔使道歉"],0,"原諒令人自由。","南非","以前種族不平等，今日南非走向民主團結。"],
+ mlk:["點解夢想咁重要？",["夢想俾人方向同力量努力","夢想會自己實現","唔使努力"],0,"有夢先有動力。","美國華盛頓","以前種族不平等，今日平等理念傳遍世界。"],
+ hk_brucelee:["點解基本功咁重要？",["打好基礎先學得好","唔使練習","動作快就得"],0,"勤力練習成就大師。","香港、美國","以前功夫電影由香港走向世界，今日動作電影更普及。"],
+ hk_kookahfai:["音樂點樣成為回憶？",["聽歌諗起當年嘅事同人","音樂會唔見","唔使聽"],0,"歌連繫感情。","香港","以前電視主題曲家傳戶曉，今日串流音樂更方便。"],
+ hk_chachaanteng:["點解茶餐廳咁受歡迎？",["選擇多、快、價錢大眾化","餐廳好大","伙計識飛"],0,"快靚正最吸引。","香港各區","以前茶餐廳係街坊飯堂，今日仍然好受歡迎。"],
+ hk_milktea:["拉茶點解令奶茶滑啲？",["茶同空氣混合，味道更香滑","茶袋好靚","拉得快"],0,"手藝要練習。","香港茶餐廳","以前師傅人手拉茶，今日仍然保留手藝。"],
+ hk_eggtart:["點解食物名有時唔係材料？",["個名嚟自外形或者故事","名亂改","材料唔見咗"],0,"名有來歷。","香港餅店茶餐廳","以前餅店新鮮出爐，今日仍然排隊買。"],
+ hk_wonton:["點解手藝要傳承？",["保留文化同美味","竹竿好長","麵好食"],0,"手藝係文化。","香港麵家","以前竹昇打麵，今日機器幫手但手藝保留。"],
+ hk_templestreet:["夜市點樣保留市井文化？",["攤檔同大排檔保留街坊生活特色","燈光好靚","人好多"],0,"生活文化要保留。","九龍油麻地廟街","以前夜市係平民娛樂，今日吸引遊客。"],
+ hk_rainbow:["點解屋邨要有配套？",["街市學校球場令生活方便","大廈好高","顏色好靚"],0,"社區生活要齊全。","九龍牛池灣","以前早期公屋，今日成為懷舊地標。"],
+ hk_tsingma:["大橋點樣幫交通？",["連接島嶼，去機場更方便","橋好靚","車行得快"],0,"連繫社區。","青衣至馬灣","以前去大嶼山靠渡輪，今日大橋直達。"],
+ hk_hzmb:["大橋點樣幫三地交流？",["往來更快，探親做生意更方便","大橋好長","海變細"],0,"連繫更緊密。","伶仃洋海域","以前坐船去澳門，今日坐車過橋。"],
+ hk_airport:["點解機場要搬去人工島？",["需要更大地方同更長跑道","飛機想游水","市區唔見咗"],0,"大機場容納更多飛機。","大嶼山赤鱲角","以前啟德喺市區，今日赤鱲角地方大好多。"],
+ hk_oceanpark:["點解要保育動物？",["保護生態平衡，動物有家","動物好得意","公園好大"],0,"愛護大自然。","港島南區黃竹坑","以前公園娛樂為主，今日更重保育教育。"],
+ hk_mai_po:["點解濕地咁重要？",["係候鳥同好多生物嘅家","濕地好大","水好多"],0,"生態平衡靠濕地。","元朗米埔","以前濕地受威脅，今日受保護成為自然保護區。"]
 };
 function deepHTML(f){
   var d=DEEP[f.id];if(!d)return "";
@@ -3388,7 +4117,7 @@ function bindDeep(f){
 
 /* ================= P3：來源透明化 ================= */
 function sourceInfo(f){
-  var type=f.id==="mulan"?"傳說":((f.id==="luban"||f.id==="zhugeliang"||f.id==="newton"||f.id==="xuanzang"||f.id==="hk_dragonboat"||f.id==="hk_poonchoi")?"史實／傳說標示":(f.cat==="hkLocal"?"生活歷史":"史實"));
+  var type=f.id==="mulan"?"傳說":((f.id==="luban"||f.id==="zhugeliang"||f.id==="newton"||f.id==="xuanzang"||f.id==="hk_dragonboat"||f.id==="hk_poonchoi"||f.id==="mozi"||f.id==="hk_firedragon"||f.id==="quyuan"||f.id==="wangzhaojun"||f.id==="archimedes")?"史實／傳說標示":(f.cat==="hkLocal"?"生活歷史":"史實"));
   var src={
     hk_tram:"香港電車公司公開歷史資料（1904 年通車）",
     hk_ferry:"天星小輪公開歷史資料（渡海服務源於 1888 年）",
@@ -3419,7 +4148,59 @@ function sourceInfo(f){
     hk_taio:"香港漁村生活公開資料：大澳棚屋、鹽田曬鹽與蝦醬製作概括",
     hk_dragonboat:"端午節公開資料：龍舟競渡與糭；屈原由來屬傳說，已標示；附水上安全提示",
     hk_poonchoi:"新界圍村飲食文化公開資料：盆菜圍食傳統；起源講法屬相傳，已標示",
-    hk_observatory:"香港天文台公開資料：1883 年成立，颱風信號由信號波演變至數字信號；附打風安全提示"
+    hk_observatory:"香港天文台公開資料：1883 年成立，颱風信號由信號波演變至數字信號；附打風安全提示",
+    zhangqian:"公開歷史資料：張騫（約前164–前114）西漢出使西域，開拓絲綢之路；生年用「約」",
+    mozi:"公開歷史資料：墨子（約前476–約前390）思想家兼工匠，主張兼愛非攻；木鳶故事屬相傳，已標示",
+    wuzetian:"公開歷史資料：武則天（624–705）中國歷史上唯一女皇帝；中性適齡講述，唔渲染宮廷鬥爭",
+    huangdaopo:"公開歷史資料：黃道婆（約1245–約1330）元朝紡織技術革新；年份用「約」",
+    nightingale:"公開歷史資料：Florence Nightingale（1820–1910）現代護理奠基者，「提燈女士」",
+    bell:"公開歷史資料：Alexander Graham Bell（1847–1922）1876 年取得電話專利並推動實用化；唔講成一人發明晒",
+    montessori:"公開歷史資料：Maria Montessori（1870–1952）兒童教育家，蒙特梭利教育法創始人",
+    armstrong:"公開歷史資料：Neil Armstrong（1930–2012）1969 年首位踏上月球",
+    hk_firedragon:"大坑舞火龍公開資料：中秋傳統、珍珠草火龍；由來屬相傳，已標示；附安全觀賞提示",
+    hk_peaktram:"山頂纜車公開資料：1888 年通車，亞洲最早纜索鐵路之一",
+    hk_herbaltea:"香港涼茶文化公開資料：五花茶、廿四味適齡簡介；唔作醫療功效宣稱，附睇醫生提示",
+    hk_market:"香港街市與排檔公開資料：街市買餸、排檔歷史概括；環保袋生活任務",
+    quyuan:"公開歷史資料：屈原（約前340–前278）《離騷》作者；端午由來屬相傳，已標示，唔渲染投江",
+    mengzi:"公開歷史資料：孟子（約前372–約前289）戰國思想家，性善論；年份用「約」",
+    huatuo:"公開歷史資料：華佗（約145–208）東漢名醫，五禽戲創始人；年份用「約」",
+    wangzhaojun:"公開歷史資料：王昭君（約前52–約前15）出塞和親；詩歌故事含傳說加工，已標示",
+    shenkuo:"公開歷史資料：沈括（1031–1095）《夢溪筆談》作者，發現磁偏角",
+    xuxiake:"公開歷史資料：徐霞客（1587–1641）明朝旅行家，《徐霞客遊記》",
+    linzexu:"公開歷史資料：林則徐（1785–1850）1839 年虎門銷煙；唔渲染戰爭，聚焦健康守護",
+    qiujin:"公開歷史資料：秋瑾（1875–1907）女性先驅，提倡女子教育；適齡中性，唔渲染犧牲情節",
+    caiyuanpei:"公開歷史資料：蔡元培（1868–1940）教育家，北京大學校長，兼容並包",
+    luxun:"公開歷史資料：魯迅（1881–1936）作家，《吶喊》《彷徨》",
+    meilanfang:"公開歷史資料：梅蘭芳（1894–1961）京劇藝術家，推動京劇走向世界",
+    qianxuesen:"公開歷史資料：錢學森（1911–2009）航天科學家，「中國航天之父」",
+    yuanlongping:"公開歷史資料：袁隆平（1930–2021）雜交水稻之父",
+    tuyouyou:"公開歷史資料：屠呦呦（1930年生）青蒿素發現者，2015 年諾貝爾獎；附用藥安全提示",
+    archimedes:"公開歷史資料：Archimedes（約前287–前212）浮力與槓桿原理；浴缸故事屬流傳，已標示",
+    copernicus:"公開歷史資料：Nicolaus Copernicus（1473–1543）日心說",
+    shakespeare:"公開歷史資料：William Shakespeare（1564–1616）英國劇作家",
+    mozart:"公開歷史資料：Wolfgang Amadeus Mozart（1756–1791）奧地利作曲家",
+    andersen:"公開歷史資料：Hans Christian Andersen（1805–1875）丹麥童話作家",
+    grimm:"公開歷史資料：Brothers Grimm（雅各1785–1863、威廉1786–1859）《格林童話》",
+    tchaikovsky:"公開歷史資料：Pyotr Ilyich Tchaikovsky（1840–1893）《天鵝湖》《胡桃夾子》",
+    gandhi:"公開歷史資料：Mahatma Gandhi（1869–1948）非暴力和平領袖",
+    einstein:"公開歷史資料：Albert Einstein（1879–1955）相對論；適齡簡化",
+    turing:"公開歷史資料：Alan Turing（1912–1954）電腦科學之父",
+    teresa:"公開歷史資料：Mother Teresa（1910–1997）1979 年諾貝爾和平獎",
+    mandela:"公開歷史資料：Nelson Mandela（1918–2013）諾貝爾和平獎",
+    mlk:"公開歷史資料：Martin Luther King Jr.（1929–1968）「我有一個夢想」，諾貝爾和平獎",
+    hk_brucelee:"公開資料：李小龍（1940–1973）武術與電影；唔鼓勵打鬥，強調強身健體",
+    hk_kookahfai:"公開資料：顧嘉煇（1931–2023）香港流行音樂作曲家",
+    hk_chachaanteng:"香港茶餐廳文化公開資料：中西融合飲食概括",
+    hk_milktea:"港式奶茶公開資料：拉茶技藝；咖啡因適齡提示，小朋友唔好飲多",
+    hk_eggtart:"香港餅食文化公開資料：蛋撻、菠蘿包由來概括",
+    hk_wonton:"雲吞麵與竹昇麵公開資料：傳統製麵手藝概括",
+    hk_templestreet:"廟街夜市公開資料：油麻地夜市、大排檔文化概括",
+    hk_rainbow:"彩虹邨公開資料：1962 年入伙，彩虹色公屋地標",
+    hk_tsingma:"青馬大橋公開資料：1997 年通車，懸索橋",
+    hk_hzmb:"港珠澳大橋公開資料：2018 年通車，連接港珠澳三地",
+    hk_airport:"香港國際機場公開資料：1998 年赤鱲角啟用，承接啟德機場",
+    hk_oceanpark:"海洋公園公開資料：1977 年開幕，保育教育",
+    hk_mai_po:"米埔濕地公開資料：國際重要濕地、候鳥棲息；唔好餵野生動物提示"
   }[f.id]||"公開歷史資料核對（年份／任期以通行記載為準，不確定者標「約」）";
   return {type:type,source:src,checked:f.added||"2026-12-13",
     age:"K1–P3 適齡：短句、圖像化、低刺激；現代人物只用中性事實。"};
@@ -3949,7 +4730,7 @@ lam:"女性領導與公共事務",lee:"安全、守法與守護社區",chen:"青
 hu_yb:"改革、嘗試與進步",zhao:"農村生活與食物來源",jiang:"香港澳門回歸與交流",
 hu_jt:"和諧相處、互相幫助",xi:"夢想、努力與幸福生活",hk_tram:"香港交通變遷與社區觀察",
 hk_ferry:"維港交通與地理位置",hk_lion:"香港地標與共同回憶",hk_classroom:"昔日與今日校園生活",
-hk_library:"閱讀習慣、借還規則與分享資源",luban:"觀察、工具與分辨傳說",simaqian:"記錄歷史與閱讀傳記",zhugeliang:"勤學、解難與分辨小說史實",zhenghe:"航海、交流與認識世界",davinci:"觀察、繪畫與設計",newton:"重力、思考與科學探究",edison:"實驗、堅持與準確理解貢獻",curie:"研究、安全與女性科學家",hk_kaitak:"香港機場變遷與社區回憶",hk_aberdeen:"漁民生活與愛護海洋",hk_cheungchau:"傳統節日、平安與安全參與",hk_mtr:"香港交通變遷與社區連繫",zuchongzhi:"數學、圓形與耐心計算",xuanzang:"堅持學習與分辨小說史實",wangxizhi:"書法欣賞與勤力練習",lishizhen:"認識藥草與用藥安全",galileo:"觀察星空與眼睛安全",wright:"飛行夢想、試驗與堅持",keller:"尊重不同能力與溝通方法",beethoven:"音樂欣賞與堅持熱愛",hk_taio:"漁村生活與香港地名",hk_dragonboat:"傳統節日、團隊合作與水上安全",hk_poonchoi:"圍村文化、分享與團圓",hk_observatory:"天氣觀察與颱風安全"};
+hk_library:"閱讀習慣、借還規則與分享資源",luban:"觀察、工具與分辨傳說",simaqian:"記錄歷史與閱讀傳記",zhugeliang:"勤學、解難與分辨小說史實",zhenghe:"航海、交流與認識世界",davinci:"觀察、繪畫與設計",newton:"重力、思考與科學探究",edison:"實驗、堅持與準確理解貢獻",curie:"研究、安全與女性科學家",hk_kaitak:"香港機場變遷與社區回憶",hk_aberdeen:"漁民生活與愛護海洋",hk_cheungchau:"傳統節日、平安與安全參與",hk_mtr:"香港交通變遷與社區連繫",zuchongzhi:"數學、圓形與耐心計算",xuanzang:"堅持學習與分辨小說史實",wangxizhi:"書法欣賞與勤力練習",lishizhen:"認識藥草與用藥安全",galileo:"觀察星空與眼睛安全",wright:"飛行夢想、試驗與堅持",keller:"尊重不同能力與溝通方法",beethoven:"音樂欣賞與堅持熱愛",hk_taio:"漁村生活與香港地名",hk_dragonboat:"傳統節日、團隊合作與水上安全",hk_poonchoi:"圍村文化、分享與團圓",hk_observatory:"天氣觀察與颱風安全",zhangqian:"認識絲綢之路與堅持探索",mozi:"兼愛、和平與動手做機關",wuzetian:"女性領袖與公平機會",huangdaopo:"分享手藝與女性貢獻",nightingale:"護理、衛生與愛心",bell:"溝通科技與準確理解貢獻",montessori:"自主學習與動手探索",armstrong:"太空探索與勇氣",hk_firedragon:"傳統節日與社區文化",hk_peaktram:"香港交通變遷",hk_herbaltea:"香港飲食文化與健康常識",hk_market:"社區生活與環保習慣",quyuan:"詩歌欣賞與分辨傳說",mengzi:"善良、同情與品格",huatuo:"運動健康與醫生工作",wangzhaojun:"和平、友誼與分辨傳說",shenkuo:"觀察、記錄與科學探究",xuxiake:"探索自然與記錄",linzexu:"健康、責任與守護",qiujin:"男女平等與夢想",caiyuanpei:"包容、自由與教育",luxun:"閱讀、寫作與思考",meilanfang:"傳統藝術與勤力練習",qianxuesen:"航天科學與團隊合作",yuanlongping:"農業科學與珍惜食物",tuyouyou:"科學耐性與女性科學家",archimedes:"浮力、槓桿與科學思考",copernicus:"天文觀察與求真",shakespeare:"戲劇欣賞與表達",mozart:"音樂欣賞與勤力",andersen:"童話閱讀與自信",grimm:"民間故事與文化保存",tchaikovsky:"音樂與舞蹈欣賞",gandhi:"和平、公平與堅持",einstein:"好奇心、想像力與科學",turing:"電腦科學與邏輯思考",teresa:"愛心、服務與分享",mandela:"寬恕、團結與平等",mlk:"夢想、平等與和平",hk_brucelee:"武術健體與香港電影文化",hk_kookahfai:"香港流行音樂與集體回憶",hk_chachaanteng:"香港飲食文化",hk_milktea:"香港飲食文化與健康常識",hk_eggtart:"香港餅食文化",hk_wonton:"香港飲食文化與手藝傳承",hk_templestreet:"夜市文化與社區生活",hk_rainbow:"香港住屋與社區",hk_tsingma:"香港基建與工程",hk_hzmb:"跨海基建與三地交流",hk_airport:"香港航空發展",hk_oceanpark:"動物保育與自然教育",hk_mai_po:"濕地保育與愛護動物"};
 function curriculumFor(f){
 var subjects=["中文","普通話"],skills=["聆聽","詞彙","口語"],grades=["K1–K3","P1","P2","P3"];
 if(f.cat==="ancient1"||f.cat==="ancient2"){subjects.push("常識","價值觀教育","時間概念");skills.push("排序","時間");}
@@ -4097,7 +4878,7 @@ var a=state.contentAudit[f.id]||{};
 var info=sourceInfo(f);
 return {checks:a.checks||{},notes:a.notes||info.source,
 sensitive:a.sensitive||(f.id==="mulan"?"傳說人物，必須清楚標示，唔當真實記錄。":
-(f.cat==="hk"||f.cat==="leader")?"現代政治人物：只用中性事實，避免評價性或宣傳式語言。":f.id==="curie"?"放射性危險：只作適齡安全提示，危險物質由受訓大人處理。":f.id==="hk_cheungchau"?"傳統節日：唔渲染宗教恐懼；搶包山只限受訓參加者，小朋友唔爬。":(f.id==="luban"||f.id==="zhugeliang"||f.id==="newton"||f.id==="xuanzang"||f.id==="hk_dragonboat"||f.id==="hk_poonchoi")?"傳說／小說情節必須清楚標示，唔當史實。":f.id==="lishizhen"?"藥物安全：唔好亂食藥草，唔舒服搵醫生同大人。":f.id==="galileo"?"眼睛安全：唔好用望遠鏡望太陽。":f.id==="keller"?"尊重不同能力，唔用憐憫語氣，強調合適支援。":f.id==="hk_observatory"?"打風安全：留喺室內遠離窗邊，唔渲染恐懼。":f.id==="hk_dragonboat"?"水上安全：著救生衣、大人陪同。":"無特別敏感內容，仍需適齡檢查。"),
+(f.cat==="hk"||f.cat==="leader")?"現代政治人物：只用中性事實，避免評價性或宣傳式語言。":f.id==="curie"?"放射性危險：只作適齡安全提示，危險物質由受訓大人處理。":f.id==="hk_cheungchau"?"傳統節日：唔渲染宗教恐懼；搶包山只限受訓參加者，小朋友唔爬。":(f.id==="luban"||f.id==="zhugeliang"||f.id==="newton"||f.id==="xuanzang"||f.id==="hk_dragonboat"||f.id==="hk_poonchoi")?"傳說／小說情節必須清楚標示，唔當史實。":f.id==="lishizhen"?"藥物安全：唔好亂食藥草，唔舒服搵醫生同大人。":f.id==="galileo"?"眼睛安全：唔好用望遠鏡望太陽。":f.id==="keller"?"尊重不同能力，唔用憐憫語氣，強調合適支援。":f.id==="hk_observatory"?"打風安全：留喺室內遠離窗邊，唔渲染恐懼。":f.id==="hk_dragonboat"?"水上安全：著救生衣、大人陪同。":f.id==="hk_firedragon"?"火龍有線香明火：小朋友要企喺安全距離、大人陪同，唔好走近。":f.id==="hk_herbaltea"?"涼茶唔作醫療功效宣稱：唔舒服要話俾大人知同睇醫生，唔好當藥飲。":f.id==="quyuan"?"屈原離世情節唔渲染、唔細講；只講寫詩愛國同端午紀念相傳。":f.id==="linzexu"?"鴉片／毒品只作適齡健康提示：遠離有害物質，唔識嘅嘢唔好亂食，話俾大人知。":f.id==="tuyouyou"?"藥物安全：藥要由醫生處方，唔好亂食藥草或藥物。":f.id==="hk_brucelee"?"武術只講強身健體同表演，唔鼓勵打鬥，唔好模仿危險動作。":f.id==="hk_milktea"?"奶茶含咖啡因：小朋友唔好飲多，飲水最健康。":f.id==="hk_mai_po"?"唔好餵野生動物，保持安靜同距離。":"無特別敏感內容，仍需適齡檢查。"),
 revision:a.revision||(f.added?f.added+" 新增單元：故事、機關、跟讀、詞彙、挑戰、複述、古今對照與來源標示齊備。":"P3 建立內容；P4 加入審核制度；P5 加入修訂紀錄與古今對照。"),checked:a.checked||info.checked,type:info.type,age:info.age};
 }
 function auditDoneCount(f){
@@ -4284,7 +5065,7 @@ return '<div class="voucher"><span style="flex:1"><b>'+esc(f.date)+"</b> · "+es
 '<p class="sub" id="p4FaultOut">揀一個情境，系統會即刻套用安全處理。</p></div>'+
 
 '<div class="card"><h3 style="margin-top:0;font-weight:900">📚 香港課程對照搜尋（教學建議，非官方認證）</h3>'+
-'<p class="sub">48 位人物／香港主題已標籤年級、常識、中文、普通話、價值觀、生活技能同時間概念；標籤只供老師選材參考。</p>'+
+'<p class="sub">100 位人物／香港主題已標籤年級、常識、中文、普通話、價值觀、生活技能同時間概念；標籤只供老師選材參考。</p>'+
 '<div class="field"><select id="p4CurrGrade" aria-label="年級"><option value="">全部年級</option><option>K1–K3</option><option>K3</option><option>P1</option><option>P2</option><option>P3</option></select>'+
 '<select id="p4CurrSubject" aria-label="科目"><option value="">全部科目</option><option>常識</option><option>中文</option><option>普通話</option><option>價值觀教育</option><option>生活技能</option><option>時間概念</option></select>'+
 '<select id="p4CurrSkill" aria-label="技能"><option value="">全部技能</option><option>聆聽</option><option>詞彙</option><option>排序</option><option>時間</option><option>口語</option><option>專注</option></select>'+
@@ -4322,7 +5103,7 @@ Object.keys(map).map(function(k){return '<option value="'+k+'">'+map[k].label+"<
 '<div class="field"><label style="font-weight:900">審核單元：</label><select id="p4AuditFig" aria-label="審核單元">'+
 FIGURES.map(function(f){return '<option value="'+f.id+'"'+(p4AuditFigId===f.id?" selected":"")+">"+f.icon+" "+esc(f.name)+"（"+auditDoneCount(f)+"/"+AUDIT_ITEMS.length+"）</option>";}).join("")+"</select></div>"+
 '<div id="p4AuditDetail"></div>'+
-'<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer;min-height:44px">查看全部 48 個單元審核狀態</summary>'+
+'<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer;min-height:44px">查看全部 100 個單元審核狀態</summary>'+
 '<div class="p4-table-wrap"><table class="kids"><thead><tr><th>單元</th><th>類型</th><th>核對日期</th><th>清單</th></tr></thead><tbody>'+
 FIGURES.map(function(f){var a=auditFor(f);return "<tr><td>"+f.icon+" "+esc(f.name)+"</td><td>"+esc(a.type)+"</td><td>"+esc(a.checked)+"</td><td>"+auditDoneCount(f)+"/"+AUDIT_ITEMS.length+"</td></tr>";}).join("")+
 "</tbody></table></div></details></div>"+
@@ -5235,7 +6016,7 @@ function p5T(yue,cmn){return state.lang==="cmn"?cmn:yue;}
 function p5GuideHTML(now,next,id){
   return '<div class="p5-guide" '+(id?'id="'+id+'" ':"")+'role="status"><span class="now">👀 '+p5T("而家做咩","现在做什么")+'：'+now+'</span><span class="arr">➡</span><span class="next">'+p5T("做完去邊","做完去哪")+'：'+next+'</span></div>';
 }
-/* ---------- 古今生活對照（48 單元） ----------
+/* ---------- 古今生活對照（100 單元） ----------
    [主題, 以前圖, 以前(粵), 以前(普), 而家圖, 而家(粵), 而家(普), P因果題, 選項, 答案, 提示] */
 var COMPARE_P5={
 kongzi:["學習","📜","喺竹簡上面讀書","在竹简上面读书","📱","用平板點讀故事","用平板点读故事","點解今日更多小朋友可以學習？",["書本同學校更普及","竹簡變大咗","唔使老師"],0,"諗吓學校同書本多咗。"],
@@ -5285,15 +6066,68 @@ beethoven:["聽音樂","🎼","去音樂廳聽現場演奏","去音乐厅听现�
 hk_taio:["漁村生活","🛖","住棚屋、曬鹽、做蝦醬","住棚屋、晒盐、做虾酱","🏘️","大澳保留棚屋俾人參觀","大澳保留棚屋给人参观","點解要保留棚屋？",["保存漁村歷史同回憶","棚屋好高","唔使起新屋"],0,"歷史值得記住。"],
 hk_dragonboat:["端午節","🐉","村民賽龍舟慶祝端午","村民赛龙舟庆祝端午","🏆","龍舟比賽去到世界各地","龙舟比赛去到世界各地","龍舟比賽最重要係咩？",["齊心合作，安全完成","贏晒所有人","划得最慢"],0,"合作同安全並重。"],
 hk_poonchoi:["節慶飲食","🍲","圍村人圍住盆菜慶祝","围村人围着盆菜庆祝","🎉","好多家庭訂盆菜做節","很多家庭订盆菜过节","盆菜點解令人開心？",["圍埋分享，熱熱鬧鬧","盆好大個","唔使煮飯"],0,"分享最開心。"],
-hk_observatory:["颱風通知","🚩","掛信號波通知打風","挂信号波通知打风","📱","手機即刻收到天氣警告","手机立刻收到天气警告","提早知打風有咩好？",["可以早啲準備，保安全","颱風唔會嚟","唔使返學玩"],0,"早準備早安心。"]
+hk_observatory:["颱風通知","🚩","掛信號波通知打風","挂信号波通知打风","📱","手機即刻收到天氣警告","手机立刻收到天气警告","提早知打風有咩好？",["可以早啲準備，保安全","颱風唔會嚟","唔使返學玩"],0,"早準備早安心。"],
+zhangqian:["去遠方","🐫","騎駱駝慢慢行去西域","骑骆驼慢慢走去西域","✈️","坐飛機幾個鐘去到好遠","坐飞机几个小时去到很远","交通方便咗，交流有咩唔同？",["更容易認識唔同地方嘅朋友","唔使再出門","地圖唔見咗"],0,"世界變得更近。"],
+mozi:["做機關","🪁","用木頭做識飛嘅木鳶","用木头做会飞的木鸢","🤖","用電腦同機械做機械人","用电脑和机械做机器人","機關進步對生活有咩幫助？",["幫人做重嘢同危險嘢","令人唔使郁","木頭消失晒"],0,"科技幫手，安全啲。"],
+wuzetian:["女性領袖","👑","好耐以前先出一位女皇帝","很久以前才出一位女皇帝","👩‍💼","今日好多女性擔任重要職務","今天很多女性担任重要职务","呢個變化說明咩？",["能力唔分性別，人人有機會","皇帝變多咗","唔使努力"],0,"機會公平好重要。"],
+huangdaopo:["做衫","🧶","用人手紡車慢慢織布","用人手纺车慢慢织布","🏭","用機器好快織好多布","用机器很快织很多布","機器織布有咩好處？",["衫平啲，更多人買得起","衫會自己着","棉花唔使種"],0,"平同快都重要。"],
+nightingale:["照顧病人","🪔","提住燈夜晚巡房","提着灯夜晚巡房","🏥","醫院有專業團隊照顧","医院有专业团队照顾","專業護理有咩好處？",["病人得到更安全嘅照顧","唔使醫生","病人唔使休息"],0,"團隊合作保安全。"],
+bell:["同遠方講嘢","✉️","寫信要等好耐","写信要等很久","📱","手機即刻通話視像","手机立刻通话视频","即時溝通有咩好處？",["家人朋友更親近","唔使講嘢","信紙變大"],0,"距離拉近咗。"],
+montessori:["上堂學習","📖","坐定定聽老師講","坐定定听老师讲","🧩","自己動手操作教具","自己动手操作教具","動手學習有咩好處？",["親身體驗，記得牢","唔使思考","教具好靚"],0,"做過先真正明。"],
+armstrong:["探索太空","🔭","用望遠鏡望月亮","用望远镜看月亮","🚀","坐火箭去月球","坐火箭去月球","去太空探索有咩好處？",["認識宇宙同地球","月亮會發光啲","唔使望天"],0,"知多啲，保護地球。"],
+hk_firedragon:["中秋慶祝","🏮","村民舞火龍祈平安","村民舞火龙祈平安","🌕","今日好多人去大坑欣賞","今天很多人去大坑欣赏","欣賞火龍要注意咩？",["企喺安全距離，大人陪同","走入龍中間","拉住龍尾"],0,"安全欣賞最重要。"],
+hk_peaktram:["上山方法","🪑","坐轎子由人抬上山","坐轿子由人抬上山","🚠","坐纜車輕鬆上山頂","坐缆车轻松上山顶","纜車有咩好處？",["又快又穩，唔使人抬","山變矮咗","唔使買票"],0,"科技令人輕鬆啲。"],
+hk_herbaltea:["街頭飲品","🫖","去涼茶舖飲杯五花茶","去凉茶铺喝杯五花茶","🧋","今日有好多新式飲品店","今天有很多新式饮品店","點解老字號值得保留？",["保存街坊文化同回憶","銅壺值錢","唔使飲水"],0,"文化要傳承。"],
+hk_market:["買餸方法","🧺","去街市同檔主買餸","去街市和档主买菜","🛒","去超市或者網上買餸","去超市或者网上买菜","點解仲有人去街市？",["新鮮又有街坊人情味","街市有冷氣","唔使俾錢"],0,"人情味好難代替。"],
+quyuan:["表達心意","📜","寫詩表達對國家嘅愛","写诗表达对国家的爱","🎨","今日用畫畫同歌表達","今天用画画和歌表达","表達心意有咩好處？",["令人明白你嘅想法同感受","唔使講嘢","紙會變大"],0,"溝通拉近距離。"],
+mengzi:["品格培育","🌱","老師講道理教善良","老师讲道理教善良","🤝","今日做義工親身幫人","今天做义工亲身帮人","親身幫人有咩好處？",["體會到幫人嘅快樂","唔使讀書","種子變大"],0,"做過先明。"],
+huatuo:["鍛煉身體","🦌","學動物動作做五禽戲","学动物动作做五禽戏","⚽","今日跑步踢波做運動","今天跑步踢球做运动","運動要注意咩？",["熱身、飲水、唔好過量","唔使休息","喺馬路跑"],0,"安全運動最重要。"],
+wangzhaojun:["促進和平","🎵","遠嫁促進雙方和平","远嫁促进双方和平","🤝","今日用外交同交流促和平","今天用外交和交流促和平","交流點樣幫和平？",["互相了解，減少誤會","令人唔見面","音樂變大聲"],0,"了解先做朋友。"],
+shenkuo:["記錄知識","📓","手寫筆記記錄觀察","手写笔记记录观察","📱","用手機影相記錄","用手机拍照记录","記錄有咩好處？",["可以重溫同分享俾人","相機變大","唔使觀察"],0,"分享知識幫到人。"],
+xuxiake:["去旅行","🥾","行路去睇名山大川","走路去看名山大川","🚄","坐高鐵飛機去旅行","坐高铁飞机去旅行","旅行要注意咩？",["安全、環保、尊重當地","亂掉垃圾","大聲吵鬧"],0,"愛護環境最重要。"],
+linzexu:["守護健康","📋","官員禁煙保護人民","官员禁烟保护人民","🏥","今日有健康教育同醫療","今天有健康教育和医疗","小朋友點保護自己？",["唔亂食唔識嘅嘢，話俾大人知","自己試吓","收埋唔講"],0,"安全第一。"],
+qiujin:["女子教育","📚","以前女仔讀書機會少","以前女孩子读书机会少","🎒","今日男女一齊上學","今天男女一起上学","呢個變化有咩好處？",["人人可以學習追夢","學校變大","唔使老師"],0,"學習機會人人有。"],
+caiyuanpei:["學校學習","🏫","以前讀書機會少","以前读书机会少","🎓","今日好多人入大學","今天很多人入大学","教育普及有咩好處？",["更多人有知識同機會","學校變大","唔使考試"],0,"知識改變命運。"],
+luxun:["發表想法","✒️","寫文章印成書分享","写文章印成书分享","📱","今日上網發表想法","今天上网发表想法","發表想法要注意咩？",["尊重他人，講真話","亂鬧人","抄人作品"],0,"禮貌表達最重要。"],
+meilanfang:["睇戲曲","🎭","去戲院睇京劇演出","去戏院看京剧演出","📺","今日可以網上睇戲曲","今天可以网上看戏曲","點解要保留傳統藝術？",["保存文化，欣賞美","戲服好靚","唔使新藝術"],0,"傳統同創新並存。"],
+qianxuesen:["航天發展","🚀","火箭技術慢慢起步","火箭技术慢慢起步","🛰️","今日太空站有人生活","今天太空站有人生活","航天探索有咩好處？",["認識宇宙，發展科技","月亮變大","唔使望天"],0,"科技改善生活。"],
+yuanlongping:["種稻方法","🌾","以前水稻產量較低","以前水稻产量较低","🚜","今日科學育種產量高","今天科学育种产量高","糧食充足有咩好處？",["大家健康成長","唔使食飯","稻田變大"],0,"溫飽先安心。"],
+tuyouyou:["醫病方法","🌿","用草藥經驗醫病","用草药经验医病","🔬","科學提取有效成分","科学提取有效成分","科學研究藥物有咩好處？",["藥效準確又安全","藥變好食","唔使醫生"],0,"安全有效最重要。"],
+archimedes:["水上交通","⛵","帆船靠浮力浮喺水面","帆船靠浮力浮在水面","🚢","大輪船載好多人貨物","大轮船载很多人货物","浮力知識點幫人？",["設計安全嘅船隻","令水消失","船變飛機"],0,"科學保安全。"],
+copernicus:["認識宇宙","🔭","用眼睛觀察星空","用眼睛观察星空","🛰️","用太空望遠鏡影宇宙","用太空望远镜拍宇宙","科技點幫認識宇宙？",["睇得更遠更清楚","星星變大","唔使夜晚"],0,"知多啲宇宙奧秘。"],
+shakespeare:["睇故事方法","🎭","去劇場睇現場演出","去剧场看现场演出","🎬","今日睇電影同串流劇","今天看电影和串流剧","現場演出有咩特別？",["演員就在面前，好有感染力","唔使買票","故事變短"],0,"親身感受最深刻。"],
+mozart:["聽音樂","🎻","去音樂廳聽現場演奏","去音乐厅听现场演奏","🎧","用耳機隨時聽音樂","用耳机随时听音乐","音樂點樣幫人？",["令人開心放鬆，表達感情","唔使講嘢","耳機變大"],0,"音樂治癒人心。"],
+andersen:["聽故事","📖","大人講童話俾小朋友聽","大人讲童话给小朋友听","🎬","今日睇動畫故事","今天看动画故事","講故事有咩好處？",["親子親近，培養想像力","唔使睇書","故事變短"],0,"陪伴最珍貴。"],
+grimm:["保存故事","👄","靠口耳相傳講故事","靠口耳相传讲故事","📚","寫成書保存分享","写成书保存分享","寫低故事有咩好處？",["唔易唔見，傳俾後人","字會飛","唔使再講"],0,"記錄保文化。"],
+tchaikovsky:["欣賞表演","🩰","去劇院睇芭蕾舞劇","去剧院看芭蕾舞剧","📺","今日網上睇表演錄影","今天网上看表演录影","現場表演有咩特別？",["氣氛感染力強","唔使買票","音樂變細聲"],0,"親身感受最深刻。"],
+gandhi:["解決爭執","🕊️","用和平方法爭取公平","用和平方法争取公平","💬","今日用對話協商解決","今天用对话协商解决","和平解決有咩好處？",["減少傷害，大家做朋友","唔使講嘢","問題消失"],0,"對話化解矛盾。"],
+einstein:["探索宇宙","💭","用想像力諗宇宙奧秘","用想象力想宇宙奥秘","🛰️","用太空望遠鏡觀察","用太空望远镜观察","想像加證據有咩好處？",["諗法得到驗證，更可靠","唔使觀察","宇宙變細"],0,"科學要證據。"],
+turing:["運算工具","🧮","用算盤慢慢計數","用算盘慢慢算数","💻","用電腦快速運算","用电脑快速运算","電腦有咩好處？",["計得快，處理好多資料","唔使學數學","電腦變細"],0,"快同準都重要。"],
+teresa:["幫助有需要嘅人","🤲","親身照顧貧病者","亲身照顾贫病者","🏥","今日慈善團體同醫院合作","今天慈善团体和医院合作","點解要幫有需要嘅人？",["大家都值得被關心照顧","幫人好玩","唔使理由"],0,"愛心連繫大家。"],
+mandela:["國家團結","🌈","以前種族分隔不平等","以前种族分隔不平等","🤝","今日提倡團結平等","今天提倡团结平等","團結有咩好處？",["大家齊心，國家更強","唔使努力","旗幟變色"],0,"齊心就事成。"],
+mlk:["爭取公平","🎤","演講爭取種族平等","演讲争取种族平等","🤝","今日大家提倡尊重多元","今天大家提倡尊重多元","尊重唔同嘅人有咩好處？",["社會更和諧，大家做朋友","唔使溝通","世界變細"],0,"多元令社會豐富。"],
+hk_brucelee:["香港電影","🎬","功夫電影走向世界","功夫电影走向世界","📱","今日網上睇電影好方便","今天网上看电影很方便","電影點樣傳播文化？",["令世界認識香港故事","電影會飛","唔使演員"],0,"文化交流靠故事。"],
+hk_kookahfai:["聽歌方法","📺","睇電視聽主題曲","看电视听主题曲","🎧","用手機串流聽歌","用手机串流听歌","音樂點樣連繫幾代人？",["同一首歌，大家有共同回憶","手機變大","唔使唱"],0,"共同回憶好珍貴。"],
+hk_chachaanteng:["出街食飯","🍽️","去茶餐廳食常餐","去茶餐厅吃常餐","📱","今日可以外賣速遞","今天可以外卖速递","點解仲有人去茶餐廳？",["有人情味同懷舊味道","外賣唔好食","餐廳有冷氣"],0,"街坊情味難代替。"],
+hk_milktea:["沖茶手藝","🫖","師傅人手拉茶","师傅人手拉茶","🏭","今日有樽裝奶茶","今天有瓶装奶茶","點解手拉奶茶特別？",["香滑新鮮，有人情味","樽好靚","唔使茶葉"],0,"手藝值得保留。"],
+hk_eggtart:["買餅食","🥧","去餅店買新鮮蛋撻","去饼店买新鲜蛋挞","🏪","今日便利店都有餅食","今天便利店都有饼食","點解新鮮出爐吸引？",["熱辣辣香脆最好食","包裝好靚","唔使排隊"],0,"新鮮最美味。"],
+hk_wonton:["整麵方法","🎋","用竹昇人手壓麵","用竹升人手压面","🏭","用機器大量製麵","用机器大量制面","人手製麵有咩特別？",["爽口彈牙，有師傅功夫","機器好慢","麵變色"],0,"手藝難代替。"],
+hk_templestreet:["夜晚活動","🏮","去廟街行夜市食大排檔","去庙街逛夜市吃大排档","📱","今日網上購物好方便","今天网上购物很方便","點解仲有人行夜市？",["熱鬧有人情味，可以即場食","網上唔好","燈光好靚"],0,"親身體驗最開心。"],
+hk_rainbow:["住屋社區","🏢","早期公屋有基本配套","早期公屋有基本配套","🏙️","今日新屋邨設施更齊全","今天新屋邨设施更齐全","好社區需要咩？",["街市、學校、休憩空間齊全","大廈最高","顏色最多"],0,"生活方便最重要。"],
+hk_tsingma:["去大嶼山","⛴️","以前坐渡輪去大嶼山","以前坐渡轮去大屿山","🌉","今日過大橋好方便","今天过大桥很方便","大橋有咩好處？",["快同方便，唔受天氣影響大","橋好長","唔使買票"],0,"交通更可靠。"],
+hk_hzmb:["去澳門方法","⛴️","以前坐船去澳門","以前坐船去澳门","🚌","今日坐車過大橋","今天坐车过大桥","大橋有咩好處？",["選擇多咗，往來方便","船消失","唔使過關"],0,"交通選擇更多。"],
+hk_airport:["香港機場","✈️","啟德機場喺九龍市區","启德机场在九龙市区","🛫","赤鱲角機場地方大好多","赤鱲角机场地方大很多","新機場有咩好處？",["跑道長，航班多，更安全","飛機變大","唔使安檢"],0,"連接世界更方便。"],
+hk_oceanpark:["認識動物","🐼","去海洋公園睇熊貓","去海洋公园看熊猫","📺","今日睇自然紀錄片","今天看自然纪录片","親身睇動物有咩好處？",["感受真實，學識愛護","唔使行路","動物變大"],0,"體驗最深刻。"],
+hk_mai_po:["保護自然","🌾","濕地曾受發展威脅","湿地曾受发展威胁","🦩","今日受保護，候鳥安心休息","今天受保护，候鸟安心休息","我哋點幫保護濕地？",["唔亂掉垃圾，唔餵野生動物","大聲嚇雀","踩入泥灘"],0,"靜靜觀察最幫到手。"]
 };
 function compareFor(f){return COMPARE_P5[f.id]||null;}
 /* ---------- 人物庫減壓 ---------- */
 function p5MiniCard(f,tag){
   var s=cur(),done=!!s.completed[f.id];
   return '<button class="p5-mini-card" data-p5-fig="'+f.id+'" aria-label="'+esc(f.name)+'">'+
-    '<span class="mi">'+f.icon+' '+f.tIcon+'</span><span>'+esc(f.name)+'</span>'+
-    '<small>'+esc(tag||f.era)+' · '+esc(f.years)+(done?' · ✅ 已完成':'')+(isDouble(f)?' · ⭐⭐ 雙倍':'')+'</small></button>';
+    '<span class="mi">'+f.icon+' '+f.tIcon+(f.isNew?' <span class="new-badge">新</span>':'')+'</span><span>'+esc(f.name)+' <span class="diff-stars">'+diffStars(f)+'</span></span>'+
+    '<small>🤔 '+esc(hookFor(f))+'</small>'+
+    '<small><span class="era-tag era-'+f.cat+'">'+esc(tag||f.era)+'</span> '+esc(f.years)+(done?' · ✅ 已完成':'')+(isDouble(f)?' · ⭐⭐ 雙倍':'')+'</small></button>';
 }
 function renderLibraryP5(){
   var box=$("#libraryP5");if(!box)return;
@@ -5307,7 +6141,7 @@ function renderLibraryP5(){
   '<div class="p5-lib-group"><h3>🌱 '+p5T("未完成，慢慢嚟","未完成，慢慢来")+'</h3><p class="sub">'+
     (todo.length?p5T("呢度只顯示頭幾位未完成，唔會一次過逼你揀晒。","这里只显示头几位未完成，不会一次过逼你选完。"):p5T("全部完成晒啦，可以重溫最鍾意嘅故事。","全部完成啦，可以复习最喜欢的故事。"))+'</p>'+
     (todo.length?'<div class="p5-lib-row">'+todo.map(function(f){return p5MiniCard(f);}).join("")+'</div>':"")+'</div>'+
-  '<details class="p5-fold"><summary>🇭🇰 '+p5T("香港主題","香港主题")+' <span class="p5-badge info">'+hk.filter(function(f){return s.completed[f.id];}).length+' / '+hk.length+' 已完成</span></summary><p class="sub">'+p5T("電車、小輪、獅子山、課室、圖書館、啟德機場、避風塘、太平清醮、港鐵、大澳棚屋、龍舟、盆菜同天文台，喺我哋身邊嘅生活歷史。","电车、小轮、狮子山、课室、图书馆、启德机场、避风塘、太平清醮、港铁、大澳棚屋、龙舟、盆菜和天文台，在我们身边的生活历史。")+'</p>'+
+  '<details class="p5-fold"><summary>🇭🇰 '+p5T("香港主題","香港主题")+' <span class="p5-badge info">'+hk.filter(function(f){return s.completed[f.id];}).length+' / '+hk.length+' 已完成</span></summary><p class="sub">'+p5T("電車、小輪、獅子山、啟德機場、太平清醮、港鐵、舞火龍、山頂纜車、涼茶舖、街市、茶餐廳、蛋撻、夜市、彩虹邨、大橋、機場、海洋公園同米埔濕地，喺我哋身邊嘅生活歷史。","电车、小轮、狮子山、启德机场、太平清醮、港铁、舞火龙、山顶缆车、凉茶铺、街市、茶餐厅、蛋挞、夜市、彩虹邨、大桥、机场、海洋公园和米埔湿地，在我们身边的生活历史。")+'</p>'+
     '<div class="p5-lib-row">'+hk.map(function(f){return p5MiniCard(f);}).join("")+'</div></details>'+
   cats.map(function(c){
     var list=FIGURES.filter(function(f){return f.cat===c.id;});
@@ -5853,7 +6687,7 @@ function p5ParentHTML(){
     var rows=FIGURES.filter(function(f){
       return state.contentAudit[f.id]&&state.contentAudit[f.id].revisions&&state.contentAudit[f.id].revisions.length;
     });
-    if(!rows.length)return '<p class="sub">未有成人新增修訂；48 個單元均有系統基線核對紀錄（舊單元 2026-12-13、新單元 2026-12-19）。</p>';
+    if(!rows.length)return '<p class="sub">未有成人新增修訂；100 個單元均有系統基線核對紀錄（舊單元 2026-12-13、新單元 2026-12-19）。</p>';
     return rows.map(function(f){
       var last=state.contentAudit[f.id].revisions.slice(-1)[0];
       return '<div class="voucher"><span style="flex:1">'+f.icon+' <b>'+esc(f.name)+'</b> · '+esc(last.date)+' · '+esc(last.sourceType)+
@@ -6038,7 +6872,7 @@ function bindP5Parent(){
 - 傳送前必須預覽匿名匯總（不含姓名、頭像、學校、備註原文、錄音），成人逐次確認先傳。
 - AI 只作建議，需成人判斷；不可改寫史實、不可直接同兒童聊天、不可自動改難度／派獎勵。 */
 function p6T(zht,zhs,en){return state.uiLang==="en"?en:(state.uiLang==="zhs"?zhs:zht);}
-var VOCAB_EN={"老師":"teacher","學習":"learning","禮貌":"politeness","紙":"paper","發明":"invention","樹皮":"tree bark","星星":"stars","地震":"earthquake","科學家":"scientist","勇敢":"brave","孝順":"filial love","英雄":"hero","詩":"poem","月亮":"moon","故鄉":"hometown","印刷":"printing","字粒":"movable type piece","工匠":"craftsman","鐵路":"railway","工程師":"engineer","隧道":"tunnel","和平":"peace","國家":"country","幸福":"happiness","回歸":"reunification","特首":"Chief Executive","紫荊花":"bauhinia flower","公務員":"civil servant","基建":"infrastructure","服務":"to serve","房屋":"housing","土地":"land","關心":"to care","認真":"serious / focused","經驗":"experience","希望":"hope","警察":"police officer","守護":"to protect","安全":"safe","雜誌":"magazine","青年":"young people","進步":"progress","改革":"reform","親切":"kind / friendly","成長":"to grow up","農民":"farmer","收成":"harvest","農村":"village / countryside","發展":"development","現代化":"modernisation","創新":"innovation","和諧":"harmony","奧運會":"Olympic Games","互相幫助":"helping each other","夢想":"dream","奮鬥":"to strive","合作":"cooperation","電車":"tram","路軌":"tram track","街道":"street","小輪":"ferry","海港":"harbour","碼頭":"pier","山峰":"mountain peak","地標":"landmark","黑板":"blackboard","粉筆":"chalk","課室":"classroom","圖書館":"library","借書":"borrowing books","故事":"story","木工":"carpentry","鋸":"saw","工具":"tools","歷史":"history","記錄":"record","傳記":"biography","勤學":"diligent study","智慧":"wisdom","丞相":"chancellor (prime minister)","航海":"voyage / sailing","船隊":"fleet","交流":"exchange","繪畫":"painting","觀察":"observation","設計":"design","重力":"gravity","蘋果":"apple","思考":"thinking","電燈":"electric light","實驗":"experiment","堅持":"persistence","研究":"research","獎項":"award","機場":"airport","飛機":"aeroplane","搬遷":"relocation","漁民":"fisherfolk","漁船":"fishing boat","海灣":"bay","節日":"festival","包子":"bun","巡遊":"parade","地鐵":"MTR / underground railway","車站":"station","通車":"opening of a railway line","圓周率":"pi (π)","圓形":"circle","數學":"mathematics","取經":"journey for scriptures","旅程":"journey","經書":"scripture","書法":"calligraphy","毛筆":"writing brush","練習":"practice","藥草":"medicinal herbs","醫生":"doctor","健康":"health","望遠鏡":"telescope","星球":"planet","飛行":"flight","翼":"wing","兄弟":"brothers","觸摸":"touch","溝通":"communication","勇氣":"courage","音樂":"music","作曲":"composing music","聆聽":"listening","棚屋":"stilt house","鹽":"salt","蝦醬":"shrimp paste","龍舟":"dragon boat","糭":"rice dumpling","鼓":"drum","盆菜":"poon choi (basin feast)","圍村":"walled village","分享":"sharing","天文台":"observatory","颱風":"typhoon","信號":"signal"};
+var VOCAB_EN={"老師":"teacher","學習":"learning","禮貌":"politeness","紙":"paper","發明":"invention","樹皮":"tree bark","星星":"stars","地震":"earthquake","科學家":"scientist","勇敢":"brave","孝順":"filial love","英雄":"hero","詩":"poem","月亮":"moon","故鄉":"hometown","印刷":"printing","字粒":"movable type piece","工匠":"craftsman","鐵路":"railway","工程師":"engineer","隧道":"tunnel","和平":"peace","國家":"country","幸福":"happiness","回歸":"reunification","特首":"Chief Executive","紫荊花":"bauhinia flower","公務員":"civil servant","基建":"infrastructure","服務":"to serve","房屋":"housing","土地":"land","關心":"to care","認真":"serious / focused","經驗":"experience","希望":"hope","警察":"police officer","守護":"to protect","安全":"safe","雜誌":"magazine","青年":"young people","進步":"progress","改革":"reform","親切":"kind / friendly","成長":"to grow up","農民":"farmer","收成":"harvest","農村":"village / countryside","發展":"development","現代化":"modernisation","創新":"innovation","和諧":"harmony","奧運會":"Olympic Games","互相幫助":"helping each other","夢想":"dream","奮鬥":"to strive","合作":"cooperation","電車":"tram","路軌":"tram track","街道":"street","小輪":"ferry","海港":"harbour","碼頭":"pier","山峰":"mountain peak","地標":"landmark","黑板":"blackboard","粉筆":"chalk","課室":"classroom","圖書館":"library","借書":"borrowing books","故事":"story","木工":"carpentry","鋸":"saw","工具":"tools","歷史":"history","記錄":"record","傳記":"biography","勤學":"diligent study","智慧":"wisdom","丞相":"chancellor (prime minister)","航海":"voyage / sailing","船隊":"fleet","交流":"exchange","繪畫":"painting","觀察":"observation","設計":"design","重力":"gravity","蘋果":"apple","思考":"thinking","電燈":"electric light","實驗":"experiment","堅持":"persistence","研究":"research","獎項":"award","機場":"airport","飛機":"aeroplane","搬遷":"relocation","漁民":"fisherfolk","漁船":"fishing boat","海灣":"bay","節日":"festival","包子":"bun","巡遊":"parade","地鐵":"MTR / underground railway","車站":"station","通車":"opening of a railway line","圓周率":"pi (π)","圓形":"circle","數學":"mathematics","取經":"journey for scriptures","旅程":"journey","經書":"scripture","書法":"calligraphy","毛筆":"writing brush","練習":"practice","藥草":"medicinal herbs","醫生":"doctor","健康":"health","望遠鏡":"telescope","星球":"planet","飛行":"flight","翼":"wing","兄弟":"brothers","觸摸":"touch","溝通":"communication","勇氣":"courage","音樂":"music","作曲":"composing music","聆聽":"listening","棚屋":"stilt house","鹽":"salt","蝦醬":"shrimp paste","龍舟":"dragon boat","糭":"rice dumpling","鼓":"drum","盆菜":"poon choi (basin feast)","圍村":"walled village","分享":"sharing","天文台":"observatory","颱風":"typhoon","信號":"signal","駱駝":"camel","西域":"the Western Regions","絲綢":"silk","兼愛":"universal love","機關":"mechanism","皇帝":"emperor","人才":"talent","勤力":"hardworking","棉花":"cotton","織布":"weaving","衣服":"clothes","護士":"nurse","乾淨":"clean","照顧":"to care for","電話":"telephone","聲音":"voice / sound","動手":"hands-on","探索":"to explore","專心":"to concentrate","月球":"the Moon","太空人":"astronaut","火箭":"rocket","中秋節":"Mid-Autumn Festival","火龍":"fire dragon","平安":"peace and safety","纜車":"peak tram / funicular","山頂":"mountain peak","風景":"scenery","涼茶":"herbal tea","銅壺":"copper kettle","街市":"wet market","排檔":"street stall","環保袋":"reusable bag","詩人":"poet","愛國":"loving one's country","善良":"kind-hearted","同情":"compassion","運動":"exercise","琵琶":"pipa (lute)","友誼":"friendship","筆記":"notes","指南針":"compass","旅行":"travel","山水":"mountains and rivers","日記":"diary","責任":"responsibility","平等":"equality","包容":"tolerance / inclusiveness","自由":"freedom","大學":"university","作家":"writer","京劇":"Peking opera","舞台":"stage","太空":"space","水稻":"rice plant","糧食":"food / grain","植物":"plant","藥物":"medicine","耐性":"patience","浮力":"buoyancy","槓桿":"lever","發現":"discovery","太陽":"the Sun","地球":"the Earth","宇宙":"universe","戲劇":"drama / theatre","演員":"actor","鋼琴":"piano","童話":"fairy tale","天鵝":"swan","想像力":"imagination","收集":"to collect","民間":"folk / among the people","公主":"princess","芭蕾舞":"ballet","旋律":"melody","夢幻":"dreamlike","非暴力":"nonviolence","公平":"fairness","時間":"time","好奇心":"curiosity","電腦":"computer","邏輯":"logic","密碼":"code / password","愛心":"love / compassion","貧窮":"poverty","寬恕":"forgiveness","團結":"unity","演講":"speech","武術":"martial arts","電影":"film / movie","電視劇":"TV drama","餐廳":"restaurant","常餐":"set meal","伙計":"waiter","奶茶":"milk tea","茶袋":"tea strainer bag","咖啡因":"caffeine","蛋撻":"egg tart","菠蘿包":"pineapple bun","出爐":"fresh from the oven","雲吞":"wonton","麵條":"noodles","手藝":"craftsmanship","夜市":"night market","大排檔":"dai pai dong (food stall)","熱鬧":"lively / bustling","屋邨":"housing estate","彩虹":"rainbow","大橋":"bridge","跨海":"crossing the sea","連接":"to connect","跑道":"runway","人工島":"artificial island","熊貓":"giant panda","保育":"conservation","海洋":"ocean","濕地":"wetland","候鳥":"migratory bird","保護":"to protect"};
 var UI_EN={
 "小小歷史探索家":"Little History Explorers","K1–P3 SEN 雙語互動樂園":"K1–P3 SEN Bilingual Play Park",
 "⚙️ 設定":"⚙️ Settings","🫧 休息":"🫧 Rest","👧 學童檔案":"👧 Learner profiles","🗣️ 語言":"🗣️ Language",
@@ -6056,7 +6890,7 @@ var UI_EN={
 "🌱 K1–K3 啟蒙級":"🌱 K1–K3 Starter level","短故事 · 二選一小挑戰":"Short stories · 2-choice mini challenge",
 "🌳 P1–P3 進階級":"🌳 P1–P3 Explorer level","長少少嘅故事 · 三選一 + 故事排排隊":"Longer stories · 3 choices + story sequencing",
 "🗺️ 歷史朋友圖書館":"🗺️ History friends library","想自己揀先展開，唔展開都完全無問題。":"Open only if you want to choose yourself — no problem if you don't.",
-"📚 展開睇全部 48 位歷史朋友同香港主題":"📚 Show all 48 history friends and Hong Kong topics",
+"📚 展開睇全部 100 位歷史朋友同香港主題":"📚 Show all 100 history friends and Hong Kong topics",
 "只顯示未完成":"Show unfinished only","🌈 搵唔到呀，試吓其他關鍵字啦！":"🌈 Not found — try another keyword!",
 "🗺️ 歷史地圖旅程":"🗺️ History map journey",
 "沿住路慢慢行，完成一站插一支旗，下一站會發光等你。無排名、無倒數，行幾耐都得。":"Walk along the path slowly. Finish a stop to plant a flag; the next stop glows for you. No rankings, no countdown.",
@@ -6094,7 +6928,7 @@ var UI_EN={
 "👀 而家做咩：用星星換禮物券":"👀 Now: swap stars for a voucher",
 "做完去邊：交俾爸爸媽媽兌現":"Next: give it to your grown-ups",
 "🧭 更多探索（目標、重溫、程度）":"🧭 More exploring (goals, review, level)",
-"🔍 進階入口：搜尋／篩選全部 48 個單元（成人或想自己揀先展開）":"🔍 Advanced: search / filter all 48 units (for grown-ups, or if you want to choose)"
+"🔍 進階入口：搜尋／篩選全部 100 個單元（成人或想自己揀先展開）":"🔍 Advanced: search / filter all 100 units (for grown-ups, or if you want to choose)"
 };
 
 /* ---------- 雙模式：一般（兒童）／進階（成人） ---------- */
@@ -6639,6 +7473,418 @@ document.head.appendChild(link);
 var apple=document.createElement("link");apple.rel="apple-touch-icon";apple.href=p6IconDataURL(192);
 document.head.appendChild(apple);
 }catch(e){/* 單檔限制下 manifest 可能被瀏覽器忽略，加入主畫面指引照常提供 */}
+})();
+</script>
+
+<script>
+"use strict";
+/* ================= 100 單元：懸念標題／稀有度／機關／尋寶／短片影院 =================
+   短片係程式內即時生成動畫（Canvas），零外部影片檔、零外部請求；
+   旁白用裝置語音逐句同步，減少動畫／專注模式自動靜態分鏡。 */
+var HOOKS_OLD={"kongzi": "邊位老師話：邊個小朋友都可以讀書？", "cailun": "邊個用樹皮破布，造出一張輕飄飄嘅紙？", "zhangheng": "邊部儀器有銅龍銅蛤蟆，知邊度地震？", "mulan": "邊位女子代父從軍，成為傳說英雄？", "libai": "邊位詩人望住月亮，寫出思鄉名句？", "bisheng": "邊個將字做成粒粒，印書快好多？", "zhantianyou": "邊位工程師用「人」字路軌爬上山？", "sunzhongshan": "邊位先生提出「天下為公」？", "tung": "邊位係香港第一任特首？", "tsang": "邊位特首好重視公務員服務？", "leung": "邊位特首最關心房屋問題？", "lam": "邊位係香港第一位女特首？", "lee": "邊位特首以前做過警察守護市民？", "chen": "邊位青年領袖辦《新青年》雜誌？", "hu_yb": "邊位領袖帶嚟改革開放嘅春天？", "zhao": "邊位領袖關心農村同農民生活？", "jiang": "邊位領袖見證香港澳門回歸？", "hu_jt": "邊位領袖提倡和諧社會？", "xi": "邊位領袖提出「中國夢」？", "hk_tram": "邊架車「叮叮」咁響，行咗百幾年？", "hk_ferry": "邊隻小輪載大家渡海睇維港？", "hk_lion": "邊座山好似獅子，陪住香港人？", "hk_classroom": "以前課室用咩寫字？入嚟睇吓！", "hk_library": "邊度可以借好多書返屋企睇？", "luban": "邊位巧匠相傳由草葉諗到鋸？", "simaqian": "邊個寫低中國二千年歷史？", "zhugeliang": "草船借箭係真事定小說？入嚟分清楚！", "zhenghe": "邊位航海家帶船隊去到東非？", "davinci": "邊位天才又畫畫又設計飛行器？", "newton": "蘋果跌落嚟嘅故事係真定傳說？", "edison": "邊個令電燈變得實用，照亮夜晚？", "curie": "邊位女科學家兩次拎諾貝爾獎？", "hk_kaitak": "邊個機場飛機低飛九龍城上空？", "hk_aberdeen": "邊度有人住喺船上面生活？", "hk_cheungchau": "邊個節日有飄色同平安包？", "hk_mtr": "香港第一條地鐵線係邊條？", "zuchongzhi": "邊個將圓周率計到咁準？", "xuanzang": "玄奘同孫悟空，邊個係真人？", "wangxizhi": "邊位書法家寫字靚到被稱為書聖？", "lishizhen": "邊位醫生寫咗《本草綱目》？", "galileo": "邊個用望遠鏡睇到木星衛星？", "wright": "邊兩兄弟第一次飛上天得十二秒？", "keller": "邊位作家用觸摸學識溝通？", "beethoven": "邊位作曲家聽力變差都寫到《歡樂頌》？", "hk_taio": "邊度有水上棚屋同鹽田？", "hk_dragonboat": "邊個節日要齊心划龍舟？", "hk_poonchoi": "邊盆菜層層疊，圍埋一齊食？", "hk_observatory": "邊個機構掛信號話俾大家知打風？"};
+function hookFor(f){return f.hook||HOOKS_OLD[f.id]||("邊個係"+f.name+"？入嚟探索吓！");}
+function diffStars(f){
+  var n=f.cat==="hkLocal"?1:(f.cat==="modern"||f.cat==="leader"||f.cat==="hk")?3:2;
+  return "★★★".slice(0,n)+"☆☆☆".slice(0,3-n);
+}
+function rarityFor(f){
+  if(f.cat==="leader"||f.cat==="hk"||f.id==="mulan")return{key:"legend",cls:"rar-legend",label:"✨傳說"};
+  if(f.cat==="world"||f.cat==="modern")return{key:"shiny",cls:"rar-shiny",label:"💎閃亮"};
+  return{key:"common",cls:"rar-common",label:"🌱普通"};
+}
+function motionOff(){return document.body.classList.contains("reduce-motion")||document.body.classList.contains("focus-mode")||document.body.classList.contains("lowperf");}
+/* ---------- 每日尋寶線索 ---------- */
+function renderClue(daily){
+  var box=$("#clueCard");if(!box)return;
+  var f=FIGURES[(FIGURES.indexOf(daily)+37)%FIGURES.length];
+  var s=cur(),today=todayStr();
+  var doneToday=(s.activityLog||[]).some(function(e){return e.type==="clue"&&e.date===today;});
+  var idx=FIGURES.indexOf(f);
+  var opts=[f,FIGURES[(idx+17)%FIGURES.length],FIGURES[(idx+41)%FIGURES.length]];
+  opts=opts.slice().sort(function(a,b){return (a.id.length+b.name.length)%3-1;});
+  var clueEra=f.era.split("·")[0].trim();
+  box.innerHTML='<b>🔎 每日尋寶線索</b><p style="margin:6px 0;font-weight:800">線索：'+esc(clueEra)+' · 法寶係「'+esc(f.treasure)+'」'+f.tIcon+' · 詞彙有「'+esc(f.vocab[0][0])+'」。猜吓係邊位？答錯唔扣星。</p>'+
+    '<div class="clue-opts">'+opts.map(function(o){return '<button class="btn ghost sm" data-clue="'+o.id+'">'+o.icon+' '+esc(o.name)+'</button>';}).join("")+'</div>'+
+    '<p class="feedback" id="clueFeedback" aria-live="polite">'+(doneToday?"✅ 今日尋寶完成咗啦，聽日再嚟！":"")+'</p>';
+  $$("#clueCard [data-clue]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var fb=$("#clueFeedback");
+      if(b.dataset.clue===f.id){
+        b.classList.add("correct");happyChord();starRain(8);
+        if(!doneToday){logActivity("clue",f.id);addStars(2,"每日尋寶線索猜中「"+f.name+"」");}
+        fb.textContent="🎉 猜中啦！就係 "+f.name+"！可以去人物庫探索佢。";
+        speak("猜中啦！就係"+f.name+"！");
+        $$("#clueCard [data-clue]").forEach(function(x){x.disabled=true;});
+      }else{
+        b.disabled=true;softChord();
+        fb.textContent="💪 差少少咋，唔扣星。再睇吓線索：法寶係「"+f.treasure+"」。";
+        speak("差少少咋，再睇吓線索啦。");
+      }
+    });
+  });
+}
+/* ---------- 法寶機關多樣化 ---------- */
+var MECH_TYPES=[
+ {key:"tap",label:"👆 撳一撳機關",hint:"撳下面大掣，或者直接撳法寶。"},
+ {key:"turn",label:"🔄 轉一轉機關",hint:"撳轉盤掣轉三次，機關就會開。"},
+ {key:"pull",label:"🎚️ 拉一拉機關",hint:"將拉桿拉到最右邊。"},
+ {key:"drag",label:"🧲 拖一拖機關",hint:"拖動滑桿去到星星位置。"},
+ {key:"blow",label:"🌬️ 吹氣機關（撳住代替吹氣）",hint:"撳住大掣唔放，數三秒，好似吹氣咁。"}];
+function mechFor(f){return MECH_TYPES[FIGURES.indexOf(f)%MECH_TYPES.length];}
+function unlockQuote(){
+  ["#quoteDone","#quoteMic"].forEach(function(sel){var b=$(sel);if(b)b.disabled=false;});
+  var n=$("#quoteLockNote");if(n)n.textContent="✅ 跟讀解鎖啦，慢慢讀，唔使急。";
+}
+function bindMech(f){
+  var box=$("#mechBox");if(!box)return;
+  var mech=mechFor(f),turns=0,done=false;
+  ["#quoteDone","#quoteMic"].forEach(function(sel){var b=$(sel);if(b&&!ui.treasurePlayed)b.disabled=true;});
+  if(ui.treasurePlayed)unlockQuote();
+  var inner='<b>'+mech.label+'</b>';
+  if(mech.key==="tap")inner+='<div style="margin-top:10px"><button class="btn yellow" id="mechGo" style="min-height:64px;font-size:1.2rem">✨ 啟動機關</button></div>';
+  else if(mech.key==="turn")inner+='<div style="margin-top:10px"><button class="mech-dial" id="mechGo" aria-label="轉動機關轉盤">🎡</button><p class="sub" id="mechCount">轉多 3 次</p></div>';
+  else if(mech.key==="pull"||mech.key==="drag")inner+='<div style="margin-top:6px"><label style="font-weight:900">'+(mech.key==="pull"?"拉桿：拉到最右 ➡":"滑桿：拖去 ⭐ 位置")+'<input type="range" id="mechRange" min="0" max="100" value="0" aria-label="機關拉桿"></label></div>';
+  else inner+='<div style="margin-top:10px"><button class="btn blue mech-hold" id="mechHold" style="min-height:64px;font-size:1.15rem;width:min(340px,100%)"><span class="fill" id="mechFill"></span>🌬️ 撳住吹氣（三秒）</button></div>';
+  inner+='<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px">'+
+    '<button class="btn ghost sm" id="mechHint">💡 提示</button>'+
+    '<button class="btn ghost sm" id="mechSkip">⏭️ 跳過機關</button></div>'+
+    '<p class="feedback" id="mechFeedback" aria-live="polite"></p>';
+  box.innerHTML=inner;
+  function finish(){
+    if(done)return;done=true;
+    var fb=$("#mechFeedback");if(fb)fb.textContent="🎉 機關開咗啦！";
+    var tb=$("#treasureBtn");if(tb)tb.click();
+  }
+  var go=$("#mechGo");
+  if(go)go.addEventListener("click",function(){
+    if(mech.key==="tap"){finish();return;}
+    turns++;go.style.transform="rotate("+(turns*120)+"deg)";softChord();
+    var c=$("#mechCount");if(c)c.textContent=turns>=3?"開咗啦！":"轉多 "+(3-turns)+" 次";
+    if(turns>=3)setTimeout(finish,motionOff()?0:420);
+  });
+  var range=$("#mechRange");
+  if(range)range.addEventListener("input",function(){if(parseInt(range.value,10)>=92)finish();});
+  var hold=$("#mechHold"),holdTimer=null,holdStart=0;
+  if(hold){
+    var startHold=function(ev){ev.preventDefault();holdStart=Date.now();
+      holdTimer=setInterval(function(){
+        var p=Math.min(100,(Date.now()-holdStart)/30);
+        var fill=$("#mechFill");if(fill)fill.style.width=p+"%";
+        if(p>=100){clearInterval(holdTimer);finish();}
+      },50);};
+    var endHold=function(){clearInterval(holdTimer);var fill=$("#mechFill");if(fill&&!done)fill.style.width="0";};
+    hold.addEventListener("pointerdown",startHold);
+    hold.addEventListener("pointerup",endHold);
+    hold.addEventListener("pointerleave",endHold);
+    hold.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter")startHold(e);});
+    hold.addEventListener("keyup",endHold);
+  }
+  $("#mechHint").addEventListener("click",function(){
+    $("#mechFeedback").textContent="💡 "+mech.hint;speak(mech.hint);
+  });
+  $("#mechSkip").addEventListener("click",function(){
+    $("#mechFeedback").textContent="⏭️ 跳過咗機關，唔扣星，跟讀照樣解鎖。";
+    unlockQuote();ui.treasurePlayed=true;
+    var t=$("#treasureText");if(t)t.textContent=f.action[state.lang];
+  });
+}
+/* ---------- 節奏拍手 ---------- */
+var rhythmTimer=null,rhythmBeat=0;
+function stopRhythm(){
+  if(rhythmTimer){clearInterval(rhythmTimer);rhythmTimer=null;}
+  var d=$("#beatDots");if(d)d.hidden=true;
+  var b=$("#rhythmBtn");if(b){b.setAttribute("aria-pressed","false");b.textContent="👏 節奏拍手";}
+}
+function bindRhythm(f){
+  var btn=$("#rhythmBtn");if(!btn)return;
+  btn.addEventListener("click",function(){
+    if(rhythmTimer){stopRhythm();return;}
+    var dots=$("#beatDots");if(dots)dots.hidden=false;
+    btn.setAttribute("aria-pressed","true");btn.textContent="⏹️ 停拍子";
+    speak(f.quote[state.lang]);
+    rhythmBeat=0;
+    rhythmTimer=setInterval(function(){
+      var spans=$$("#beatDots span");
+      spans.forEach(function(x,i){x.classList.toggle("on",i===rhythmBeat%4);});
+      if(state.soundOn!==false)chord([rhythmBeat%4===0?659.25:523.25]);
+      rhythmBeat++;
+      if(rhythmBeat>=16)stopRhythm();
+    },560);
+  });
+}
+/* ---------- 完成慶祝（約 2.6 秒可跳過） ---------- */
+function celebrate(f,reward){
+  var old=$("#celebrate");if(old)old.remove();
+  var div=document.createElement("div");div.id="celebrate";div.setAttribute("role","dialog");
+  div.setAttribute("aria-label","完成慶祝");
+  div.innerHTML='<div class="box"><div class="big">'+f.tIcon+'⭐</div>'+
+    '<h2 style="margin:6px 0">🎉 過關啦！</h2>'+
+    '<p style="font-weight:900">完成「'+esc(f.name)+'」'+(reward?"，拎到 "+reward+" 粒星星":"")+'<br>'+rarityFor(f).label+'收藏：'+esc(f.treasure)+'</p>'+
+    '<button class="btn yellow" id="celeSkip" style="min-height:56px">⏭️ 跳過慶祝</button></div>';
+  document.body.appendChild(div);
+  var kill=function(){if(div.parentNode)div.remove();};
+  div.querySelector("#celeSkip").addEventListener("click",kill);
+  div.addEventListener("click",function(e){if(e.target===div)kill();});
+  setTimeout(kill,2600);
+}
+/* ---------- 短片影院 ---------- */
+var cinemaCat="all",cinemaLimit=3;
+function renderCinema(){
+  var box=$("#cinemaBox");if(!box)return;
+  var daily=dailyFigure();
+  var list=FIGURES.filter(function(f){return cinemaCat==="all"||f.cat===cinemaCat;});
+  var shown=list.slice(0,24);
+  box.innerHTML=
+  '<p class="sub">每條短片約 30–45 秒：片頭懸念 → 故事三幕 → 金句法寶。短片係程式內即時生成動畫，旁白質素跟裝置語音；減少動畫／專注模式自動靜態分鏡。家長／老師可揀分類清單做課堂播放（播放器有全螢幕掣）。</p>'+
+  '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">'+
+  '<button class="btn purple" id="cinemaDaily">🌟 今日推薦短片：'+esc(daily.name)+'</button>'+
+  '<label style="font-weight:900">連播上限（成人設定）<select id="cinemaLimit" aria-label="連播數量上限">'+
+  [1,3,5].map(function(n){return '<option value="'+n+'"'+(cinemaLimit===n?" selected":"")+'>'+n+' 條</option>';}).join("")+'</select></label>'+
+  '<button class="btn blue" id="cinemaQueue">▶️ 連播推薦清單</button></div>'+
+  '<div class="filters" role="group" aria-label="短片分類">'+
+  CATS.map(function(c){return '<button class="chip'+(cinemaCat===c.id?" on":"")+'" data-cinema-cat="'+c.id+'">'+c.label+'</button>';}).join("")+'</div>'+
+  '<p class="sub">顯示 '+shown.length+' / '+list.length+' 條（用分類篩選慢慢揀，唔好一次過睇晒，睇完休息吓眼睛）。</p>'+
+  '<div class="cinema-grid">'+shown.map(function(f){
+    return '<button class="p5-mini-card" data-film="'+f.id+'" aria-label="播放'+esc(f.name)+'短片">'+
+    '<span class="mi">🎬 '+f.icon+' '+f.tIcon+(f.isNew?' <span class="new-badge">新</span>':'')+'</span>'+
+    '<span>'+esc(f.name)+' <span class="diff-stars">'+diffStars(f)+'</span></span>'+
+    '<small>🤔 '+esc(hookFor(f))+'</small>'+
+    '<small><span class="era-tag era-'+f.cat+'">'+esc(f.era)+'</span> '+esc(f.years)+'</small></button>';
+  }).join("")+'</div>';
+  $("#cinemaDaily").addEventListener("click",function(){openFilm(daily.id);});
+  $("#cinemaLimit").addEventListener("change",function(){cinemaLimit=parseInt(this.value,10)||3;});
+  $("#cinemaQueue").addEventListener("click",function(){
+    var s=cur();
+    var queue=FIGURES.filter(function(f){return !s.completed[f.id];}).slice(0,cinemaLimit);
+    if(!queue.length)queue=[daily];
+    openFilm(queue[0].id,queue.map(function(f){return f.id;}));
+  });
+  $$("#cinemaBox [data-cinema-cat]").forEach(function(b){
+    b.addEventListener("click",function(){cinemaCat=b.dataset.cinemaCat;renderCinema();});
+  });
+  $$("#cinemaBox [data-film]").forEach(function(b){
+    b.addEventListener("click",function(){openFilm(b.dataset.film);});
+  });
+}
+/* ---------- 短片播放器（Canvas 生成動畫） ---------- */
+var film={fig:null,scene:0,playing:false,timer:null,raf:null,queue:[],recording:false};
+function filmScenes(f){
+  var lines=storyLines(f);
+  return [
+    {title:f.name,text:hookFor(f),speak:(state.lang==="yue"?"今日嘅故事係":"今天的故事是")+f.name+"。"+hookFor(f),icons:[f.icon,f.tIcon,"🦉"]},
+    {title:"第一幕",text:lines[0],speak:lines[0],icons:[f.icon,f.vocab[0][1],f.tIcon]},
+    {title:"第二幕",text:lines[1],speak:lines[1],icons:[f.icon,f.vocab[1][1],"✨"]},
+    {title:"第三幕",text:lines[2],speak:lines[2],icons:[f.icon,f.vocab[2][1],"🌟"]},
+    {title:"金句與法寶",text:"「"+f.quote[state.lang]+"」法寶："+f.treasure,
+     speak:f.quote[state.lang]+"。法寶係"+f.treasure+"。",icons:[f.tIcon,f.icon,"⭐"]}
+  ];
+}
+function filmDraw(t){
+  var cv=$("#filmCanvas");if(!cv||!film.fig)return;
+  var ctx=cv.getContext("2d"),W=cv.width,H=cv.height,f=film.fig;
+  var scenes=filmScenes(f),sc=scenes[film.scene];
+  var still=motionOff();
+  var tt=still?0:(t||0)/1000;
+  ctx.fillStyle=f.color;ctx.fillRect(0,0,W,H);
+  var grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,"rgba(255,255,255,.75)");grad.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  /* 太陽同雲（溫和視差，唔閃爍唔搖鏡頭） */
+  ctx.font="64px serif";ctx.textAlign="center";
+  ctx.fillText("☀️",W-110,92);
+  ctx.font="52px serif";
+  for(var i=0;i<3;i++){
+    var cx=((i*340+tt*14)%(W+220))-110;
+    ctx.fillText("☁️",cx,80+i*46);
+  }
+  /* 山丘 */
+  ctx.fillStyle="rgba(120,190,140,.55)";
+  ctx.beginPath();ctx.ellipse(W*0.22,H+40,W*0.55,190,0,Math.PI,0);ctx.fill();
+  ctx.fillStyle="rgba(90,165,120,.55)";
+  ctx.beginPath();ctx.ellipse(W*0.82,H+50,W*0.55,210,0,Math.PI,0);ctx.fill();
+  /* 場景圖示：主角慢慢行、法寶輕輕浮 */
+  var bob=still?0:Math.sin(tt*2)*8;
+  var walk=still?0:Math.sin(tt*0.7)*36;
+  ctx.font="196px serif";
+  ctx.fillText(sc.icons[0],W/2-150+walk,H/2+70+bob);
+  ctx.font="136px serif";
+  ctx.fillText(sc.icons[1],W/2+150-walk*0.5,H/2+60-bob);
+  ctx.font="92px serif";
+  ctx.fillText(sc.icons[2],W/2,H/2-118+(still?0:Math.sin(tt*1.6)*6));
+  /* 片頭／幕名 */
+  ctx.fillStyle="#4A3F35";ctx.font="900 44px 'PingFang TC','Microsoft JhengHei',sans-serif";
+  ctx.fillText(sc.title,W/2,86);
+  if(film.scene===0){
+    ctx.font="900 34px 'PingFang TC','Microsoft JhengHei',sans-serif";
+    ctx.fillStyle="#B81F57";
+    ctx.fillText(f.era+" · "+f.years,W/2,H-52);
+  }
+}
+function filmLoop(t){
+  filmDraw(t);
+  if(film.playing&&!motionOff())film.raf=requestAnimationFrame(filmLoop);
+}
+function filmShowScene(){
+  var f=film.fig,scenes=filmScenes(f),sc=scenes[film.scene];
+  var sub=$("#filmSubtitle");
+  if(sub)sub.innerHTML="<b>"+esc(sc.title)+"：</b><mark>"+esc(sc.text)+"</mark>";
+  var prog=$("#filmProgress");
+  if(prog)prog.innerHTML=scenes.map(function(_,i){return '<span class="'+(i<=film.scene?"on":"")+'"></span>';}).join("");
+  var title=$("#filmTitle");
+  if(title)title.textContent="🎬 "+f.name+" · "+hookFor(f)+(film.queue.length>1?"（連播剩 "+film.queue.length+" 條）":"");
+  filmDraw(0);
+}
+function filmClearTimer(){if(film.timer){clearTimeout(film.timer);film.timer=null;}}
+function filmPlayScene(){
+  filmClearTimer();
+  var scenes=filmScenes(film.fig),sc=scenes[film.scene];
+  film.playing=true;
+  var btn=$("#filmPlayBtn");if(btn)btn.textContent="⏸️ 暫停";
+  if(film.raf)cancelAnimationFrame(film.raf);
+  if(!motionOff())film.raf=requestAnimationFrame(filmLoop);else filmDraw(0);
+  var advanced=false;
+  var next=function(){
+    if(advanced||!film.playing)return;advanced=true;filmClearTimer();
+    if(film.scene<scenes.length-1){film.scene++;filmShowScene();filmPlayScene();}
+    else filmEnd();
+  };
+  var est=Math.max(4200,sc.speak.length*340/Math.max(state.rate,0.5));
+  film.timer=setTimeout(next,est+2500);
+  speak(sc.speak,function(){setTimeout(next,650);});
+}
+function filmPause(){
+  film.playing=false;filmClearTimer();stopSpeak();
+  if(film.raf)cancelAnimationFrame(film.raf);
+  var btn=$("#filmPlayBtn");if(btn)btn.textContent="▶️ 播放";
+  filmDraw(0);
+}
+function filmEnd(){
+  film.playing=false;filmClearTimer();
+  if(film.raf)cancelAnimationFrame(film.raf);
+  var btn=$("#filmPlayBtn");if(btn)btn.textContent="▶️ 重播";
+  var sub=$("#filmSubtitle"),f=film.fig;
+  var hasNext=film.queue.length>1;
+  if(sub)sub.innerHTML="🎉 短片播完啦！"+(hasNext?"可以睇下一條，或者休息吓。":"休息吓眼睛，或者去玩機關跟讀。");
+  var endBox=$("#filmEndBox");
+  if(endBox){
+    endBox.hidden=false;
+    endBox.innerHTML='<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">'+
+    '<button class="btn" id="filmGoMech">✨ 去玩機關／跟讀</button>'+
+    (hasNext?'<button class="btn purple" id="filmNextFilm">🎬 下一條短片</button>':'<span class="sub" style="margin:0">🌿 連播完成，溫和提示：休息吓，飲啖水先。</span>')+
+    '<button class="btn ghost" id="filmEndClose">返去故事頁</button></div>';
+    $("#filmGoMech").addEventListener("click",function(){closeFilm();openFigure(f.id);setTimeout(function(){scrollToCard("stepCard2");},80);});
+    var nf=$("#filmNextFilm");
+    if(nf)nf.addEventListener("click",function(){
+      film.queue.shift();
+      openFilm(film.queue[0],film.queue.slice());
+    });
+    $("#filmEndClose").addEventListener("click",closeFilm);
+  }
+  happyChord();
+}
+function closeFilm(){
+  filmPause();
+  var ov=$("#filmOverlay");if(ov)ov.remove();
+  film.fig=null;film.queue=[];
+}
+function openFilm(figId,queue){
+  var f=figById(figId);if(!f)return;
+  closeFilm();
+  film.fig=f;film.scene=0;film.queue=(queue&&queue.length)?queue.slice():[figId];
+  var canExport=!!(window.MediaRecorder&&document.createElement("canvas").captureStream);
+  var ov=document.createElement("div");ov.id="filmOverlay";
+  ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",f.name+"短片播放器");
+  ov.innerHTML='<div class="film-box" id="filmBox">'+
+    '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">'+
+    '<h2 id="filmTitle" style="margin:0;font-size:1.35rem;flex:1;min-width:min(260px,100%)"></h2>'+
+    '<button class="btn ghost sm" id="filmClose" style="min-width:56px;min-height:56px" aria-label="退出短片">✕ 退出</button></div>'+
+    '<p class="sub" style="margin:6px 0">程式內生成動畫短片 · 旁白跟裝置語音（'+(state.lang==="yue"?"粵語":"普通話")+'）· 音效靜音唔影響朗讀'+(motionOff()?" · 靜態分鏡版（減少動畫／專注模式）":"")+'</p>'+
+    '<div class="film-stage"><canvas id="filmCanvas" width="960" height="540" aria-label="短片畫面"></canvas>'+
+    '<div class="film-subtitle" id="filmSubtitle" aria-live="polite"></div></div>'+
+    '<div class="film-progress" id="filmProgress" aria-hidden="true"></div>'+
+    '<div class="film-controls">'+
+    '<button class="btn ghost" id="filmPrev">⏮️ 上一幕</button>'+
+    '<button class="btn" id="filmPlayBtn">⏸️ 暫停</button>'+
+    '<button class="btn ghost" id="filmNext">⏭️ 下一幕</button>'+
+    '<button class="btn blue" id="filmReplay">🔁 重播</button>'+
+    '<button class="btn ghost" id="filmFull">⛶ 全螢幕</button>'+
+    (canExport?'<button class="btn ghost" id="filmExport">⬇️ 匯出短片 WebM（畫面版）</button>'
+              :'<button class="btn ghost" disabled title="此瀏覽器不支援錄製">⬇️ 匯出短片（此瀏覽器不支援）</button>')+
+    '</div><div id="filmEndBox" hidden style="margin-top:14px"></div></div>';
+  document.body.appendChild(ov);
+  filmShowScene();
+  $("#filmClose").addEventListener("click",closeFilm);
+  $("#filmPlayBtn").addEventListener("click",function(){
+    if(film.playing)filmPause();
+    else{if(film.scene>=filmScenes(film.fig).length-1&&$("#filmEndBox")&&!$("#filmEndBox").hidden){film.scene=0;$("#filmEndBox").hidden=true;filmShowScene();}
+      filmPlayScene();}
+  });
+  $("#filmPrev").addEventListener("click",function(){
+    filmPause();film.scene=Math.max(0,film.scene-1);filmShowScene();
+  });
+  $("#filmNext").addEventListener("click",function(){
+    filmPause();film.scene=Math.min(filmScenes(film.fig).length-1,film.scene+1);filmShowScene();
+  });
+  $("#filmReplay").addEventListener("click",function(){
+    film.scene=0;var e=$("#filmEndBox");if(e)e.hidden=true;filmShowScene();filmPlayScene();
+  });
+  $("#filmFull").addEventListener("click",function(){
+    var box=$("#filmBox");
+    try{
+      if(document.fullscreenElement)document.exitFullscreen();
+      else if(box.requestFullscreen)box.requestFullscreen();
+      else toast("此裝置不支援全螢幕，已用大畫面播放");
+    }catch(e){toast("此裝置不支援全螢幕，已用大畫面播放");}
+  });
+  var exp=$("#filmExport");
+  if(exp)exp.addEventListener("click",filmExportWebM);
+  filmPlayScene();
+}
+function filmExportWebM(){
+  var cv=$("#filmCanvas");if(!cv||film.recording)return;
+  if(!(window.MediaRecorder&&cv.captureStream)){toast("此瀏覽器不支援匯出短片");return;}
+  filmPause();
+  var scenes=filmScenes(film.fig),chunks=[],rec;
+  try{rec=new MediaRecorder(cv.captureStream(24),{mimeType:"video/webm"});}
+  catch(e){try{rec=new MediaRecorder(cv.captureStream(24));}catch(e2){toast("此瀏覽器不支援匯出短片");return;}}
+  film.recording=true;
+  toast("🎬 錄製緊短片畫面版（旁白唔入檔案，唔含兒童資料）…");
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+  rec.onstop=function(){
+    film.recording=false;
+    var blob=new Blob(chunks,{type:"video/webm"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="little-history-"+film.fig.id+".webm";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    toast("⬇️ 短片已匯出 WebM（畫面版）");
+  };
+  rec.start(250);
+  var i=0,start=Date.now();
+  var tick=function(){
+    var el=(Date.now()-start)/1000;
+    i=Math.min(scenes.length-1,Math.floor(el/3.2));
+    if(i!==film.scene){film.scene=i;filmShowScene();}
+    filmDraw(Date.now());
+    if(el<scenes.length*3.2&&film.recording)requestAnimationFrame(tick);
+    else{try{rec.stop();}catch(e){film.recording=false;}}
+  };
+  film.scene=0;filmShowScene();
+  requestAnimationFrame(tick);
+}
+/* ---------- 首頁入口卡 ---------- */
+(function bindEntry(){
+  var lib=$("#entryLibrary"),cin=$("#entryCinema");
+  if(lib)lib.addEventListener("click",function(){
+    var t=$("#libraryP5");if(t)t.scrollIntoView({behavior:motionOff()?"auto":"smooth",block:"start"});
+  });
+  if(cin)cin.addEventListener("click",function(){
+    var t=$("#cinemaSection");if(t){t.open=true;t.scrollIntoView({behavior:motionOff()?"auto":"smooth",block:"start"});}
+  });
+  $$("[data-entry-view]").forEach(function(b){
+    b.addEventListener("click",function(){switchView(b.dataset.entryView);});
+  });
 })();
 </script>
 
