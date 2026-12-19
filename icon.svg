@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="小小歷史探索家">
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#FFF3E4"/>
+  <circle cx="128" cy="112" r="66" fill="#BFE3F2"/>
+  <ellipse cx="128" cy="122" rx="46" ry="50" fill="#F6C89F"/>
+  <circle cx="108" cy="112" r="17" fill="#FFFFFF"/>
+  <circle cx="148" cy="112" r="17" fill="#FFFFFF"/>
+  <circle cx="108" cy="114" r="8" fill="#4A3428"/>
+  <circle cx="148" cy="114" r="8" fill="#4A3428"/>
+  <path d="M118 132 L138 132 L128 146 Z" fill="#F2994A"/>
+  <path d="M84 74 L100 92 M172 74 L156 92" stroke="#8A5A3B" stroke-width="10" stroke-linecap="round"/>
+  <path d="M40 206 H216" stroke="#7FB069" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="64" cy="206" r="12" fill="#F6C89F"/>
+  <circle cx="128" cy="206" r="12" fill="#F2994A"/>
+  <circle cx="192" cy="206" r="12" fill="#7FB069"/>
+  <path d="M128 30 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2 Z" fill="#FFD166"/>
+</svg>
