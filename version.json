@@ -1,10 +1,10 @@
 {
-  "version": "2.0.0",
-  "released": "2026-12-19",
+  "version": "2.1.0",
+  "released": "2026-12-21",
   "url": "https://github.com/matthewksc1219/little-history-explorers",
   "notes": {
-    "zh-Hant": "大更新：100 個歷史單元、每個單元程式內動畫短片、漫畫分格故事、法寶收集冊、每日尋寶線索，整體版面重整。",
-    "zh-Hans": "大更新：100 个历史单元、每个单元程序内动画短片、漫画分格故事、法宝收集册、每日寻宝线索，整体版面重整。",
-    "en": "Major update: 100 history units, in-app animated short film per unit, comic-panel stories, treasure collection and redesigned layout."
+    "zh-Hant": "家長專區新增一分鐘週報：最近 7 日玩咗幾日、探索／完成單元、小挑戰、跟讀、去得最多同一步建議，本機生成唔上傳，可一鍵複製。",
+    "zh-Hans": "家长专区新增一分钟周报：最近 7 天玩了几天、探索／完成单元、小挑战、跟读、去得最多和一步建议，本机生成不上传，可一键复制。",
+    "en": "Adds a one-minute parent weekly report in the grown-ups area: last 7 days of play, units explored/finished, challenges, read-aloud, most visited and one next step — generated on-device, copyable in one tap."
   }
 }

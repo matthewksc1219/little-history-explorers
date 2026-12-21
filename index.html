@@ -5503,6 +5503,126 @@ function renderLock(){
 }
 function moodLabel(m){return {happy:"😄 好開心",calm:"😌 好平靜",tired:"😴 有啲攰"}[m]||"未記錄";}
 function accuracy(s){return s.total?Math.round(s.correct/s.total*100)+"%（"+s.correct+"/"+s.total+"）":"未有答題";}
+
+/* ================= 家長一分鐘週報（最近 7 日，本機生成） =================
+   借鑑 Khan Academy Kids 進度報告「一眼睇到練咗乜＋可分享俾家長」模式，
+   但唔用雲端帳戶：全部由裝置 activityLog 本機計，唔上傳、唔排名、
+   唔比較學生，守 SEN 零負面情緒。試點週摘要要先有試點計劃先有；
+   呢張卡係日常版，任何時候入家長專區都睇到最近 7 日。 */
+function wt(zht,zhs,en){return state.uiLang==="en"?en:(state.uiLang==="zhs"?zhs:zht);}
+function weeklyParentSummary(st,today){
+  today=today||todayStr();
+  var end=new Date(today+"T00:00:00");
+  var startD=new Date(end.getTime()-6*86400000);
+  var start=todayStr(startD);
+  var days={},figCount={},skillCount={},doneFigs={},explored={};
+  var completions=0,replays=0,skillTotal=0,skillCorrect=0,hints=0,speaks=0,total=0;
+  (Array.isArray(st.activityLog)?st.activityLog:[]).forEach(function(e){
+    if(!e||typeof e.date!=="string")return;
+    var d=e.date.slice(0,10);
+    if(d<start||d>today)return;
+    total++;days[d]=1;
+    if(e.figId&&figById(e.figId)){
+      explored[e.figId]=1;
+      if(e.type==="open"||e.type==="complete"||e.type==="replay")figCount[e.figId]=(figCount[e.figId]||0)+1;
+      if(e.type==="complete"){completions++;doneFigs[e.figId]=1;}
+      if(e.type==="replay")replays++;
+    }
+    if(e.type==="skill"){
+      if(e.correct!=null){skillTotal++;if(e.correct)skillCorrect++;}
+      if(e.hint)hints++;
+      if(e.skill)skillCount[e.skill]=(skillCount[e.skill]||0)+1;
+    }
+    if(e.type==="speak")speaks++;
+  });
+  var topFig=null,topFigN=0;
+  Object.keys(figCount).forEach(function(id){if(figCount[id]>topFigN){topFigN=figCount[id];topFig=figById(id);}});
+  var topSkill=null,topSkillN=0;
+  Object.keys(skillCount).forEach(function(k){if(skillCount[k]>topSkillN){topSkillN=skillCount[k];topSkill=k;}});
+  var due=(typeof dueReviews==="function")?dueReviews(st):[];
+  return {start:start,end:today,total:total,days:Object.keys(days).length,
+    explored:Object.keys(explored).length,completions:completions,
+    doneUnits:Object.keys(doneFigs).length,replays:replays,
+    skillTotal:skillTotal,skillCorrect:skillCorrect,hints:hints,speaks:speaks,
+    topFig:topFig,topFigN:topFigN,topSkill:topSkill,topSkillN:topSkillN,due:due};
+}
+function weeklySkillLabel(k){
+  var m={match:wt("🧩 人物—法寶配對","🧩 人物—法宝配对","🧩 Person–treasure matching"),
+    vocab:wt("📖 詞彙理解","📖 词汇理解","📖 Vocabulary"),
+    seq:wt("🧩 故事排序","🧩 故事排序","🧩 Story sequencing"),
+    listen:wt("👂 聆聽","👂 聆听","👂 Listening"),
+    speak:wt("🎤 跟讀","🎤 跟读","🎤 Read-aloud"),
+    timeline:wt("🚂 時間軸","🚂 时间轴","🚂 Timeline")};
+  return m[k]||k;
+}
+function weeklyNextStep(w){
+  if(w.due&&w.due.length)return wt("下一步：短短重溫「"+w.due[0].name+"」就夠，唔使一次做晒。",
+    "下一步：短短复习「"+w.due[0].name+"」就够，不用一次做完。",
+    "Next step: a short review of “"+w.due[0].name+"” is enough — no need to do it all at once.");
+  if(w.topFig)return wt("下一步：請佢用自己說話講返「"+w.topFig.name+"」嘅故事，一句都好。",
+    "下一步：请他用自己的话讲回「"+w.topFig.name+"」的故事，一句也好。",
+    "Next step: ask them to retell the story of “"+w.topFig.name+"” in their own words — even one sentence.");
+  return wt("下一步：揀一位歷史朋友，聽一個短故事就好，慢慢嚟。",
+    "下一步：选一位历史朋友，听一个短故事就好，慢慢来。",
+    "Next step: pick one history friend and listen to a short story — take it slowly.");
+}
+function weeklyParentText(st){
+  var w=weeklyParentSummary(st);
+  var lines=[wt("【小小歷史探索家】家長一分鐘週報","【小小历史探索家】家长一分钟周报","[Little History Explorers] One-minute parent weekly report"),
+    st.avatar+" "+st.name+" · "+w.start+" – "+w.end];
+  if(!w.total){
+    lines.push(wt("今週未有學習記錄，休息都係學習一部分，唔使追趕。",
+      "本周未有学习记录，休息也是学习的一部分，不用追赶。",
+      "No learning recorded this week — rest is part of learning too, no need to catch up."));
+  }else{
+    lines.push(wt("・玩咗 "+w.days+" 日，探索咗 "+w.explored+" 個單元，完成 "+w.doneUnits+" 個（完成次數 "+w.completions+"，重溫 "+w.replays+" 次）",
+      "・玩了 "+w.days+" 天，探索了 "+w.explored+" 个单元，完成 "+w.doneUnits+" 个（完成次数 "+w.completions+"，复习 "+w.replays+" 次）",
+      "・Played on "+w.days+" day(s), explored "+w.explored+" unit(s), finished "+w.doneUnits+" ("+w.completions+" completion(s), "+w.replays+" replay(s))"));
+    if(w.skillTotal)lines.push(wt("・小挑戰答啱 "+w.skillCorrect+" / "+w.skillTotal+"（用咗提示 "+w.hints+" 次，提示係學習工具，唔扣分）",
+      "・小挑战答对 "+w.skillCorrect+" / "+w.skillTotal+"（用了提示 "+w.hints+" 次，提示是学习工具，不扣分）",
+      "・Mini-challenges: "+w.skillCorrect+" / "+w.skillTotal+" correct ("+w.hints+" hint(s) used — hints are a learning tool, no marks lost)"));
+    if(w.speaks)lines.push(wt("・開口跟讀 "+w.speaks+" 次","・开口跟读 "+w.speaks+" 次","・Read aloud "+w.speaks+" time(s)"));
+    if(w.topFig)lines.push(wt("・去得最多："+w.topFig.icon+" "+w.topFig.name+"（"+w.topFigN+" 次）",
+      "・去得最多："+w.topFig.icon+" "+w.topFig.name+"（"+w.topFigN+" 次）",
+      "・Most visited: "+w.topFig.icon+" "+w.topFig.name+" ("+w.topFigN+" time(s))"));
+    if(w.topSkill)lines.push(wt("・練得最多："+weeklySkillLabel(w.topSkill)+"（"+w.topSkillN+" 次）",
+      "・练得最多："+weeklySkillLabel(w.topSkill)+"（"+w.topSkillN+" 次）",
+      "・Most practised: "+weeklySkillLabel(w.topSkill)+" ("+w.topSkillN+" time(s))"));
+  }
+  lines.push("・"+weeklyNextStep(w));
+  lines.push(wt("（本機生成，資料唔出裝置；唔排名、唔比較。）","（本机生成，资料不出装置；不排名、不比较。）","(Generated on this device; data never leaves it. No rankings, no comparisons.)"));
+  return lines.join("\n");
+}
+function weeklyParentCardHTML(st){
+  var w=weeklyParentSummary(st);
+  var head='<div class="card" id="weeklyParentCard"><h3 style="margin-top:0;font-weight:900">'+
+    wt("🗓️ 家長一分鐘週報（最近 7 日）","🗓️ 家长一分钟周报（最近 7 天）","🗓️ One-minute parent weekly report (last 7 days)")+'</h3>'+
+    '<p class="sub">'+w.start+" – "+w.end+" · "+
+    wt("本機生成，資料唔出裝置；唔排名、唔比較學生。","本机生成，资料不出装置；不排名、不比较学生。","Generated on this device; data never leaves it. No rankings, no comparing learners.")+'</p>';
+  if(!w.total){
+    return head+'<p class="sub" style="font-size:1.05rem">'+
+      wt("🌿 今週未有學習記錄，休息都係學習一部分，唔使追趕。想玩嘅時候，聽一個短故事就好。",
+         "🌿 本周未有学习记录，休息也是学习的一部分，不用追赶。想玩的时候，听一个短故事就好。",
+         "🌿 No learning recorded this week — rest is part of learning too. When ready, one short story is plenty.")+'</p>'+
+      '<div class="field"><button class="btn blue sm" id="copyWeeklyReport">'+
+      wt("📋 複製週報","📋 复制周报","📋 Copy weekly report")+'</button></div></div>';
+  }
+  function stat(v,l){return '<div class="stat"><div class="sv">'+v+'</div><div class="sl">'+l+'</div></div>';}
+  return head+'<div class="stat-grid">'+
+    stat(w.days+" "+wt("日","天","day(s)"),wt("玩咗幾日","玩了几天","Days played"))+
+    stat(w.explored,wt("探索單元","探索单元","Units explored"))+
+    stat(w.doneUnits,wt("完成單元","完成单元","Units finished"))+
+    stat(w.skillTotal?(w.skillCorrect+" / "+w.skillTotal):"—",wt("小挑戰答啱","小挑战答对","Challenges correct"))+
+    stat(w.speaks,wt("開口跟讀（次）","开口跟读（次）","Read-aloud times"))+
+    stat(w.replays,wt("重溫（次）","复习（次）","Replays"))+
+    '</div>'+
+    (w.topFig?'<p class="sub" style="margin-top:12px">'+wt("去得最多：","去得最多：","Most visited: ")+w.topFig.icon+" "+esc(w.topFig.name)+"（"+w.topFigN+" "+wt("次","次","time(s)")+"）"+
+      (w.topSkill?" · "+wt("練得最多：","练得最多：","Most practised: ")+weeklySkillLabel(w.topSkill)+"（"+w.topSkillN+" "+wt("次","次","time(s)")+"）":"")+'</p>':"")+
+    '<p class="sub">🌱 '+esc(weeklyNextStep(w))+'</p>'+
+    '<div class="field"><button class="btn blue sm" id="copyWeeklyReport">'+
+    wt("📋 複製週報","📋 复制周报","📋 Copy weekly report")+'</button></div></div>';
+}
+
 function renderParentPanel(){
   var s=cur();
   var doneCount=Object.keys(s.completed).length;
@@ -5524,6 +5644,8 @@ function renderParentPanel(){
   state.students.map(function(st){
     return '<tr><td>'+esc(st.avatar)+' '+esc(st.name)+(st.id===state.currentId?'（目前）':'')+'</td><td>'+st.stars+'</td><td>'+Object.keys(st.completed).length+'/'+FIGURES.length+'</td><td>'+accuracy(st)+'</td><td>'+st.streak+' 日</td><td>'+(st.moodDate===todayStr()?moodLabel(st.mood):"—")+'</td><td>'+st.vouchers.filter(function(v){return !v.used;}).length+' 張</td></tr>';
   }).join("")+'</tbody></table></div></div>'+
+
+  weeklyParentCardHTML(s)+
 
   '<div class="card"><h3 style="margin-top:0;font-weight:900">👧👦 學生檔案管理</h3>'+
   '<div class="field"><input type="text" id="newStuName" placeholder="新學生名字" maxlength="12" aria-label="新學生名字">'+
@@ -5733,6 +5855,7 @@ function buildReport(){
       lines.push("・"+adv.next);
       if(st.observations&&st.observations.length)lines.push("・試玩觀察："+st.observations.length+" 次記錄。"+observationAdvice(st));
     }
+    lines.push(weeklyParentText(st));
     if(st.notes)lines.push("・家長觀察："+st.notes);
     lines.push("");
   });
@@ -5831,6 +5954,7 @@ var removeArmed=false,resetArmed=false;
 function bindParentPanel(){
   removeArmed=false;resetArmed=false;
   $("#parentLogout").addEventListener("click",function(){ui.parentUnlocked=false;renderParent();toast("🔒 家長專區已鎖上");});
+  var cwr=$("#copyWeeklyReport");if(cwr)cwr.addEventListener("click",function(){copyText(weeklyParentText(cur()),wt("📋 週報已複製","📋 周报已复制","📋 Weekly report copied"));});
   $("#addStu").addEventListener("click",function(){
     var name=$("#newStuName").value.trim();
     if(!name){toast("請輸入新學生名字");return;}
@@ -6702,7 +6826,7 @@ function p5LayerParent(){
   if(children.length<3)return;
   var keep=[],rest=[];
   children.forEach(function(el,i){
-    if(i<2||el.id==="p5SummaryCard")keep.push(el);else rest.push(el);
+    if(i<2||el.id==="p5SummaryCard"||el.id==="weeklyParentCard")keep.push(el);else rest.push(el); /* 週報卡留喺第一層，家長一入嚟就睇到，唔收入摺疊組 */
   });
   var groups=[
     {id:"p6GroupAi",title:"🤖 AI 分析與發布",desc:"本機分析、自帶 AI Agent 槽位、GitHub Pages 發布與私隱",open:true,
